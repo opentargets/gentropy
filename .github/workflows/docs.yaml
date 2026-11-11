@@ -4,7 +4,7 @@ name: Documentation
   workflow_dispatch:
 
 env:
-  PYTHON_VERSION_DEFAULT: "3.11"
+  PYTHON_VERSION_DEFAULT: "3.12"
 
 jobs:
   documentation:
@@ -20,7 +20,7 @@ jobs:
           token: ${{ secrets.GITHUB_TOKEN }}
       - uses: actions/setup-java@v6
         with:
-          java-version: "11"
+          java-version: "21"
           distribution: "temurin"
       - uses: astral-sh/setup-uv@v7
         with:
