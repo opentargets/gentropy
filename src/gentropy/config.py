@@ -378,11 +378,10 @@ _L2G_FEATURES_LIST: list[str] = [
     # trans-pQTL colocalisation via protein-protein interactions
     "transPQtlColocH4Maximum",
     "transPQtlColocH4MaximumNeighbourhood",
-    # predicted pleiotropy prior and approxPops from Open Targets gene data
+    # predicted pleiotropy prior from Open Targets gene data;
+    # approxPops and approxPopsNeighbourhood are opt-in
     "predictedPleiotropyPrior",
     "predictedPleiotropyPriorNeighbourhood",
-    "approxPops",
-    "approxPopsNeighbourhood",
 ]
 
 _L2G_HYPERPARAMETERS: dict[str, Any] = {
@@ -540,11 +539,10 @@ class LocusToGeneFeatureMatrixConfig(StepConfig):
             # trans-pQTL colocalisation via protein-protein interactions
             "transPQtlColocH4Maximum",
             "transPQtlColocH4MaximumNeighbourhood",
-            # predicted pleiotropy prior and approxPops from Open Targets gene data
+            # predicted pleiotropy prior from Open Targets gene data;
+            # approxPops and approxPopsNeighbourhood are opt-in
             "predictedPleiotropyPrior",
             "predictedPleiotropyPriorNeighbourhood",
-            "approxPops",
-            "approxPopsNeighbourhood",
         ]
     )
     append_null_features: bool = False
