@@ -9,19 +9,27 @@ from typing import Any, NotRequired, TypedDict
 import numpy as np
 import pandas as pd
 import pyspark.sql.functions as f
+from pyspark.sql import DataFrame
 from wandb.sdk.wandb_login import login as wandb_login
 from xgboost import XGBClassifier
 
 from gentropy.common.schemas import compare_struct_schemas
 from gentropy.common.session import Session
-from gentropy.common.spark import calculate_harmonic_sum
+from gentropy.dataset.biosample_index import BiosampleIndex
 from gentropy.dataset.colocalisation import Colocalisation
+from gentropy.dataset.credible_set import CredibleSet, CredibleSetVariant
 from gentropy.dataset.intervals import Intervals
 from gentropy.dataset.l2g_feature_matrix import L2GFeatureMatrix
+from gentropy.dataset.l2g_features.colocalisation import EnrichedStudyBiosamples
+from gentropy.dataset.l2g_features.pathway import PathwayEnrichmentScores
+from gentropy.dataset.l2g_features.pleiotropy_prior import (
+    PleiotropyPriorInputs,
+    PleiotropyPriorScores,
+)
 from gentropy.dataset.l2g_gold_standard import L2GGoldStandard
 from gentropy.dataset.l2g_prediction import L2GPrediction
+from gentropy.dataset.locus_overlap import LocusOverlap
 from gentropy.dataset.study_index import StudyIndex
-from gentropy.dataset.study_locus import StudyLocus
 from gentropy.dataset.target_index import TargetIndex
 from gentropy.dataset.variant_index import VariantIndex
 from gentropy.external.hf_hub import (
@@ -29,9 +37,11 @@ from gentropy.external.hf_hub import (
     HuggingFaceModelRepoHandle,
 )
 from gentropy.external.wandb import WandbCredentials
-from gentropy.method.l2g.feature_factory import L2GFeatureInputLoader
+from gentropy.method.biosample_enrichment import ExpressionSpecificity
+from gentropy.method.l2g.feature_factory import FeatureFactory, L2GFeatureInputLoader
 from gentropy.method.l2g.model import LocusToGeneModel
 from gentropy.method.l2g.trainer import LocusToGeneTrainer
+from gentropy.method.pathway_enrichment import PathwayLibrary
 
 logger = logging.getLogger(__name__)
 
@@ -55,14 +65,35 @@ class LocusToGeneFeatureMatrixStep:
         *,
         features_list: list[str],
         credible_set_path: str,
+        credible_set_variant_path: str,
         variant_index_path: str | None = None,
         colocalisation_path: str | None = None,
         study_index_path: str | None = None,
         target_index_path: str | None = None,
         intervals_path: str | None = None,
         gene_interactions_path: str | None = None,
+        go_path: str | None = None,
+        reactome_path: str | None = None,
+        baseline_expression_path: str | None = None,
+        biosample_index_path: str | None = None,
+        mouse_phenotype_path: str | None = None,
+        target_essentiality_path: str | None = None,
         feature_matrix_path: str,
         append_null_features: bool = False,
+        pathway_p_value_adjusted_threshold: float = 0.05,
+        pathway_min_pathway_size: int = 5,
+        pathway_max_pathway_size: int = 4000,
+        pathway_min_disease_genes: int = 25,
+        biosample_p_value_adjusted_threshold: float = 0.01,
+        biosample_min_disease_genes: int = 25,
+        pleiotropy_prior_lambda_grid: list[float] | None = None,
+        pleiotropy_prior_min_term_size: int = 10,
+        pleiotropy_prior_max_term_size: int = 2_000,
+        pleiotropy_prior_string_min_score: float = 0.7,
+        pleiotropy_prior_intact_min_score: float = 0.5,
+        approx_pops_min_genes: int = 50,
+        approx_pops_components: int = 100,
+        approx_pops_group_expression_by_source: bool = False,
     ) -> None:
         """Initialise the step and run the logic based on mode.
 
@@ -70,17 +101,68 @@ class LocusToGeneFeatureMatrixStep:
             session (Session): Session object that contains the Spark session
             features_list (list[str]): List of features to use for the model
             credible_set_path (str): Path to the credible set dataset necessary to build the feature matrix
+            credible_set_variant_path (str): Path to the variants of the credible sets
             variant_index_path (str | None): Path to the variant index dataset
             colocalisation_path (str | None): Path to the colocalisation dataset
             study_index_path (str | None): Path to the study index dataset
             target_index_path (str | None): Path to the target index dataset
             intervals_path (str | None): Path to the interval dataset
             gene_interactions_path (str | None): Path to the protein-protein interaction (PPI) dataset
+            go_path (str | None): Path to the `go` table of the platform release, used by the
+                pathway enrichment features
+            reactome_path (str | None): Path to the `reactome` table of the platform release,
+                used by the pathway enrichment features
+            baseline_expression_path (str | None): Path to the `baseline_expression` table of
+                the platform release, used by the enriched biosample colocalisation and the predicted pleiotropy prior
+                features
+            biosample_index_path (str | None): Path to the biosample index, used by the enriched
+                biosample colocalisation features to match the descendants of an enriched
+                biosample
+            mouse_phenotype_path (str | None): Path to the Open Targets `mouse_phenotype`
+                dataset, used by the predicted pleiotropy prior
+            target_essentiality_path (str | None): Path to the Open Targets
+                `target_essentiality` dataset, used by the predicted pleiotropy prior
             feature_matrix_path (str): Path to the L2G feature matrix output dataset
             append_null_features (bool): Whether to append null features to the feature matrix. Defaults to False.
+            pathway_p_value_adjusted_threshold (float): Largest adjusted p-value, exclusive, for a
+                pathway to count as enriched in the pathway features
+            pathway_min_pathway_size (int): Smallest number of protein-coding member genes a
+                pathway needs to enter the pathway features
+            pathway_max_pathway_size (int): Largest number of protein-coding member genes a
+                pathway may have to enter the pathway features
+            pathway_min_disease_genes (int): Smallest number of prioritised genes a disease needs,
+                over all chromosomes, to be tested for pathway enrichment
+            biosample_p_value_adjusted_threshold (float): Largest adjusted p-value, exclusive,
+                for a biosample to count as enriched in the enriched biosample colocalisation
+                features
+            biosample_min_disease_genes (int): Smallest number of prioritised genes a disease
+                needs in a specificity panel to be tested for biosample enrichment there
+            pleiotropy_prior_lambda_grid (list[float] | None): Ridge penalties searched by both
+                pleiotropy prior fits. Defaults to `10^-2` to `10^10` in steps of `10^0.5`.
+            pleiotropy_prior_min_term_size (int): Fewest protein-coding member genes a GO
+                term, Reactome pathway, mouse phenotype or interaction hub needs to become a
+                gene feature of the pleiotropy prior
+            pleiotropy_prior_max_term_size (int): Most protein-coding member genes it may have
+            pleiotropy_prior_string_min_score (float): Lowest STRING score of an interaction
+                in the pleiotropy prior's interaction features
+            pleiotropy_prior_intact_min_score (float): Lowest IntAct score of an interaction
+                in the pleiotropy prior's interaction features
+            approx_pops_min_genes (int): Fewest nearest genes a disease needs to get an
+                approxPops score
+            approx_pops_components (int): Number of principal components of the gene features
+                approxPops regresses on
+            approx_pops_group_expression_by_source (bool): Whether the expression level and
+                specificity of a source form one block of the approxPops weighting
+
+        Raises:
+            ValueError: If a requested feature is missing one of its inputs
         """
-        credible_set = StudyLocus.from_parquet(
+        credible_set = CredibleSet.from_parquet(
             session, credible_set_path, recursiveFileLookup=True
+        ).to_locus_view(
+            CredibleSetVariant.from_parquet(
+                session, credible_set_variant_path, recursiveFileLookup=True
+            )
         )
         studies = (
             StudyIndex.from_parquet(session, study_index_path, recursiveFileLookup=True)
@@ -122,6 +204,63 @@ class LocusToGeneFeatureMatrixStep:
             else None
         )
 
+        pathway_library = (
+            PathwayLibrary(
+                go=session.load_data(go_path, "parquet", recursiveFileLookup=True),
+                reactome=session.load_data(
+                    reactome_path, "parquet", recursiveFileLookup=True
+                ),
+            )
+            if go_path and reactome_path
+            else None
+        )
+
+        expression_specificity = (
+            ExpressionSpecificity(
+                baseline_expression=session.load_data(
+                    baseline_expression_path, "parquet", recursiveFileLookup=True
+                )
+            )
+            if baseline_expression_path
+            else None
+        )
+
+        biosample_index = (
+            BiosampleIndex.from_parquet(
+                session, biosample_index_path, recursiveFileLookup=True
+            )
+            if biosample_index_path
+            else None
+        )
+
+        pleiotropy_prior_inputs = None
+        if (
+            interactions is not None
+            and mouse_phenotype_path
+            and baseline_expression_path
+            and target_essentiality_path
+        ):
+            pleiotropy_prior_inputs = PleiotropyPriorInputs(
+                interactions=interactions,
+                mouse_phenotype=session.load_data(
+                    mouse_phenotype_path, "parquet", recursiveFileLookup=True
+                ),
+                baseline_expression=session.load_data(
+                    baseline_expression_path, "parquet", recursiveFileLookup=True
+                ),
+                target_essentiality=session.load_data(
+                    target_essentiality_path, "parquet", recursiveFileLookup=True
+                ),
+                lambda_grid=pleiotropy_prior_lambda_grid,
+                min_term_size=pleiotropy_prior_min_term_size,
+                max_term_size=pleiotropy_prior_max_term_size,
+                string_min_score=pleiotropy_prior_string_min_score,
+                intact_min_score=pleiotropy_prior_intact_min_score,
+                approx_pops_min_genes=approx_pops_min_genes,
+                approx_pops_components=approx_pops_components,
+                approx_pops_group_expression_by_source=approx_pops_group_expression_by_source,
+            )
+
         trans_pqtl_features = {
             "transPQtlColocH4Maximum",
             "transPQtlColocH4MaximumNeighbourhood",
@@ -137,6 +276,125 @@ class LocusToGeneFeatureMatrixStep:
                 "Provide `target_index_path`."
             )
 
+        pathway_features = {
+            "pathwayEnrichment500kb",
+            "pathwayEnrichment500kbNeighbourhood",
+            "pathwayCount",
+        }
+        if pathway_features.intersection(features_list) and (
+            pathway_library is None
+            or target_index is None
+            or studies is None
+            or variant_index is None
+        ):
+            raise ValueError(
+                "Pathway enrichment features need the GO and Reactome tables of the "
+                "release, the target index, the study index and the variant index. "
+                "Provide `go_path`, `reactome_path`, `target_index_path`, "
+                "`study_index_path` and `variant_index_path`."
+            )
+
+        pleiotropy_prior_features = FeatureFactory.features_depending_on(
+            PleiotropyPriorScores
+        )
+        if pleiotropy_prior_features.intersection(features_list) and (
+            pleiotropy_prior_inputs is None
+            or studies is None
+            or variant_index is None
+            or target_index is None
+        ):
+            raise ValueError(
+                "Predicted pleiotropy prior and approxPops features need the interaction, mouse phenotype, "
+                "baseline expression and target essentiality datasets, the study index, the "
+                "variant index and the target index. Provide `gene_interactions_path`, "
+                "`mouse_phenotype_path`, `baseline_expression_path`, "
+                "`target_essentiality_path`, `study_index_path`, `variant_index_path` and "
+                "`target_index_path`."
+            )
+
+        enriched_biosample_features = {
+            "eQtlColocH4MaximumEnrichedBiosample",
+            "eQtlColocH4MaximumEnrichedBiosampleNeighbourhood",
+        }
+        if enriched_biosample_features.intersection(features_list) and (
+            expression_specificity is None
+            or biosample_index is None
+            or coloc is None
+            or target_index is None
+            or studies is None
+            or variant_index is None
+        ):
+            raise ValueError(
+                "Enriched biosample colocalisation features need the baseline expression "
+                "table of the release, the biosample index, the colocalisations, the target "
+                "index, the study index and the variant index. Provide "
+                "`baseline_expression_path`, `biosample_index_path`, `colocalisation_path`, "
+                "`target_index_path`, `study_index_path` and `variant_index_path`."
+            )
+
+        study_loci_to_annotate = credible_set.filter(f.col("studyType") == "gwas")
+        # The enrichment is shared by every pathway feature, so it is computed once here.
+        pathway_scores = (
+            PathwayEnrichmentScores.from_release(
+                study_loci_to_annotate,
+                pathway_library=pathway_library,
+                study_index=studies,
+                study_locus=credible_set,
+                target_index=target_index,
+                variant_index=variant_index,
+                p_value_adjusted_threshold=pathway_p_value_adjusted_threshold,
+                min_pathway_size=pathway_min_pathway_size,
+                max_pathway_size=pathway_max_pathway_size,
+                min_disease_genes=pathway_min_disease_genes,
+            )
+            if pathway_features.intersection(features_list)
+            and pathway_library is not None
+            and studies is not None
+            and target_index is not None
+            and variant_index is not None
+            else None
+        )
+
+        # The enrichment is shared by both enriched biosample features, so it is computed once.
+        enriched_biosamples = (
+            EnrichedStudyBiosamples.from_release(
+                study_loci_to_annotate,
+                expression_specificity=expression_specificity,
+                biosample_index=biosample_index,
+                study_index=studies,
+                study_locus=credible_set,
+                target_index=target_index,
+                variant_index=variant_index,
+                p_value_adjusted_threshold=biosample_p_value_adjusted_threshold,
+                min_disease_genes=biosample_min_disease_genes,
+            )
+            if enriched_biosample_features.intersection(features_list)
+            and expression_specificity is not None
+            and biosample_index is not None
+            and studies is not None
+            and target_index is not None
+            and variant_index is not None
+            else None
+        )
+
+        # Both priors are fitted once here, and only those a requested feature needs.
+        pleiotropy_prior_scores = (
+            PleiotropyPriorScores.from_release(
+                pleiotropy_prior_inputs,
+                features_list,
+                study_locus=credible_set,
+                study_index=studies,
+                variant_index=variant_index,
+                target_index=target_index,
+            )
+            if pleiotropy_prior_features.intersection(features_list)
+            and pleiotropy_prior_inputs is not None
+            and studies is not None
+            and variant_index is not None
+            and target_index is not None
+            else None
+        )
+
         features_input_loader = L2GFeatureInputLoader(
             variant_index=variant_index,
             colocalisation=coloc,
@@ -145,9 +403,12 @@ class LocusToGeneFeatureMatrixStep:
             target_index=target_index,
             intervals=intervals,
             interactions=interactions,
+            pathway_scores=pathway_scores,
+            enriched_biosamples=enriched_biosamples,
+            pleiotropy_prior_scores=pleiotropy_prior_scores,
         )
 
-        fm = credible_set.filter(f.col("studyType") == "gwas").build_feature_matrix(
+        fm = study_loci_to_annotate.build_feature_matrix(
             features_list,
             features_input_loader,
             append_null_features=append_null_features,
@@ -167,9 +428,15 @@ class LocusToGeneFeatureMatrixStep:
                 target_index_df, on="geneId", how="inner"
             )
 
-        fm._df.coalesce(session.output_partitions).write.mode(
-            session.write_mode
-        ).parquet(feature_matrix_path)
+        try:
+            fm._df.coalesce(session.output_partitions).write.mode(
+                session.write_mode
+            ).parquet(feature_matrix_path)
+        finally:
+            if pathway_scores is not None:
+                pathway_scores.unpersist()
+            if enriched_biosamples is not None:
+                enriched_biosamples.unpersist()
 
 
 class LocusToGeneTrainTestSplitStep:
@@ -186,6 +453,7 @@ class LocusToGeneTrainTestSplitStep:
         test_parquet_path: str,
         features_list: list[str],
         test_size: float = 0.15,
+        credible_set_variant_path: str | None = None,
         variant_index_path: str | None = None,
         gene_interactions_path: str | None = None,
         predefined_test_parquet_path: str | None = None,
@@ -202,16 +470,17 @@ class LocusToGeneTrainTestSplitStep:
             test_parquet_path (str): Output path for the held-out test split parquet
             features_list (list[str]): Features to select from the feature matrix
             test_size (float): Proportion of study loci assigned to the test split. Defaults to 0.15.
+            credible_set_variant_path (str | None): Path to the variants of the credible sets (required for OTG gold standard)
             variant_index_path (str | None): Path to the variant index (required for OTG gold standard)
             gene_interactions_path (str | None): Path to the PPI dataset (required for OTG gold standard)
             predefined_test_parquet_path (str | None): Path to an existing test-split parquet
-                produced by a previous run of this step. When provided, the test set is loaded
-                as-is and the training set is derived by removing all studyLocusIds from the
-                annotated feature matrix whose positive genes overlap with the test set's positive
-                genes. ``test_size`` is ignored. Defaults to None (fresh hierarchical split).
+                produced before. Only its positive genes are used: the
+                current credible sets are split on them with ``_split_by_test_genes``, so the test
+                genes stay fixed across releases while credible sets and features are rebuilt.
+                ``test_size`` is ignored. Defaults to None (fresh hierarchical split).
             split_stats_path (str | None): Explicit path for the split statistics JSON file. Defaults to ``<train_parquet_path>_split_stats.json``.
         """
-        credible_set = StudyLocus.from_parquet(
+        credible_set = CredibleSet.from_parquet(
             session, credible_set_path, recursiveFileLookup=True
         )
         feature_matrix = L2GFeatureMatrix(
@@ -221,6 +490,7 @@ class LocusToGeneTrainTestSplitStep:
             session=session,
             gold_standard_curation_path=gold_standard_curation_path,
             credible_set=credible_set,
+            credible_set_variant_path=credible_set_variant_path,
             variant_index_path=variant_index_path,
             gene_interactions_path=gene_interactions_path,
         )
@@ -237,60 +507,51 @@ class LocusToGeneTrainTestSplitStep:
         to_unpersist = []
 
         if predefined_test_parquet_path:
-            predefined_test_sdf = session.spark.read.parquet(predefined_test_parquet_path).persist()
-            to_unpersist.append(predefined_test_sdf)
-
-            n_original_total: int = annotated_fm._df.count()
-            n_original_test: int = predefined_test_sdf.count()
-
-            # Positive gene IDs from the predefined test set.
-            test_positive_genes_sdf = predefined_test_sdf.filter(
-                f.col("goldStandardSet").isin([1, "positive"])
-            ).select("geneId").distinct()
-
-            # studyLocusIds in annotated_fm that contain at least one test-positive gene.
-            # The goldStandardSet label in annotated_fm is intentionally NOT checked here:
-            # a study locus whose gene label changed between runs (positive→negative) is
-            # still in test_sdf via the test_pairs join and must be kept out of training.
-            contaminating_sdf = (
-                annotated_fm._df.join(test_positive_genes_sdf, on="geneId", how="inner")
-                .select("studyLocusId")
+            # Only the positive genes of the predefined test set are used: the test credible
+            # sets, their negatives and their features are rebuilt from the current data.
+            test_genes_sdf = (
+                session.spark.read.parquet(predefined_test_parquet_path)
+                .filter(f.col("goldStandardSet").cast("string").isin(["1", "positive"]))
+                .select("geneId")
                 .distinct()
+                .persist()
             )
+            to_unpersist.append(test_genes_sdf)
 
-            # Train set: remove contaminating studyLocusIds entirely.
-            train_sdf = annotated_fm._df.join(
-                contaminating_sdf, on="studyLocusId", how="left_anti"
-            )
-
-            # Test set: re-derive features from current annotated_fm using the predefined pairs.
-            test_pairs_sdf = predefined_test_sdf.select("studyLocusId", "geneId")
-            test_sdf = annotated_fm._df.join(
-                test_pairs_sdf, on=["studyLocusId", "geneId"], how="inner"
+            train_sdf, test_sdf = self._split_by_test_genes(
+                annotated_fm._df, test_genes_sdf
             )
 
             # Apply label encoding in Spark (handles both string and already-encoded int values).
-            label_map = f.create_map(f.lit("negative"), f.lit(0), f.lit("positive"), f.lit(1))
+            label_map = f.create_map(
+                f.lit("negative"), f.lit(0), f.lit("positive"), f.lit(1)
+            )
             train_sdf = train_sdf.withColumn(
                 "goldStandardSet",
-                f.coalesce(label_map[f.col("goldStandardSet")], f.col("goldStandardSet").cast("int")),
+                f.coalesce(
+                    label_map[f.col("goldStandardSet")],
+                    f.col("goldStandardSet").cast("int"),
+                ),
             ).persist()
             test_sdf = test_sdf.withColumn(
                 "goldStandardSet",
-                f.coalesce(label_map[f.col("goldStandardSet")], f.col("goldStandardSet").cast("int")),
+                f.coalesce(
+                    label_map[f.col("goldStandardSet")],
+                    f.col("goldStandardSet").cast("int"),
+                ),
             ).persist()
             to_unpersist.extend([train_sdf, test_sdf])
 
+            n_original_total: int = annotated_fm._df.count()
             n_train: int = train_sdf.count()
-            n_test_new: int = test_sdf.count()
-            n_written_train, n_written_test = n_train, n_test_new
+            n_test: int = test_sdf.count()
+            n_written_train, n_written_test = n_train, n_test
             split_stats: dict[str, Any] = {
                 "n_original_total": n_original_total,
-                "n_original_test": n_original_test,
-                "n_test_new": n_test_new,
-                "n_lost_test": n_original_test - n_test_new,
+                "n_predefined_test_genes": test_genes_sdf.count(),
                 "n_train": n_train,
-                "n_lost_total": n_original_total - n_test_new - n_train,
+                "n_test": n_test,
+                "n_lost_total": n_original_total - n_train - n_test,
                 "train": self._compute_set_stats(train_sdf.toPandas()),
                 "test": self._compute_set_stats(test_sdf.toPandas()),
             }
@@ -326,10 +587,76 @@ class LocusToGeneTrainTestSplitStep:
         )
 
     @staticmethod
+    def _split_by_test_genes(
+        annotated_df: DataFrame, test_genes: DataFrame
+    ) -> tuple[DataFrame, DataFrame]:
+        """Split credible sets into train and test on a fixed list of test genes.
+
+        A credible set goes to the test set when all its positives are test genes, and to the
+        training set when it contains no test gene at all, positive or negative. Credible sets
+        with positives on both sides are dropped, so no positive gene is shared between the sets.
+
+        Args:
+            annotated_df (DataFrame): Annotated feature matrix with ``credibleSetId``, ``geneId``
+                and ``goldStandardSet``.
+            test_genes (DataFrame): Test genes in a ``geneId`` column.
+
+        Returns:
+            tuple[DataFrame, DataFrame]: Training and test rows.
+
+        Examples:
+            >>> df = spark.createDataFrame(
+            ...     [
+            ...         ("cs1", "g1", "positive"), ("cs1", "g2", "negative"),
+            ...         ("cs2", "g2", "positive"), ("cs2", "g3", "negative"),
+            ...         ("cs3", "g3", "positive"), ("cs3", "g1", "negative"),
+            ...         ("cs4", "g1", "positive"), ("cs4", "g2", "positive"),
+            ...     ],
+            ...     "credibleSetId string, geneId string, goldStandardSet string",
+            ... )
+            >>> genes = spark.createDataFrame([("g1",)], "geneId string")
+            >>> train, test = LocusToGeneTrainTestSplitStep._split_by_test_genes(df, genes)
+            >>> sorted(r.credibleSetId for r in train.select("credibleSetId").distinct().collect())
+            ['cs2']
+            >>> sorted(r.credibleSetId for r in test.select("credibleSetId").distinct().collect())
+            ['cs1']
+        """
+        genes = (
+            test_genes.select("geneId").distinct().withColumn("isTestGene", f.lit(True))
+        )
+        loci = (
+            annotated_df.join(f.broadcast(genes), on="geneId", how="left")
+            .withColumn("isTestGene", f.coalesce(f.col("isTestGene"), f.lit(False)))
+            .withColumn(
+                "isPositive",
+                f.col("goldStandardSet").cast("string").isin(["1", "positive"]),
+            )
+            .groupBy("credibleSetId")
+            .agg(
+                f.max("isTestGene").alias("hasTestGene"),
+                f.max(f.col("isPositive") & f.col("isTestGene")).alias(
+                    "hasTestPositive"
+                ),
+                f.max(f.col("isPositive") & ~f.col("isTestGene")).alias(
+                    "hasTrainPositive"
+                ),
+            )
+        )
+        train_loci = loci.filter(~f.col("hasTestGene")).select("credibleSetId")
+        test_loci = loci.filter(
+            f.col("hasTestPositive") & ~f.col("hasTrainPositive")
+        ).select("credibleSetId")
+        return (
+            annotated_df.join(train_loci, on="credibleSetId", how="semi"),
+            annotated_df.join(test_loci, on="credibleSetId", how="semi"),
+        )
+
+    @staticmethod
     def _parse_gold_standard(
         session: Session,
         gold_standard_curation_path: str,
-        credible_set: StudyLocus,
+        credible_set: CredibleSet,
+        credible_set_variant_path: str | None,
         variant_index_path: str | None,
         gene_interactions_path: str | None,
     ) -> L2GGoldStandard:
@@ -338,7 +665,8 @@ class LocusToGeneTrainTestSplitStep:
         Args:
             session (Session): Active Spark session.
             gold_standard_curation_path (str): Path to the gold standard curation file (parquet or JSON).
-            credible_set (StudyLocus): Credible set used for OTG curation parsing.
+            credible_set (CredibleSet): Credible set used for OTG curation parsing.
+            credible_set_variant_path (str | None): Path to the credible set variants (required for OTG format).
             variant_index_path (str | None): Path to variant index (required for OTG format).
             gene_interactions_path (str | None): Path to PPI dataset (required for OTG format).
 
@@ -361,14 +689,16 @@ class LocusToGeneTrainTestSplitStep:
                     _df=gold_standard_raw,
                     _schema=L2GGoldStandard.get_schema(),
                 )
-            case {"unexpected_columns": extra_columns} if "missing_mandatory_columns" not in schema_issues:
+            case {"unexpected_columns": extra_columns} if (
+                "missing_mandatory_columns" not in schema_issues
+            ):
                 return L2GGoldStandard(
                     _df=gold_standard_raw.drop(*extra_columns),
                     _schema=L2GGoldStandard.get_schema(),
                 )
             case {
                 "missing_mandatory_columns": [
-                    "studyLocusId",
+                    "credibleSetId",
                     "variantId",
                     "studyId",
                     "geneId",
@@ -383,14 +713,23 @@ class LocusToGeneTrainTestSplitStep:
                 ],
             }:
                 if gene_interactions_path is None:
-                    raise ValueError("Interactions are required for parsing OTG curation.")
+                    raise ValueError(
+                        "Interactions are required for parsing OTG curation."
+                    )
                 if variant_index_path is None:
-                    raise ValueError("Variant Index is required for parsing OTG curation.")
+                    raise ValueError(
+                        "Variant Index is required for parsing OTG curation."
+                    )
+                if credible_set_variant_path is None:
+                    raise ValueError(
+                        "Credible set variants are required for parsing OTG curation."
+                    )
                 interactions = session.load_data(
                     gene_interactions_path, "parquet", recursiveFileLookup=True
                 )
                 variant_index = VariantIndex.from_parquet(session, variant_index_path)
-                study_locus_overlap = StudyLocus(
+                # The credible sets led by a curated sentinel, and their variants.
+                curated_credible_sets = CredibleSet(
                     _df=credible_set.df.join(
                         gold_standard_raw.select(
                             f.concat_ws(
@@ -399,18 +738,33 @@ class LocusToGeneTrainTestSplitStep:
                                 f.col("sentinel_variant.locus_GRCh38.position"),
                                 f.col("sentinel_variant.alleles.reference"),
                                 f.col("sentinel_variant.alleles.alternative"),
-                            ).alias("variantId"),
+                            ).alias("leadVariantId"),
                             f.col("association_info.otg_id").alias("studyId"),
                         ),
-                        on=["studyId", "variantId"],
-                        how="inner",
+                        on=["studyId", "leadVariantId"],
+                        how="semi",
                     ),
-                    _schema=StudyLocus.get_schema(),
-                ).find_overlaps()
+                    _schema=CredibleSet.get_schema(),
+                )
+                curated_credible_set_variants = CredibleSetVariant(
+                    _df=CredibleSetVariant.from_parquet(
+                        session, credible_set_variant_path, recursiveFileLookup=True
+                    ).df.join(
+                        curated_credible_sets.df.select(
+                            f.col("id").alias("credibleSetId")
+                        ),
+                        on="credibleSetId",
+                        how="semi",
+                    ),
+                    _schema=CredibleSetVariant.get_schema(),
+                )
                 return L2GGoldStandard.from_otg_curation(
                     gold_standard_curation=gold_standard_raw,
+                    credible_set=curated_credible_sets,
                     variant_index=variant_index,
-                    study_locus_overlap=study_locus_overlap,
+                    study_locus_overlap=LocusOverlap.from_credible_sets(
+                        curated_credible_sets, curated_credible_set_variants
+                    ),
                     interactions=interactions,
                 )
             case _:
@@ -432,12 +786,14 @@ class LocusToGeneTrainTestSplitStep:
         stats: _SetStats = {
             "n_positive": int(positive.shape[0]),
             "n_negative": int((df["goldStandardSet"] == 0).sum()),
-            "n_unique_loci": int(df["studyLocusId"].nunique()),
+            "n_unique_loci": int(df["credibleSetId"].nunique()),
             "n_unique_positive_genes": int(positive["geneId"].nunique()),
         }
         if "traitFromSourceMappedId" in df.columns:
             stats["n_unique_positive_gene_disease_pairs"] = int(
-                positive[["geneId", "traitFromSourceMappedId"]].drop_duplicates().shape[0]
+                positive[["geneId", "traitFromSourceMappedId"]]
+                .drop_duplicates()
+                .shape[0]
             )
         return stats
 
@@ -456,7 +812,9 @@ class LocusToGeneTrainTestSplitStep:
         """
         from pathlib import Path
 
-        stats_path = split_stats_path or train_parquet_path.rstrip("/") + "_split_stats.json"
+        stats_path = (
+            split_stats_path or train_parquet_path.rstrip("/") + "_split_stats.json"
+        )
         if not stats_path.startswith("gs://"):
             Path(stats_path).parent.mkdir(parents=True, exist_ok=True)
         with pd.io.common.get_handle(stats_path, mode="wt") as ioargs:
@@ -580,7 +938,7 @@ class LocusToGeneStep:
                 raise ValueError("credible_set_path is required for predict mode.")
             if not feature_matrix_path:
                 raise ValueError("feature_matrix_path is required for predict mode.")
-            self.credible_set = StudyLocus.from_parquet(
+            self.credible_set = CredibleSet.from_parquet(
                 session, credible_set_path, recursiveFileLookup=True
             )
             self.feature_matrix = L2GFeatureMatrix(
@@ -678,7 +1036,9 @@ class LocusToGeneStep:
         # Reconstruct L2GFeatureMatrix for model metadata (column order, HF Hub upload).
         # Labels are decoded back to strings because export_to_hugging_face_hub calls
         # generate_train_test_split, which expects string-encoded labels.
-        label_map = f.create_map(f.lit(0), f.lit("negative"), f.lit(1), f.lit("positive"))
+        label_map = f.create_map(
+            f.lit(0), f.lit("negative"), f.lit(1), f.lit("positive")
+        )
         feature_matrix = L2GFeatureMatrix(
             _df=train_sdf.union(test_sdf).withColumn(
                 "goldStandardSet",
@@ -718,110 +1078,6 @@ class LocusToGeneStep:
                 )
 
 
-class LocusToGeneEvidenceStep:
-    """Locus to gene evidence step."""
-
-    def __init__(
-        self,
-        session: Session,
-        locus_to_gene_predictions_path: str,
-        credible_set_path: str,
-        study_index_path: str,
-        evidence_output_path: str,
-        locus_to_gene_threshold: float,
-    ) -> None:
-        """Initialise the step and generate disease/target evidence.
-
-        Args:
-            session (Session): Session object that contains the Spark session
-            locus_to_gene_predictions_path (str): Path to the L2G predictions dataset
-            credible_set_path (str): Path to the credible set dataset
-            study_index_path (str): Path to the study index dataset
-            evidence_output_path (str): Path to the L2G evidence output dataset. The output format is ndjson gzipped.
-            locus_to_gene_threshold (float, optional): Threshold to consider a gene as a target. Defaults to 0.05.
-        """
-        # Reading the predictions
-        locus_to_gene_prediction = L2GPrediction.from_parquet(
-            session, locus_to_gene_predictions_path
-        )
-        # Reading the credible set
-        credible_sets = StudyLocus.from_parquet(session, credible_set_path)
-
-        # Reading the study index
-        study_index = StudyIndex.from_parquet(session, study_index_path)
-
-        # Generate evidence and save file:
-        (
-            locus_to_gene_prediction.to_disease_target_evidence(
-                credible_sets, study_index, locus_to_gene_threshold
-            )
-            .coalesce(session.output_partitions)
-            .write.mode(session.write_mode)
-            .parquet(evidence_output_path)
-        )
-
-
-class LocusToGeneAssociationsStep:
-    """Locus to gene associations step."""
-
-    def __init__(
-        self,
-        session: Session,
-        evidence_input_path: str,
-        disease_index_path: str,
-        direct_associations_output_path: str,
-        indirect_associations_output_path: str,
-    ) -> None:
-        """Create direct and indirect association datasets.
-
-        Args:
-            session (Session): Session object that contains the Spark session
-            evidence_input_path (str): Path to the L2G evidence input dataset
-            disease_index_path (str): Path to disease index file
-            direct_associations_output_path (str): Path to the direct associations output dataset
-            indirect_associations_output_path (str): Path to the indirect associations output dataset
-        """
-        # Read in the disease index
-        disease_index = session.spark.read.parquet(disease_index_path).select(
-            f.col("id").alias("diseaseId"),
-            f.explode("ancestors").alias("ancestorDiseaseId"),
-        )
-
-        # Read in the L2G evidence
-        disease_target_evidence = session.spark.read.json(evidence_input_path).select(
-            f.col("targetFromSourceId").alias("targetId"),
-            f.col("diseaseFromSourceMappedId").alias("diseaseId"),
-            f.col("resourceScore"),
-        )
-
-        # Generate direct assocations and save file
-        (
-            disease_target_evidence.groupBy("targetId", "diseaseId")
-            .agg(f.collect_set("resourceScore").alias("scores"))
-            .select(
-                "targetId",
-                "diseaseId",
-                calculate_harmonic_sum(f.col("scores")).alias("harmonicSum"),
-            )
-            .write.mode(session.write_mode)
-            .parquet(direct_associations_output_path)
-        )
-
-        # Generate indirect assocations and save file
-        (
-            disease_target_evidence.join(disease_index, on="diseaseId", how="inner")
-            .groupBy("targetId", "ancestorDiseaseId")
-            .agg(f.collect_set("resourceScore").alias("scores"))
-            .select(
-                "targetId",
-                "ancestorDiseaseId",
-                calculate_harmonic_sum(f.col("scores")).alias("harmonicSum"),
-            )
-            .write.mode(session.write_mode)
-            .parquet(indirect_associations_output_path)
-        )
-
-
 class LocusToGeneModelTuningStep:
     """Run L2G cross-validation on pre-built, annotated train and test feature matrices.
 
@@ -848,7 +1104,7 @@ class LocusToGeneModelTuningStep:
         Args:
             session (Session): Session object that contains the Spark session
             train_feature_matrix_path (str): Path to the parquet file containing the
-                annotated training feature matrix.  Must include ``studyLocusId``,
+                annotated training feature matrix.  Must include ``credibleSetId``,
                 ``geneId``, a ``goldStandardSet`` column with values ``"positive"``/
                 ``"negative"`` (strings) or ``1``/``0`` (integers), and one column per feature.
             test_feature_matrix_path (str): Path to the parquet file containing the
@@ -908,9 +1164,7 @@ class LocusToGeneModelTuningStep:
             train_pd[effective_features].apply(pd.to_numeric).to_numpy()
         )
         y_train: np.ndarray = train_pd[label_col].apply(pd.to_numeric).to_numpy()
-        x_test: np.ndarray = (
-            test_pd[effective_features].apply(pd.to_numeric).to_numpy()
-        )
+        x_test: np.ndarray = test_pd[effective_features].apply(pd.to_numeric).to_numpy()
         y_test: np.ndarray = test_pd[label_col].apply(pd.to_numeric).to_numpy()
 
         trainer.train_df = train_pd

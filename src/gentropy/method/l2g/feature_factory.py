@@ -4,12 +4,14 @@
 from __future__ import annotations
 
 from typing import Any
-from collections.abc import Iterator, Mapping
+from collections.abc import Iterator, Mapping, Sequence
 
 from gentropy.dataset.l2g_features.colocalisation import (
     EQtlColocClppMaximumFeature,
     EQtlColocClppMaximumNeighbourhoodFeature,
     EQtlColocH4MaximumFeature,
+    EQtlColocH4MaximumEnrichedBiosampleFeature,
+    EQtlColocH4MaximumEnrichedBiosampleNeighbourhoodFeature,
     EQtlColocH4MaximumNeighbourhoodFeature,
     PQtlColocClppMaximumFeature,
     PQtlColocClppMaximumNeighbourhoodFeature,
@@ -32,6 +34,12 @@ from gentropy.dataset.l2g_features.distance import (
     DistanceTssMeanFeature,
     DistanceTssMeanNeighbourhoodFeature,
 )
+from gentropy.dataset.l2g_features.pleiotropy_prior import (
+    ApproxPopsFeature,
+    ApproxPopsNeighbourhoodFeature,
+    PredictedPleiotropyPriorFeature,
+    PredictedPleiotropyPriorNeighbourhoodFeature,
+)
 from gentropy.dataset.l2g_features.l2g_feature import FeatureDependencyType, L2GFeature
 from gentropy.dataset.l2g_features.other import (
     CredibleSetConfidenceFeature,
@@ -49,8 +57,13 @@ from gentropy.dataset.l2g_features.intervals import (
     E2gMeanFeature,
     E2gMeanNeighbourhoodFeature,
 )
+from gentropy.dataset.l2g_features.pathway import (
+    PathwayCountFeature,
+    PathwayEnrichmentFeature,
+    PathwayEnrichmentNeighbourhoodFeature,
+)
 from gentropy.dataset.l2g_gold_standard import L2GGoldStandard
-from gentropy.dataset.study_locus import StudyLocus
+from gentropy.dataset.credible_set import CredibleSetLocus
 
 
 class L2GFeatureInputLoader:
@@ -128,6 +141,8 @@ class FeatureFactory:
         "sQtlColocClppMaximumNeighbourhood": SQtlColocClppMaximumNeighbourhoodFeature,
         "eQtlColocH4Maximum": EQtlColocH4MaximumFeature,
         "eQtlColocH4MaximumNeighbourhood": EQtlColocH4MaximumNeighbourhoodFeature,
+        "eQtlColocH4MaximumEnrichedBiosample": EQtlColocH4MaximumEnrichedBiosampleFeature,
+        "eQtlColocH4MaximumEnrichedBiosampleNeighbourhood": EQtlColocH4MaximumEnrichedBiosampleNeighbourhoodFeature,
         "pQtlColocH4Maximum": PQtlColocH4MaximumFeature,
         "pQtlColocH4MaximumNeighbourhood": PQtlColocH4MaximumNeighbourhoodFeature,
         "sQtlColocH4Maximum": SQtlColocH4MaximumFeature,
@@ -140,6 +155,13 @@ class FeatureFactory:
         "vepMaximumNeighbourhood": VepMaximumNeighbourhoodFeature,
         "e2gMean": E2gMeanFeature,
         "e2gMeanNeighbourhood": E2gMeanNeighbourhoodFeature,
+        "pathwayEnrichment500kb": PathwayEnrichmentFeature,
+        "pathwayEnrichment500kbNeighbourhood": PathwayEnrichmentNeighbourhoodFeature,
+        "pathwayCount": PathwayCountFeature,
+        "predictedPleiotropyPrior": PredictedPleiotropyPriorFeature,
+        "predictedPleiotropyPriorNeighbourhood": PredictedPleiotropyPriorNeighbourhoodFeature,
+        "approxPops": ApproxPopsFeature,
+        "approxPopsNeighbourhood": ApproxPopsNeighbourhoodFeature,
         "geneCount500kb": GeneCountFeature,
         "proteinGeneCount500kb": ProteinGeneCountFeature,
         "isProteinCoding": ProteinCodingFeature,
@@ -148,17 +170,39 @@ class FeatureFactory:
 
     def __init__(
         self: FeatureFactory,
-        study_loci_to_annotate: StudyLocus | L2GGoldStandard,
+        study_loci_to_annotate: CredibleSetLocus | L2GGoldStandard,
         features_list: list[str],
     ) -> None:
         """Initializes the factory.
 
         Args:
-            study_loci_to_annotate (StudyLocus | L2GGoldStandard): The dataset containing study loci that will be used for annotation
+            study_loci_to_annotate (CredibleSetLocus | L2GGoldStandard): The dataset containing study loci that will be used for annotation
             features_list (list[str]): list of features to compute.
         """
         self.study_loci_to_annotate = study_loci_to_annotate
         self.features_list = features_list
+
+    @classmethod
+    def features_depending_on(
+        cls: type[FeatureFactory], dependency_type: type
+    ) -> set[str]:
+        """Names of the registered features that take a given dependency type.
+
+        Args:
+            dependency_type (type): Dependency type, e.g. a dataset class
+
+        Returns:
+            set[str]: Feature names
+        """
+        names = set()
+        for name, feature_cls in cls.feature_mapper.items():
+            declared = feature_cls.feature_dependency_type
+            types: list[Any] = (
+                list(declared) if isinstance(declared, Sequence) else [declared]
+            )
+            if dependency_type in types:
+                names.add(name)
+        return names
 
     def generate_features(
         self: FeatureFactory,
