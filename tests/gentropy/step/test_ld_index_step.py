@@ -30,10 +30,10 @@ def _index(spark: SparkSession, rows: list[tuple[str, str, float]]) -> LDIndex:
     )
 
 
-def test_write_replaces_only_the_populations_written(
+def test_write_replaces_only_the_chromosomes_written(
     spark: SparkSession, tmp_path: Path
 ) -> None:
-    """Rebuilding a population replaces all of it and leaves the others as they were."""
+    """Rebuilding a chromosome of a population leaves its other chromosomes and the other populations."""
     path = (tmp_path / "ld_index").as_posix()
     LDIndexStep._write(
         _index(spark, [("nfe", "1", 0.1), ("nfe", "2", 0.1)]), path, "nfe"
@@ -46,6 +46,7 @@ def test_write_replaces_only_the_populations_written(
     assert sorted((row.population, row.chromosome, row.r) for row in rows) == [
         ("fin", "1", 0.2),
         ("nfe", "1", 0.3),
+        ("nfe", "2", 0.1),
     ]
 
 

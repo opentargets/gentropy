@@ -70,8 +70,9 @@ class LDIndexStep:
     """Build the LD index of each population, from Pan-UKBB and FinnGen.
 
     Each population is written to its own ``population=<label>`` directory of
-    ``ld_index_out`` and replaces only that directory, so one population can be
-    rebuilt without the others.
+    ``ld_index_out``, one ``chromosome=<chr>`` directory each, and replaces only the
+    chromosomes it writes, so one population or chromosome can be rebuilt without
+    the others.
 
     The default matrices are Pan-UKBB's public S3 bucket, read anonymously as in
     ``PanUKBBLDAlignmentStep``; ``gs://panukbb-ld-matrixes`` mirrors AFR, CSA and EUR.
@@ -108,8 +109,7 @@ class LDIndexStep:
             finngen_ld_matrix_path (str | None): FinnGen LD files; None skips FinnGen.
             min_r2 (float): Smallest r2 kept.
             chromosomes (list[str] | None): Build only these chromosomes, such as ``["22"]``,
-                reading only their blocks of the Pan-UKBB matrices; None builds all. The
-                written population then holds only these chromosomes.
+                reading only their blocks of the Pan-UKBB matrices; None builds all.
         """
         pan_ukbb = PanUKBBLDMatrix(pan_ukbb_bm_path=pan_ukbb_bm_template)
         for population in pan_ukbb_populations:
@@ -160,10 +160,11 @@ class LDIndexStep:
 
     @staticmethod
     def _write(ld_index: LDIndex, path: str, population: str) -> None:
-        """Write one population, replacing whatever the index held for it.
+        """Write one population, replacing the chromosomes it holds.
 
         The population is written to its own ``population=<label>`` directory, which
-        Spark reads back as the ``population`` partition column. The pairs are cached
+        Spark reads back as the ``population`` partition column. Only the chromosomes
+        written are replaced; the population's other chromosomes are kept. The pairs are cached
         on disk first: the range partitioning samples them before the write reads them,
         and the matrix is read once.
 
@@ -180,6 +181,7 @@ class LDIndexStep:
                 .sortWithinPartitions("variantId", "tagVariantId")
                 .write.partitionBy("chromosome")
                 .mode("overwrite")
+                .option("partitionOverwriteMode", "dynamic")
                 .parquet(f"{path.rstrip('/')}/population={population}")
             )
         finally:
