@@ -25,13 +25,6 @@ PAN_UKBB_BM_PATH = "gs://panukbb-ld-matrixes/UKBB.{POP}.ldadj"
 # Pan-UKBB variant LD index with alleles aligned to the variant annotation, per population.
 PAN_UKBB_ANNOTATION_PATH = "gs://panukbb-ld-matrixes/UKBB.{POP}.aligned.parquet"
 
-# Pan-UKBB populations with an LD matrix.
-PAN_UKBB_POPULATIONS = [
-    "AFR",  # African
-    "CSA",  # Central/South Asian
-    "EUR",  # European
-]
-
 # The LD population label of each Pan-UKBB population, as in `ldPopulationStructure`.
 PAN_UKBB_LD_POPULATIONS: dict[str, str] = {
     "AFR": "afr",  # African
@@ -53,7 +46,6 @@ class PanUKBBLDMatrix:
         self,
         pan_ukbb_ht_path: str = PAN_UKBB_HT_PATH,
         pan_ukbb_bm_path: str = PAN_UKBB_BM_PATH,
-        ld_populations: list[str] = PAN_UKBB_POPULATIONS,
         ukbb_annotation_path: str = PAN_UKBB_ANNOTATION_PATH,
     ):
         """Initialize.
@@ -63,12 +55,10 @@ class PanUKBBLDMatrix:
         Args:
             pan_ukbb_ht_path (str): Path to hail table, source: gs://ukb-diverse-pops-public/ld_release
             pan_ukbb_bm_path (str): Path to hail block matrix
-            ld_populations (list[str]): List of populations
             ukbb_annotation_path (str): Path to pan-ukbb variant LD index with alleles flipped to match the order in OT variant annotation
         """
         self.pan_ukbb_ht_path = pan_ukbb_ht_path
         self.pan_ukbb_bm_path = pan_ukbb_bm_path
-        self.ld_populations = ld_populations
         self.ukbb_annotation_output_path = ukbb_annotation_path
 
     @staticmethod
