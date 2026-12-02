@@ -14,7 +14,6 @@ Available options:
         credible_set_qc
         ...
         susie_finemapping
-        training_set
         window_based_clumping
 
 Set the environment variable HYDRA_FULL_ERROR=1 for a complete stack trace.

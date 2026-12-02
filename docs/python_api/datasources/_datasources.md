@@ -34,10 +34,6 @@ This section contains information about the data source harmonisation tools avai
 
 1. [GnomAD](gnomad/_gnomad.md) v2.1.1 LD matrixes (7 ancestries)
 
-## Locus-to-gene gold standard
-
-1. [Open Targets training set](open_targets/l2g_gold_standard.md)
-
 ## Gene annotation
 
 1. [Open Targets Platform Target Dataset](open_targets/_open_targets.md) (derived from Ensembl)
