@@ -18,6 +18,7 @@ This section contains information about the data source harmonisation tools avai
 4. [BigBrain (brain eQTL/sQTL)](bigbrain/_bigbrain.md)
 5. [eQTLGen single-cell (sc-eQTL/co-eQTL)](eqtlgen/_eqtlgen.md)
 6. [SLE-map (sc-eQTL)](sle_map/_sle_map.md)
+7. [TenK10K (sc-eQTL)](tenk10k/_tenk10k.md)
 
 ## Protein complexes
 

@@ -297,6 +297,20 @@ class SleMapIngestionConfig(StepConfig):
 
 
 @dataclass
+class TenK10KIngestionConfig(StepConfig):
+    """TenK10K phase 1 single-cell eQTL ingestion step configuration."""
+
+    credible_set_path: str = MISSING
+    dataset_metadata_path: str = MISSING
+    study_index_output_path: str = MISSING
+    credible_set_output_path: str = MISSING
+    credible_set_variant_output_path: str = MISSING
+    # As for the eQTL Catalogue and SLE-map ingestions; None keeps every credible set:
+    lead_pvalue_threshold: float | None = 1e-3
+    _target_: str = "gentropy.tenk10k_ingestion.TenK10KIngestionStep"
+
+
+@dataclass
 class LDIndexConfig(StepConfig):
     """LD index step configuration."""
 
@@ -958,6 +972,7 @@ def register_config() -> None:
 
     cs.store(group="step", name="eqtlgen_ingestion", node=EqtlGenIngestionConfig)
     cs.store(group="step", name="sle_map_ingestion", node=SleMapIngestionConfig)
+    cs.store(group="step", name="tenk10k_ingestion", node=TenK10KIngestionConfig)
     cs.store(group="step", name="pics", node=PICSConfig)
     cs.store(group="step", name="gnomad_variants", node=GnomadVariantConfig)
     cs.store(group="step", name="ukb_ppp_eur_sumstat_preprocess", node=UkbPppEurConfig)
