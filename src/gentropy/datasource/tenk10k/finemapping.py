@@ -87,8 +87,8 @@ class TenK10KFinemapping:
 
         SuSiE's `PIP` combines all single effects of a gene, while a credible set's posterior is
         that of its own effect, alpha. Where no other effect puts weight on the members, the two
-        agree and the PIPs of a 95% credible set sum to between 0.95 and 1, as for most of the
-        TenK10K credible sets. In the others the PIPs sum to more than 1 (up to 3.25), as other
+        agree and the PIPs of a 95% credible set sum to between 0.95 and 1, as for 78% of the
+        TenK10K credible sets. In the others the PIPs sum to more than 1 (up to 4.75), as other
         effects of the gene also put weight on the members. Most likely these are effects whose
         credible set was not reported, so where the weight lies is unknown. The PIPs are then
         scaled to sum to 1, which spreads the excess over the members in proportion.
