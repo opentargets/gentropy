@@ -1,0 +1,4 @@
+study_id	dataset_id	study_label	sample_group	tissue_id	tissue_label	condition_label	sample_size	quant_method	pmid	study_type	ingest_type
+QTS000064	QTD001283	TenK10K_phase1	ASDC	CL_0000451	dendritic cell	naive	751	ge	42951973	single-cell	ingested
+QTS000064	QTD001284	TenK10K_phase1	B_intermediate	CL_0000236	B cell	naive	1918	ge	42951973	single-cell	ingested
+QTS000064	QTD001287	TenK10K_phase1	CD14_Mono	CL_0000860	classical monocyte	naive	1892	ge	42951973	single-cell	ingested
