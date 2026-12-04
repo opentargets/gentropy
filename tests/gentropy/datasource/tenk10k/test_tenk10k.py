@@ -144,6 +144,52 @@ class TestCredibleSets:
         assert row.conditionalBeta is None
 
 
+def test_variant_id_from_position(session: Session, tmp_path: Path) -> None:
+    """The variant id comes from the position, not the `variant` string, which can be in scientific notation."""
+    pd = pytest.importorskip("pandas")
+    path = tmp_path / "QTD001300.credible_sets.parquet"
+    pd.DataFrame(
+        {
+            "molecular_trait_id": ["ENSG1"],
+            "gene_id": ["ENSG1"],
+            "region": ["chr16:30900000-31100000"],
+            "chromosome": ["16"],
+            "position": [31000000.0],
+            "ref": ["C"],
+            "alt": ["CT"],
+            "variant": ["chr16_3.1e+07_C_CT"],
+            "pvalue": [1e-10],
+            "beta": [0.1],
+            "se": [0.01],
+            "ac": [100.0],
+            "pip": [1.0],
+            "cs_id": ["ENSG1_L1"],
+        }
+    ).to_parquet(path)
+    members = TenK10KFinemapping.members(
+        TenK10KFinemapping.read_credible_sets(session, str(path)),
+        session.spark.createDataFrame(
+            [
+                (
+                    "QTS000064",
+                    "QTD001300",
+                    "TenK10K_phase1",
+                    "dnT",
+                    "CL_0002489",
+                    "naive",
+                    1737,
+                    "ge",
+                    "42951973",
+                    "single-cell",
+                )
+            ],
+            "study_id string, dataset_id string, study_label string, sample_group string, tissue_id string, "
+            "condition_label string, sample_size int, quant_method string, pmid string, study_type string",
+        ),
+    )
+    assert [r.variantId for r in members.collect()] == ["16_31000000_C_CT"]
+
+
 class TestStudyIndex:
     """TenK10K study index."""
 

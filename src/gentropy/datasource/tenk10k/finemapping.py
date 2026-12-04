@@ -51,6 +51,10 @@ class TenK10KFinemapping:
         (`ma_samples`, `r2`, `median_tpm`, `cs_min_r2`) as booleans, so they are read with
         their own types and cast here, rather than with the eQTL Catalogue schema.
 
+        The variant is read as its chromosome, position and alleles, not as the `variant`
+        string, which gives some round positions in scientific notation (`chr16_3.1e+07_C_CT`
+        for position 31,000,000).
+
         Args:
             session (Session): Session object.
             credible_set_path (str | list[str]): Path(s) or glob of the `QTD*.credible_sets.parquet` files.
@@ -70,7 +74,8 @@ class TenK10KFinemapping:
             f.col("region").cast("string"),
             f.col("chromosome").cast("string"),
             f.col("position").cast(IntegerType()),
-            f.col("variant").cast("string"),
+            f.col("ref").cast("string"),
+            f.col("alt").cast("string"),
             f.col("pvalue").cast("double"),
             f.col("beta").cast("double"),
             f.col("se").cast("double"),
@@ -149,7 +154,13 @@ class TenK10KFinemapping:
             .withColumn("chromosome", chromosome)
             .select(
                 *keys,
-                f.regexp_replace(f.col("variant"), r"^chr", "").alias("variantId"),
+                f.concat_ws(
+                    "_",
+                    f.col("chromosome"),
+                    f.col("position"),
+                    f.col("ref"),
+                    f.col("alt"),
+                ).alias("variantId"),
                 f.col("chromosome"),
                 # The region spans the gene's tested variants: chrN:start-end.
                 f.greatest(
