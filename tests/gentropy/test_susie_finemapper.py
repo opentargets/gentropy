@@ -522,6 +522,16 @@ class TestStudyConstraints:
         """A GWAS of one allowed ancestry, with summary statistics and clean QC, is fine-mapped."""
         assert self._run(session, tmp_path) is None
 
+    @pytest.mark.parametrize("population", ["nfe", "csa", "afr"])
+    def test_allowed_population(
+        self, session: Session, tmp_path: Path, population: str
+    ) -> None:
+        """Studies of nfe, csa or afr major ancestry are fine-mapped."""
+        assert (
+            self._run(session, tmp_path, ldPopulationStructure=[(population, 1.0)])
+            is None
+        )
+
     def test_pqtl_study(self, session: Session, tmp_path: Path) -> None:
         """Studies of pQTLs are fine-mapped, as GWAS are."""
         assert self._run(session, tmp_path, studyType="pqtl") is None
@@ -541,6 +551,7 @@ class TestStudyConstraints:
                 "hasAllowedAnalysisFlags",
             ),
             ({"ldPopulationStructure": [("fin", 1.0)]}, "hasAllowedMajorAncestry"),
+            ({"ldPopulationStructure": [("eas", 1.0)]}, "hasAllowedMajorAncestry"),
             (
                 {"ldPopulationStructure": [("nfe", 0.9), ("afr", 0.1)]},
                 "hasAllowedMajorAncestry",

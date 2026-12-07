@@ -39,7 +39,6 @@ from pyspark.sql import DataFrame, Row
 
 from gentropy.common.ld import major_population
 from gentropy.common.session import Session
-from gentropy.common.types import LDPopulation
 from gentropy.dataset.credible_set import (
     CredibleSet,
     CredibleSetVariant,
@@ -58,6 +57,7 @@ from gentropy.dataset.study_locus import (
 )
 from gentropy.method.carma import CARMA
 from gentropy.method.fine_mapping.constraint import (
+    SUSIE_LD_POPULATIONS,
     HasAllowedAnalysisFlags,
     HasAllowedMajorAncestry,
     HasSumstats,
@@ -110,7 +110,7 @@ def study_constraints() -> list[MethodConstraint]:
             ]
         ),
         HasAllowedMajorAncestry(
-            allowed_ancestries=[LDPopulation.NFE, LDPopulation.AFR, LDPopulation.EAS],
+            allowed_ancestries=SUSIE_LD_POPULATIONS,
             relative_sample_size_threshold=0.95,
         ),
     ]
@@ -809,9 +809,6 @@ class SusieFineMapperStep:
             return None
 
         major_population_name = study[0]["majorPopulation"]
-        # This is a temporary solution
-        if major_population_name == "eas":
-            major_population_name = "csa"
 
         N_total = (
             DEFAULT_SAMPLE_SIZE
