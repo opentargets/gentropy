@@ -93,6 +93,11 @@ def test_aggregate_and_map_ancestries__correctness(spark: SparkSession) -> None:
             id="south and central asian",
         ),
         pytest.param(
+            [("Asian unspecified", 10)],
+            [("csa", 1.0)],
+            id="asian unspecified",
+        ),
+        pytest.param(
             [("Greater Middle Eastern (Middle Eastern, North African or Persian)", 10)],
             [("mid", 1.0)],
             id="middle eastern",
