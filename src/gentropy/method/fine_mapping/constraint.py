@@ -29,7 +29,7 @@ from gentropy.dataset.study_index import (
 )
 from gentropy.method.ld import LDAnnotator
 
-# The major populations SuSiE-based fine-mapping accepts: those with a Pan-UKBB LD panel.
+# The major populations SuSiE-based fine-mapping accepts: those with a Pan-UKBB LD matrix on our bucket.
 SUSIE_LD_POPULATIONS = [LDPopulation.NFE, LDPopulation.CSA, LDPopulation.AFR]
 
 
