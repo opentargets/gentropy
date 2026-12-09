@@ -1,0 +1,5482 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+        <link rel="prev" href="../_methods/">
+      
+      
+        <link rel="next" href="../carma/">
+      
+      
+      <link rel="icon" href="../../../assets/imgs/favicon.png">
+      <meta name="generator" content="mkdocs-1.5.3, mkdocs-material-9.5.18">
+    
+    
+      
+        <title>Study locus annotation - Open Targets Gentropy</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.66ac8b77.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../css/timeago.css">
+    
+      <link rel="stylesheet" href="../../../assets/_mkdocstrings.css">
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="blue-grey" data-md-color-accent="light-blue">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#gentropy.method.annotation" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="Open Targets Gentropy" class="md-header__button md-logo" aria-label="Open Targets Gentropy" data-md-component="logo">
+      
+  <img src="../../../assets/imgs/otlogo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3V6m0 5h18v2H3v-2m0 5h18v2H3v-2Z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Open Targets Gentropy
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Study locus annotation
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="blue-grey" data-md-color-accent="light-blue"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 6H7c-3.31 0-6 2.69-6 6s2.69 6 6 6h10c3.31 0 6-2.69 6-6s-2.69-6-6-6zm0 10H7c-2.21 0-4-1.79-4-4s1.79-4 4-4h10c2.21 0 4 1.79 4 4s-1.79 4-4 4zM7 9c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="blue-grey" data-md-color-accent="light-blue"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 7H7a5 5 0 0 0-5 5 5 5 0 0 0 5 5h10a5 5 0 0 0 5-5 5 5 0 0 0-5-5m0 8a3 3 0 0 1-3-3 3 3 0 0 1 3-3 3 3 0 0 1 3 3 3 3 0 0 1-3 3Z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var media,input,key,value,palette=__md_get("__palette");if(palette&&palette.color){"(prefers-color-scheme)"===palette.color.media&&(media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']"),palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent"));for([key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      <label class="md-header__button md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5Z"/></svg>
+      </label>
+      <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5Z"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11h12Z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41Z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/opentargets/gentropy" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.5.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M439.55 236.05 244 40.45a28.87 28.87 0 0 0-40.81 0l-40.66 40.63 51.52 51.52c27.06-9.14 52.68 16.77 43.39 43.68l49.66 49.66c34.23-11.8 61.18 31 35.47 56.69-26.49 26.49-70.21-2.87-56-37.34L240.22 199v121.85c25.3 12.54 22.26 41.85 9.08 55a34.34 34.34 0 0 1-48.55 0c-17.57-17.6-11.07-46.91 11.25-56v-123c-20.8-8.51-24.6-30.74-18.64-45L142.57 101 8.45 235.14a28.86 28.86 0 0 0 0 40.81l195.61 195.6a28.86 28.86 0 0 0 40.8 0l194.69-194.69a28.86 28.86 0 0 0 0-40.81z"/></svg>
+  </div>
+  <div class="md-source__repository">
+    opentargets/gentropy
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../.." class="md-tabs__link">
+        
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../installation/" class="md-tabs__link">
+        
+  
+    
+  
+  Installation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../howto/_howto/" class="md-tabs__link">
+        
+  
+    
+  
+  How-to
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../development/_development/" class="md-tabs__link">
+        
+  
+    
+  
+  Development
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+    
+  
+  
+    <li class="md-tabs__item md-tabs__item--active">
+      <a href="../../_python_api/" class="md-tabs__link">
+        
+  
+    
+  
+  Python API
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="Open Targets Gentropy" class="md-nav__button md-logo" aria-label="Open Targets Gentropy" data-md-component="logo">
+      
+  <img src="../../../assets/imgs/otlogo.png" alt="logo">
+
+    </a>
+    Open Targets Gentropy
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/opentargets/gentropy" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.5.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M439.55 236.05 244 40.45a28.87 28.87 0 0 0-40.81 0l-40.66 40.63 51.52 51.52c27.06-9.14 52.68 16.77 43.39 43.68l49.66 49.66c34.23-11.8 61.18 31 35.47 56.69-26.49 26.49-70.21-2.87-56-37.34L240.22 199v121.85c25.3 12.54 22.26 41.85 9.08 55a34.34 34.34 0 0 1-48.55 0c-17.57-17.6-11.07-46.91 11.25-56v-123c-20.8-8.51-24.6-30.74-18.64-45L142.57 101 8.45 235.14a28.86 28.86 0 0 0 0 40.81l195.61 195.6a28.86 28.86 0 0 0 40.8 0l194.69-194.69a28.86 28.86 0 0 0 0-40.81z"/></svg>
+  </div>
+  <div class="md-source__repository">
+    opentargets/gentropy
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Home
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../installation/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Installation
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../howto/_howto/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    How-to
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            How-to
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_1" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../howto/command_line/_command_line/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    Command line
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3_1" id="__nav_3_1_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_1">
+            <span class="md-nav__icon md-icon"></span>
+            Command line
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../howto/command_line/run_step_in_cli/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Run step in cli
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../howto/command_line/run_step_using_config/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Run step using config
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../howto/tutorials/_tutorials/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    Tutorials
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            Tutorials
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../howto/tutorials/a_creating_spark_session/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Creating a Spark Session
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../howto/tutorials/b_create_dataset/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Create a dataset
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../howto/tutorials/c_applying_methods/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Applying methods
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../howto/tutorials/d_inspect_dataset/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Inspect a dataset
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../development/_development/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    Development
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            Development
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../development/contributing/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Contributing guidelines
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../development/troubleshooting/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Troubleshooting
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../_python_api/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    Python API
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            Python API
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_1" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../assets/_assets/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    Assets
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5_1" id="__nav_5_1_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_1">
+            <span class="md-nav__icon md-icon"></span>
+            Assets
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../assets/variant_consequences/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Variant Consequences
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_2" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../common/_common/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    Common
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5_2" id="__nav_5_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_2">
+            <span class="md-nav__icon md-icon"></span>
+            Common
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../common/genomic_region/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    genomic_region
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../common/processing/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    processing
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../common/session/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    session
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../common/spark/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    spark
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../common/stats/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    stats
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../common/types/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    types
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../common/udf/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    udf
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_3" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../datasets/_datasets/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    Datasets
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5_3" id="__nav_5_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_3">
+            <span class="md-nav__icon md-icon"></span>
+            Datasets
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../datasets/biosample_index/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Biosample index
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../datasets/colocalisation/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Colocalisation
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../datasets/credible_set/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Credible Set
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../datasets/effector_gene_list/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Effector Gene List
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../datasets/fine_mapping/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Fine-Mapping Datasets
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../datasets/interactions/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Interactions
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../datasets/intervals/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Intervals
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../datasets/l2g_feature_matrix/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    L2G Feature Matrix
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../datasets/l2g_gold_standard/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    L2G Gold Standard
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../datasets/l2g_prediction/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    L2G Prediction
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../datasets/ld_index/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    LD Index
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../datasets/locus_overlap/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Locus Overlap
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../datasets/molecular_complex/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Molecular Complex
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../datasets/pathway_enrichment/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Pathway enrichment
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../datasets/pathway_index/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Pathway index
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../datasets/study_index/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Study Index
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../datasets/study_locus/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Study Locus
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../datasets/summary_statistics/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Summary Statistics
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../datasets/summary_statistics_qc/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Summary Statistics Quality Control
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../datasets/target_index/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Target Index
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../datasets/variant_direction/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Variant Direction
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../datasets/variant_index/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Variant index
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_3_23" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../datasets/l2g_features/_l2g_feature/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    L2g features
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5_3_23" id="__nav_5_3_23_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_5_3_23_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_3_23">
+            <span class="md-nav__icon md-icon"></span>
+            L2g features
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../datasets/l2g_features/colocalisation/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    From colocalisation
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../datasets/l2g_features/distance/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    From distance
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../datasets/l2g_features/intervals/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Epigenetic regulatory region features
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../datasets/l2g_features/other/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Other features
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../datasets/l2g_features/pathway/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Pathway enrichment features
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../datasets/l2g_features/vep/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    From VEP
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_4" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../datasources/_datasources/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    Datasources
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5_4" id="__nav_5_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_4">
+            <span class="md-nav__icon md-icon"></span>
+            Datasources
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_4_1" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../datasources/bigbrain/_bigbrain/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    Bigbrain
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5_4_1" id="__nav_5_4_1_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_5_4_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_4_1">
+            <span class="md-nav__icon md-icon"></span>
+            Bigbrain
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../datasources/bigbrain/study_index/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    BigBrain Study Index
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../datasources/bigbrain/finemapping/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    BigBrain Fine-mapping
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../datasources/biosample_ontologies/_biosample_ontologies/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Biosample Ontologies
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../datasources/complex_portal/_complex_portal/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Complex Portal
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_4_4" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../datasources/deCODE/_decode/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    deCODE
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5_4_4" id="__nav_5_4_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_5_4_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_4_4">
+            <span class="md-nav__icon md-icon"></span>
+            deCODE
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../datasources/deCODE/manifest/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    deCODE manifest
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../datasources/deCODE/aptamer_metadata/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    deCODE Aptamer Metadata
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../datasources/deCODE/study_index/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    deCODE Study Index
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../datasources/deCODE/summary_stats/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    deCODE Summary Statistics
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_4_5" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../datasources/eqtl_catalogue/_eqtl_catalogue/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    Eqtl catalogue
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5_4_5" id="__nav_5_4_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_5_4_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_4_5">
+            <span class="md-nav__icon md-icon"></span>
+            Eqtl catalogue
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../datasources/eqtl_catalogue/finemapping/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Fine mapping results
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../datasources/eqtl_catalogue/study_index/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Study Index
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../datasources/eqtl_catalogue/summary_stats/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Summary Stats
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_4_6" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../datasources/finngen/_finngen/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    Finngen
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5_4_6" id="__nav_5_4_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_5_4_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_4_6">
+            <span class="md-nav__icon md-icon"></span>
+            Finngen
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../datasources/finngen/efo_mapping/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    FinnGen EFO Phenotype Mapping
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../datasources/finngen/finemapping/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Finemapping
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../datasources/finngen/study_index/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Study Index
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../datasources/finngen/summary_stats/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Summary Statistics
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_4_7" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../datasources/finngen_meta/_finngen_meta/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    Finngen meta
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5_4_7" id="__nav_5_4_7_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_5_4_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_4_7">
+            <span class="md-nav__icon md-icon"></span>
+            Finngen meta
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../datasources/finngen_meta/finngen_manifest/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    FinnGen Meta Analysis Manifest
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../datasources/finngen_meta/study_index/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    FinnGen Meta Analysis Study Index
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../datasources/finngen_meta/summary_stats/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    FinnGen Meta Analysis Summary Statistics
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_4_8" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../datasources/finngen_multiome/_finngen_multiome/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    Finngen multiome
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5_4_8" id="__nav_5_4_8_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_5_4_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_4_8">
+            <span class="md-nav__icon md-icon"></span>
+            Finngen multiome
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../datasources/finngen_multiome/finemapping/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Finemapping
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../datasources/finngen_multiome/study_index/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Study Index
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_4_9" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../datasources/gnomad/_gnomad/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    Gnomad
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5_4_9" id="__nav_5_4_9_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_5_4_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_4_9">
+            <span class="md-nav__icon md-icon"></span>
+            Gnomad
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../datasources/gnomad/gnomad_ld/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    LD Matrix
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../datasources/gnomad/gnomad_variants/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Variants
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_4_10" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../datasources/gwas_catalog/_gwas_catalog/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    Gwas catalog
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5_4_10" id="__nav_5_4_10_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_5_4_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_4_10">
+            <span class="md-nav__icon md-icon"></span>
+            Gwas catalog
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../datasources/gwas_catalog/associations/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Associations
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../datasources/gwas_catalog/study_index/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Study Index
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../datasources/gwas_catalog/study_splitter/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Study Splitter
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../datasources/gwas_catalog/summary_statistics/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Summary statistics
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_4_11" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../datasources/open_targets/_open_targets/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    Open targets
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5_4_11" id="__nav_5_4_11_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_5_4_11_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_4_11">
+            <span class="md-nav__icon md-icon"></span>
+            Open targets
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../datasources/open_targets/l2g_gold_standard/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    L2G Gold Standard
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_4_12" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../datasources/ukb_ppp_eur/_ukb_ppp_eur/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    Ukb ppp eur
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5_4_12" id="__nav_5_4_12_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_5_4_12_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_4_12">
+            <span class="md-nav__icon md-icon"></span>
+            Ukb ppp eur
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../datasources/ukb_ppp_eur/study_index/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Study Index
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../datasources/ukb_ppp_eur/summary_stats/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Summary Statistics
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_5" checked>
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../_methods/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    Methods
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5_5" id="__nav_5_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5_5">
+            <span class="md-nav__icon md-icon"></span>
+            Methods
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  <span class="md-ellipsis">
+    Study locus annotation
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  <span class="md-ellipsis">
+    Study locus annotation
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#gentropy.method.annotation" class="md-nav__link">
+    <span class="md-ellipsis">
+      annotation
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="annotation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#gentropy.method.annotation.annotate_ld" class="md-nav__link">
+    <span class="md-ellipsis">
+      annotate_ld
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gentropy.method.annotation.annotate_locus" class="md-nav__link">
+    <span class="md-ellipsis">
+      annotate_locus
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gentropy.method.annotation.keep_lead_entry" class="md-nav__link">
+    <span class="md-ellipsis">
+      keep_lead_entry
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../carma/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    CARMA
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../clumping/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Clumping
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../coloc/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Coloc
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../coloc_pip/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Coloc using Posterior Inclusion Probabilities (PIP)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../credible_set_qc/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Credible set quality control
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ecaviar/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    eCAVIAR
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fine_mapping_constraints/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Fine-Mapping Constraints
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../joint_colocalisation/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    ColocPIP eCAVIAR
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pics/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    PICS
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sumstat_imputation/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Summary Statistics Imputation
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sumstat_quality_controls/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    QC of GWAS Summary Statistics
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../susie_inf/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    SuSiE-inf
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_5_14" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../l2g/_l2g/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    L2g
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5_5_14" id="__nav_5_5_14_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_5_5_14_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_5_14">
+            <span class="md-nav__icon md-icon"></span>
+            L2g
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../l2g/feature_factory/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    L2G Feature Factory
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../l2g/model/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    L2G Model
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../l2g/trainer/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    L2G Trainer
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_6" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../steps/_steps/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    Steps
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5_6" id="__nav_5_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_6">
+            <span class="md-nav__icon md-icon"></span>
+            Steps
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../steps/bigbrain_ingestion/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    BigBrain ingestion
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../steps/biosample_index_step/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Biosample Index Generation
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../steps/colocalisation/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Colocalisation
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../steps/credible_set_qc_step/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Credible Set Quality Control
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../steps/credible_set_validation/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Credible Set Validation
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../steps/decode_ingestion/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    deCODE ingestion
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../steps/effector_gene_list/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Effector Gene List
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../steps/eqtl_catalogue/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    eQTL Catalogue ingestion
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../steps/fine_mapping_plan_generator/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Fine-Mapping Plan Generator
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../steps/finngen_multiome_ingestion/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    finngen_multiome_ingestion
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../steps/finngen_studies/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    FinnGen Study Index generation
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../steps/finngen_sumstat_preprocess/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Finngen Summary Statistics Ingestion
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../steps/finngen_ukbb_mvp_meta_step/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    FinnGen UKBB MVP Meta Analysis ingestion
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../steps/gwas_catalog_curation/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    GWAS Catalog Study Curation
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../steps/gwas_catalog_finemapping_manifest/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    GWAS Catalog Fine-Mapping Manifest Generator
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../steps/gwas_catalog_study_index/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    GWAS Catalog Study Inclusion
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../steps/gwas_catalog_sumstat_preprocess/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    GWAS Catalog Summary Statistics ingestion
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../steps/gwas_catalog_top_hits/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    GWAS Catalog Top Hits ingestion
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../steps/l2g/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Locus to Gene (L2G)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../steps/ld_clump/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Linkage Disequilibrium Based Clumping
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../steps/ld_index/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    GnomAD Linkage Disequilibrium Index generation
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../steps/locus_breaker_clumping/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Locus Breaker Clumping
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../steps/molecular_complex/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Molecular complex ingestion
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../steps/pathway_ingestion/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Pathway ingestion
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../steps/pics/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    PICS
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../steps/pqtl_study/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    pQTL study index transformation
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../steps/summary_statistics_qc/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Summary Statistics QC
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../steps/training_set/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    L2G Training Set
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../steps/ukb_ppp_eur_sumstat_preprocess/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    UKB PPP EUR Summary Statistics ingestion
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../steps/variant_annotation_step/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    GnomAD Variant Index generation
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../steps/window_based_clumping/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Window based clumping
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#gentropy.method.annotation" class="md-nav__link">
+    <span class="md-ellipsis">
+      annotation
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="annotation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#gentropy.method.annotation.annotate_ld" class="md-nav__link">
+    <span class="md-ellipsis">
+      annotate_ld
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gentropy.method.annotation.annotate_locus" class="md-nav__link">
+    <span class="md-ellipsis">
+      annotate_locus
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gentropy.method.annotation.keep_lead_entry" class="md-nav__link">
+    <span class="md-ellipsis">
+      keep_lead_entry
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+  
+  
+
+
+  <h1>Study locus annotation</h1>
+
+<div class="doc doc-object doc-module">
+
+
+
+<h3 id="gentropy.method.annotation" class="doc doc-heading">
+            <code>gentropy.method.annotation</code>
+
+
+<a href="#gentropy.method.annotation" class="headerlink" title="Permanent link">&para;</a></h3>
+
+    <div class="doc doc-contents first">
+
+        <p>Annotate study loci with the statistics and the LD of their variants.</p>
+<p>Two functions add a column to a study locus and return it in its next state:</p>
+<ul>
+<li><code>annotate_locus</code> collects the summary statistics inside each locus into
+  <code>locus</code>, turning a <code>StudyLocus</code> into an <code>AnnotatedStudyLocus</code>.</li>
+<li><code>annotate_ld</code> fills <code>ldSet</code> with the variants correlated with each lead,
+  turning an <code>AnnotatedStudyLocus</code> into an <code>LDAnnotatedStudyLocus</code>.</li>
+</ul>
+<p>LD comes second because LD clumping needs both: <code>ldSet</code> to find linked leads,
+and <code>locus</code> for the lead's p-value.</p>
+<p><code>keep_lead_entry</code> reduces <code>locus</code> to the lead's own entry, the only entry the
+LD annotation, the LD clumping and the posteriors of PICS read.</p>
+
+
+
+
+
+
+
+
+
+  <div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="gentropy.method.annotation.annotate_ld" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">annotate_ld</span><span class="p">(</span><span class="n">loci</span><span class="p">:</span> <span class="n">AnnotatedStudyLocus</span><span class="p">,</span> <span class="n">study_index</span><span class="p">:</span> <span class="n">StudyIndex</span><span class="p">,</span> <span class="n">ld_index</span><span class="p">:</span> <span class="n">LDIndex</span><span class="p">,</span> <span class="n">r2_threshold</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.5</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">LDAnnotatedStudyLocus</span></code>
+
+<a href="#gentropy.method.annotation.annotate_ld" class="headerlink" title="Permanent link">&para;</a></h4>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Fill <code>ldSet</code> with the variants correlated with each lead.</p>
+<p>The lead is looked up in the LD index on its variant and chromosome. The
+panel gives <code>r</code> for each of its populations, and the study decides
+which one counts: the population with the largest share of its samples
+(see <code>major_population</code>). <code>r2Overall</code> is that population's <code>r</code>
+squared, or 0 when the panel has no <code>r</code> for it. An <code>r2</code> that rounding
+lifts at most 1e-6 above 1 is read as 1. Tags with
+<code>r2Overall</code> at or above <code>r2_threshold</code> are kept.</p>
+<p>The index holds the pairs at r2 0.5 or more in at least one of its
+populations, so a pair can be in the index with no <code>r</code> for the study's
+population and an <code>r2Overall</code> of 0. The default threshold of 0.5 keeps
+only tags in LD in the study's own population. Legacy annotated at 0.0,
+which also kept those zero tags, so a lead in LD with a stronger lead only
+in another population was clumped, and PICS received tags at r2 0.</p>
+<p>Every lead ends up with an <code>ldSet</code>. When nothing is kept, because the
+lead is not in the panel, the study has no population, or no tag passes
+the threshold, the row is flagged <code>UNRESOLVED_LD</code> and the lead is its
+only tag. A study with no population is also flagged <code>NO_POPULATION</code>.
+The lead's own <code>r2Overall</code> is always 1. Loci that already carry an <code>ldSet</code>,
+such as an <code>LDAnnotatedStudyLocus</code>, have it replaced, and <code>locus</code> is kept as it is.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>loci</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="gentropy.dataset.study_locus.AnnotatedStudyLocus" href="../../datasets/study_locus/#gentropy.dataset.study_locus.AnnotatedStudyLocus">AnnotatedStudyLocus</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The annotated loci.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>study_index</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="gentropy.dataset.study_index.StudyIndex" href="../../datasets/study_index/#gentropy.dataset.study_index.StudyIndex">StudyIndex</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The studies' ancestries; one row per study.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>ld_index</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="gentropy.dataset.ld_index.LDIndex" href="../../datasets/ld_index/#gentropy.dataset.ld_index.LDIndex">LDIndex</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The LD reference panel.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>r2_threshold</code>
+            </td>
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Smallest <code>r2Overall</code> kept. Defaults to 0.5.</p>
+              </div>
+            </td>
+            <td>
+                  <code>0.5</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+<th>Name</th>          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+<td><code>LDAnnotatedStudyLocus</code></td>            <td>
+                  <code><a class="autorefs autorefs-internal" title="gentropy.dataset.study_locus.LDAnnotatedStudyLocus" href="../../datasets/study_locus/#gentropy.dataset.study_locus.LDAnnotatedStudyLocus">LDAnnotatedStudyLocus</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The same rows, with <code>ldSet</code> filled.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Examples:</span></p>
+    <div class="language-pycon highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">gentropy.dataset.ld_index</span><span class="w"> </span><span class="kn">import</span> <span class="n">LDIndex</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">gentropy.dataset.study_index</span><span class="w"> </span><span class="kn">import</span> <span class="n">StudyIndex</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">loci</span> <span class="o">=</span> <span class="n">AnnotatedStudyLocus</span><span class="p">(</span>
+<span class="gp">... </span>    <span class="n">spark</span><span class="o">.</span><span class="n">createDataFrame</span><span class="p">(</span>
+<span class="gp">... </span>        <span class="p">[(</span><span class="s2">&quot;L1&quot;</span><span class="p">,</span> <span class="s2">&quot;GCST1&quot;</span><span class="p">,</span> <span class="s2">&quot;1&quot;</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">300</span><span class="p">,</span> <span class="s2">&quot;1_200_A_T&quot;</span><span class="p">,</span> <span class="p">[],</span> <span class="p">[])],</span>
+<span class="gp">... </span>        <span class="n">AnnotatedStudyLocus</span><span class="o">.</span><span class="n">get_schema</span><span class="p">(),</span>
+<span class="gp">... </span>    <span class="p">)</span>
+<span class="gp">... </span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">study_index</span> <span class="o">=</span> <span class="n">StudyIndex</span><span class="p">(</span>
+<span class="gp">... </span>    <span class="n">spark</span><span class="o">.</span><span class="n">createDataFrame</span><span class="p">(</span>
+<span class="gp">... </span>        <span class="p">[(</span><span class="s2">&quot;GCST1&quot;</span><span class="p">,</span> <span class="s2">&quot;GCST&quot;</span><span class="p">,</span> <span class="s2">&quot;gwas&quot;</span><span class="p">,</span> <span class="p">[(</span><span class="s2">&quot;nfe&quot;</span><span class="p">,</span> <span class="mf">0.9</span><span class="p">),</span> <span class="p">(</span><span class="s2">&quot;afr&quot;</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">)])],</span>
+<span class="gp">... </span>        <span class="s2">&quot;studyId string, projectId string, studyType string, &quot;</span>
+<span class="gp">... </span>        <span class="s2">&quot;ldPopulationStructure array&lt;struct&lt;ldPopulation: string, &quot;</span>
+<span class="gp">... </span>        <span class="s2">&quot;relativeSampleSize: double&gt;&gt;&quot;</span><span class="p">,</span>
+<span class="gp">... </span>    <span class="p">)</span>
+<span class="gp">... </span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">ld_set</span> <span class="o">=</span> <span class="p">[</span>
+<span class="gp">... </span>    <span class="p">(</span><span class="s2">&quot;1_200_A_T&quot;</span><span class="p">,</span> <span class="p">[(</span><span class="s2">&quot;nfe&quot;</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">),</span> <span class="p">(</span><span class="s2">&quot;afr&quot;</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)]),</span>
+<span class="gp">... </span>    <span class="p">(</span><span class="s2">&quot;1_210_C_G&quot;</span><span class="p">,</span> <span class="p">[(</span><span class="s2">&quot;nfe&quot;</span><span class="p">,</span> <span class="mf">0.8</span><span class="p">),</span> <span class="p">(</span><span class="s2">&quot;afr&quot;</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">)]),</span>
+<span class="gp">... </span>    <span class="p">(</span><span class="s2">&quot;1_220_G_A&quot;</span><span class="p">,</span> <span class="p">[(</span><span class="s2">&quot;nfe&quot;</span><span class="p">,</span> <span class="mf">0.6</span><span class="p">),</span> <span class="p">(</span><span class="s2">&quot;afr&quot;</span><span class="p">,</span> <span class="mf">0.9</span><span class="p">)]),</span>
+<span class="gp">... </span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">ld_index</span> <span class="o">=</span> <span class="n">LDIndex</span><span class="p">(</span>
+<span class="gp">... </span>    <span class="n">spark</span><span class="o">.</span><span class="n">createDataFrame</span><span class="p">([(</span><span class="s2">&quot;1_200_A_T&quot;</span><span class="p">,</span> <span class="s2">&quot;1&quot;</span><span class="p">,</span> <span class="n">ld_set</span><span class="p">)],</span> <span class="n">LDIndex</span><span class="o">.</span><span class="n">get_schema</span><span class="p">())</span>
+<span class="gp">... </span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">annotated</span> <span class="o">=</span> <span class="n">annotate_ld</span><span class="p">(</span><span class="n">loci</span><span class="p">,</span> <span class="n">study_index</span><span class="p">,</span> <span class="n">ld_index</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">type</span><span class="p">(</span><span class="n">annotated</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span>
+<span class="go">&#39;LDAnnotatedStudyLocus&#39;</span>
+</code></pre></div>
+    <p>nfe is the major population, so the second tag is kept at 0.8² and
+the third, at 0.6² = 0.36, falls below the default threshold:</p>
+    <div class="language-pycon highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="n">row</span> <span class="o">=</span> <span class="n">annotated</span><span class="o">.</span><span class="n">df</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="s2">&quot;ldSet&quot;</span><span class="p">,</span> <span class="s2">&quot;qualityControls&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">first</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="p">[(</span><span class="n">tag</span><span class="o">.</span><span class="n">tagVariantId</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">tag</span><span class="o">.</span><span class="n">r2Overall</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span> <span class="k">for</span> <span class="n">tag</span> <span class="ow">in</span> <span class="n">row</span><span class="o">.</span><span class="n">ldSet</span><span class="p">]</span>
+<span class="go">[(&#39;1_200_A_T&#39;, 1.0), (&#39;1_210_C_G&#39;, 0.64)]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">row</span><span class="o">.</span><span class="n">qualityControls</span>
+<span class="go">[]</span>
+</code></pre></div>
+
+
+            <details class="quote">
+              <summary>Source code in <code>src/gentropy/method/annotation.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">181</span>
+<span class="normal">182</span>
+<span class="normal">183</span>
+<span class="normal">184</span>
+<span class="normal">185</span>
+<span class="normal">186</span>
+<span class="normal">187</span>
+<span class="normal">188</span>
+<span class="normal">189</span>
+<span class="normal">190</span>
+<span class="normal">191</span>
+<span class="normal">192</span>
+<span class="normal">193</span>
+<span class="normal">194</span>
+<span class="normal">195</span>
+<span class="normal">196</span>
+<span class="normal">197</span>
+<span class="normal">198</span>
+<span class="normal">199</span>
+<span class="normal">200</span>
+<span class="normal">201</span>
+<span class="normal">202</span>
+<span class="normal">203</span>
+<span class="normal">204</span>
+<span class="normal">205</span>
+<span class="normal">206</span>
+<span class="normal">207</span>
+<span class="normal">208</span>
+<span class="normal">209</span>
+<span class="normal">210</span>
+<span class="normal">211</span>
+<span class="normal">212</span>
+<span class="normal">213</span>
+<span class="normal">214</span>
+<span class="normal">215</span>
+<span class="normal">216</span>
+<span class="normal">217</span>
+<span class="normal">218</span>
+<span class="normal">219</span>
+<span class="normal">220</span>
+<span class="normal">221</span>
+<span class="normal">222</span>
+<span class="normal">223</span>
+<span class="normal">224</span>
+<span class="normal">225</span>
+<span class="normal">226</span>
+<span class="normal">227</span>
+<span class="normal">228</span>
+<span class="normal">229</span>
+<span class="normal">230</span>
+<span class="normal">231</span>
+<span class="normal">232</span>
+<span class="normal">233</span>
+<span class="normal">234</span>
+<span class="normal">235</span>
+<span class="normal">236</span>
+<span class="normal">237</span>
+<span class="normal">238</span>
+<span class="normal">239</span>
+<span class="normal">240</span>
+<span class="normal">241</span>
+<span class="normal">242</span>
+<span class="normal">243</span>
+<span class="normal">244</span>
+<span class="normal">245</span>
+<span class="normal">246</span>
+<span class="normal">247</span>
+<span class="normal">248</span>
+<span class="normal">249</span>
+<span class="normal">250</span>
+<span class="normal">251</span>
+<span class="normal">252</span>
+<span class="normal">253</span>
+<span class="normal">254</span>
+<span class="normal">255</span>
+<span class="normal">256</span>
+<span class="normal">257</span>
+<span class="normal">258</span>
+<span class="normal">259</span>
+<span class="normal">260</span>
+<span class="normal">261</span>
+<span class="normal">262</span>
+<span class="normal">263</span>
+<span class="normal">264</span>
+<span class="normal">265</span>
+<span class="normal">266</span>
+<span class="normal">267</span>
+<span class="normal">268</span>
+<span class="normal">269</span>
+<span class="normal">270</span>
+<span class="normal">271</span>
+<span class="normal">272</span>
+<span class="normal">273</span>
+<span class="normal">274</span>
+<span class="normal">275</span>
+<span class="normal">276</span>
+<span class="normal">277</span>
+<span class="normal">278</span>
+<span class="normal">279</span>
+<span class="normal">280</span>
+<span class="normal">281</span>
+<span class="normal">282</span>
+<span class="normal">283</span>
+<span class="normal">284</span>
+<span class="normal">285</span>
+<span class="normal">286</span>
+<span class="normal">287</span>
+<span class="normal">288</span>
+<span class="normal">289</span>
+<span class="normal">290</span>
+<span class="normal">291</span>
+<span class="normal">292</span>
+<span class="normal">293</span>
+<span class="normal">294</span>
+<span class="normal">295</span>
+<span class="normal">296</span>
+<span class="normal">297</span>
+<span class="normal">298</span>
+<span class="normal">299</span>
+<span class="normal">300</span>
+<span class="normal">301</span>
+<span class="normal">302</span>
+<span class="normal">303</span>
+<span class="normal">304</span>
+<span class="normal">305</span>
+<span class="normal">306</span>
+<span class="normal">307</span>
+<span class="normal">308</span>
+<span class="normal">309</span>
+<span class="normal">310</span>
+<span class="normal">311</span>
+<span class="normal">312</span>
+<span class="normal">313</span>
+<span class="normal">314</span>
+<span class="normal">315</span>
+<span class="normal">316</span>
+<span class="normal">317</span>
+<span class="normal">318</span>
+<span class="normal">319</span>
+<span class="normal">320</span>
+<span class="normal">321</span>
+<span class="normal">322</span>
+<span class="normal">323</span>
+<span class="normal">324</span>
+<span class="normal">325</span>
+<span class="normal">326</span>
+<span class="normal">327</span>
+<span class="normal">328</span>
+<span class="normal">329</span>
+<span class="normal">330</span>
+<span class="normal">331</span>
+<span class="normal">332</span>
+<span class="normal">333</span>
+<span class="normal">334</span>
+<span class="normal">335</span>
+<span class="normal">336</span>
+<span class="normal">337</span>
+<span class="normal">338</span>
+<span class="normal">339</span>
+<span class="normal">340</span>
+<span class="normal">341</span>
+<span class="normal">342</span>
+<span class="normal">343</span>
+<span class="normal">344</span>
+<span class="normal">345</span>
+<span class="normal">346</span>
+<span class="normal">347</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">annotate_ld</span><span class="p">(</span>
+    <span class="n">loci</span><span class="p">:</span> <span class="n">AnnotatedStudyLocus</span><span class="p">,</span>
+    <span class="n">study_index</span><span class="p">:</span> <span class="n">StudyIndex</span><span class="p">,</span>
+    <span class="n">ld_index</span><span class="p">:</span> <span class="n">LDIndex</span><span class="p">,</span>
+    <span class="n">r2_threshold</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.5</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">LDAnnotatedStudyLocus</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Fill ``ldSet`` with the variants correlated with each lead.</span>
+
+<span class="sd">    The lead is looked up in the LD index on its variant and chromosome. The</span>
+<span class="sd">    panel gives ``r`` for each of its populations, and the study decides</span>
+<span class="sd">    which one counts: the population with the largest share of its samples</span>
+<span class="sd">    (see ``major_population``). ``r2Overall`` is that population&#39;s ``r``</span>
+<span class="sd">    squared, or 0 when the panel has no ``r`` for it. An ``r2`` that rounding</span>
+<span class="sd">    lifts at most 1e-6 above 1 is read as 1. Tags with</span>
+<span class="sd">    ``r2Overall`` at or above ``r2_threshold`` are kept.</span>
+
+<span class="sd">    The index holds the pairs at r2 0.5 or more in at least one of its</span>
+<span class="sd">    populations, so a pair can be in the index with no ``r`` for the study&#39;s</span>
+<span class="sd">    population and an ``r2Overall`` of 0. The default threshold of 0.5 keeps</span>
+<span class="sd">    only tags in LD in the study&#39;s own population. Legacy annotated at 0.0,</span>
+<span class="sd">    which also kept those zero tags, so a lead in LD with a stronger lead only</span>
+<span class="sd">    in another population was clumped, and PICS received tags at r2 0.</span>
+
+<span class="sd">    Every lead ends up with an ``ldSet``. When nothing is kept, because the</span>
+<span class="sd">    lead is not in the panel, the study has no population, or no tag passes</span>
+<span class="sd">    the threshold, the row is flagged ``UNRESOLVED_LD`` and the lead is its</span>
+<span class="sd">    only tag. A study with no population is also flagged ``NO_POPULATION``.</span>
+<span class="sd">    The lead&#39;s own ``r2Overall`` is always 1. Loci that already carry an ``ldSet``,</span>
+<span class="sd">    such as an ``LDAnnotatedStudyLocus``, have it replaced, and ``locus`` is kept as it is.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        loci (AnnotatedStudyLocus): The annotated loci.</span>
+<span class="sd">        study_index (StudyIndex): The studies&#39; ancestries; one row per study.</span>
+<span class="sd">        ld_index (LDIndex): The LD reference panel.</span>
+<span class="sd">        r2_threshold (float): Smallest ``r2Overall`` kept. Defaults to 0.5.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        LDAnnotatedStudyLocus: The same rows, with ``ldSet`` filled.</span>
+
+<span class="sd">    Examples:</span>
+<span class="sd">        &gt;&gt;&gt; from gentropy.dataset.ld_index import LDIndex</span>
+<span class="sd">        &gt;&gt;&gt; from gentropy.dataset.study_index import StudyIndex</span>
+<span class="sd">        &gt;&gt;&gt; loci = AnnotatedStudyLocus(</span>
+<span class="sd">        ...     spark.createDataFrame(</span>
+<span class="sd">        ...         [(&quot;L1&quot;, &quot;GCST1&quot;, &quot;1&quot;, 100, 300, &quot;1_200_A_T&quot;, [], [])],</span>
+<span class="sd">        ...         AnnotatedStudyLocus.get_schema(),</span>
+<span class="sd">        ...     )</span>
+<span class="sd">        ... )</span>
+<span class="sd">        &gt;&gt;&gt; study_index = StudyIndex(</span>
+<span class="sd">        ...     spark.createDataFrame(</span>
+<span class="sd">        ...         [(&quot;GCST1&quot;, &quot;GCST&quot;, &quot;gwas&quot;, [(&quot;nfe&quot;, 0.9), (&quot;afr&quot;, 0.1)])],</span>
+<span class="sd">        ...         &quot;studyId string, projectId string, studyType string, &quot;</span>
+<span class="sd">        ...         &quot;ldPopulationStructure array&lt;struct&lt;ldPopulation: string, &quot;</span>
+<span class="sd">        ...         &quot;relativeSampleSize: double&gt;&gt;&quot;,</span>
+<span class="sd">        ...     )</span>
+<span class="sd">        ... )</span>
+<span class="sd">        &gt;&gt;&gt; ld_set = [</span>
+<span class="sd">        ...     (&quot;1_200_A_T&quot;, [(&quot;nfe&quot;, 1.0), (&quot;afr&quot;, 1.0)]),</span>
+<span class="sd">        ...     (&quot;1_210_C_G&quot;, [(&quot;nfe&quot;, 0.8), (&quot;afr&quot;, 0.3)]),</span>
+<span class="sd">        ...     (&quot;1_220_G_A&quot;, [(&quot;nfe&quot;, 0.6), (&quot;afr&quot;, 0.9)]),</span>
+<span class="sd">        ... ]</span>
+<span class="sd">        &gt;&gt;&gt; ld_index = LDIndex(</span>
+<span class="sd">        ...     spark.createDataFrame([(&quot;1_200_A_T&quot;, &quot;1&quot;, ld_set)], LDIndex.get_schema())</span>
+<span class="sd">        ... )</span>
+<span class="sd">        &gt;&gt;&gt; annotated = annotate_ld(loci, study_index, ld_index)</span>
+<span class="sd">        &gt;&gt;&gt; type(annotated).__name__</span>
+<span class="sd">        &#39;LDAnnotatedStudyLocus&#39;</span>
+
+<span class="sd">        nfe is the major population, so the second tag is kept at 0.8² and</span>
+<span class="sd">        the third, at 0.6² = 0.36, falls below the default threshold:</span>
+
+<span class="sd">        &gt;&gt;&gt; row = annotated.df.select(&quot;ldSet&quot;, &quot;qualityControls&quot;).first()</span>
+<span class="sd">        &gt;&gt;&gt; [(tag.tagVariantId, round(tag.r2Overall, 2)) for tag in row.ldSet]</span>
+<span class="sd">        [(&#39;1_200_A_T&#39;, 1.0), (&#39;1_210_C_G&#39;, 0.64)]</span>
+<span class="sd">        &gt;&gt;&gt; row.qualityControls</span>
+<span class="sd">        []</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">schema</span> <span class="o">=</span> <span class="n">LDAnnotatedStudyLocus</span><span class="o">.</span><span class="n">get_schema</span><span class="p">()</span>
+    <span class="n">lead</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">&quot;leadVariantId&quot;</span><span class="p">)</span>
+    <span class="n">major</span> <span class="o">=</span> <span class="n">major_population</span><span class="p">(</span><span class="n">f</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">&quot;ldPopulationStructure&quot;</span><span class="p">))</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">r2_overall</span><span class="p">(</span><span class="n">tag</span><span class="p">:</span> <span class="n">Column</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Column</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return the r2 of a tag in the major population: 0 for a tag measured without it.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            tag (Column): A tag of the LD set of the panel.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            Column: The r2 of the tag in the major population.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">r</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">f</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">tag</span><span class="p">[</span><span class="s2">&quot;rValues&quot;</span><span class="p">],</span> <span class="k">lambda</span> <span class="n">r</span><span class="p">:</span> <span class="n">r</span><span class="p">[</span><span class="s2">&quot;population&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="n">major</span><span class="p">),</span> <span class="mi">0</span><span class="p">)</span>
+        <span class="n">r2</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">coalesce</span><span class="p">(</span><span class="n">f</span><span class="o">.</span><span class="n">pow</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="s2">&quot;r&quot;</span><span class="p">],</span> <span class="mi">2</span><span class="p">),</span> <span class="n">f</span><span class="o">.</span><span class="n">lit</span><span class="p">(</span><span class="mf">0.0</span><span class="p">))</span>
+        <span class="c1"># A panel r a few ulps past ±1 squares above 1, which PICS cannot take.</span>
+        <span class="k">return</span> <span class="n">f</span><span class="o">.</span><span class="n">when</span><span class="p">(</span><span class="n">r2</span><span class="o">.</span><span class="n">between</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.0</span> <span class="o">+</span> <span class="n">_R2_TOLERANCE</span><span class="p">),</span> <span class="n">f</span><span class="o">.</span><span class="n">lit</span><span class="p">(</span><span class="mf">1.0</span><span class="p">))</span><span class="o">.</span><span class="n">otherwise</span><span class="p">(</span><span class="n">r2</span><span class="p">)</span>
+
+    <span class="n">tags</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">transform</span><span class="p">(</span>
+        <span class="n">f</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">&quot;panelLdSet&quot;</span><span class="p">),</span>
+        <span class="k">lambda</span> <span class="n">tag</span><span class="p">:</span> <span class="n">f</span><span class="o">.</span><span class="n">struct</span><span class="p">(</span>
+            <span class="n">tag</span><span class="p">[</span><span class="s2">&quot;tagVariantId&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">alias</span><span class="p">(</span><span class="s2">&quot;tagVariantId&quot;</span><span class="p">),</span>
+            <span class="n">r2_overall</span><span class="p">(</span><span class="n">tag</span><span class="p">)</span><span class="o">.</span><span class="n">cast</span><span class="p">(</span><span class="n">t</span><span class="o">.</span><span class="n">FloatType</span><span class="p">())</span><span class="o">.</span><span class="n">alias</span><span class="p">(</span><span class="s2">&quot;r2Overall&quot;</span><span class="p">),</span>
+        <span class="p">),</span>
+    <span class="p">)</span>
+    <span class="n">kept</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span>
+        <span class="n">f</span><span class="o">.</span><span class="n">when</span><span class="p">(</span><span class="n">f</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">&quot;ldPopulationStructure&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">isNotNull</span><span class="p">(),</span> <span class="n">tags</span><span class="p">),</span>
+        <span class="k">lambda</span> <span class="n">tag</span><span class="p">:</span> <span class="n">tag</span><span class="p">[</span><span class="s2">&quot;r2Overall&quot;</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="n">r2_threshold</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="c1"># size(null) is -1, so a missing set stays null as well.</span>
+    <span class="n">resolved</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">when</span><span class="p">(</span><span class="n">f</span><span class="o">.</span><span class="n">size</span><span class="p">(</span><span class="n">kept</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">,</span> <span class="n">kept</span><span class="p">)</span>
+    <span class="n">lead_only</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">array</span><span class="p">(</span>
+        <span class="n">f</span><span class="o">.</span><span class="n">struct</span><span class="p">(</span>
+            <span class="n">lead</span><span class="o">.</span><span class="n">alias</span><span class="p">(</span><span class="s2">&quot;tagVariantId&quot;</span><span class="p">),</span>
+            <span class="n">f</span><span class="o">.</span><span class="n">lit</span><span class="p">(</span><span class="mf">1.0</span><span class="p">)</span><span class="o">.</span><span class="n">cast</span><span class="p">(</span><span class="n">t</span><span class="o">.</span><span class="n">FloatType</span><span class="p">())</span><span class="o">.</span><span class="n">alias</span><span class="p">(</span><span class="s2">&quot;r2Overall&quot;</span><span class="p">),</span>
+        <span class="p">)</span>
+    <span class="p">)</span>
+
+    <span class="c1"># The LD sets of the leads only. The leads are broadcast, so the LD index is filtered</span>
+    <span class="c1"># where it is read: the left join below cannot broadcast the LD index, its preserved</span>
+    <span class="c1"># side being the loci, and would otherwise shuffle the whole LD index.</span>
+    <span class="n">leads</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">loci</span><span class="o">.</span><span class="n">df</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="s2">&quot;leadVariantId&quot;</span><span class="p">,</span> <span class="s2">&quot;chromosome&quot;</span><span class="p">)</span>
+        <span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">f</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">&quot;leadVariantId&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">isNotNull</span><span class="p">())</span>
+        <span class="o">.</span><span class="n">distinct</span><span class="p">()</span>
+    <span class="p">)</span>
+    <span class="n">lead_ld_sets</span> <span class="o">=</span> <span class="n">ld_index</span><span class="o">.</span><span class="n">df</span><span class="o">.</span><span class="n">select</span><span class="p">(</span>
+        <span class="n">f</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">&quot;variantId&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">alias</span><span class="p">(</span><span class="s2">&quot;leadVariantId&quot;</span><span class="p">),</span>
+        <span class="s2">&quot;chromosome&quot;</span><span class="p">,</span>
+        <span class="n">f</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">&quot;ldSet&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">alias</span><span class="p">(</span><span class="s2">&quot;panelLdSet&quot;</span><span class="p">),</span>
+    <span class="p">)</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">f</span><span class="o">.</span><span class="n">broadcast</span><span class="p">(</span><span class="n">leads</span><span class="p">),</span> <span class="n">on</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;leadVariantId&quot;</span><span class="p">,</span> <span class="s2">&quot;chromosome&quot;</span><span class="p">],</span> <span class="n">how</span><span class="o">=</span><span class="s2">&quot;left_semi&quot;</span><span class="p">)</span>
+
+    <span class="n">annotated</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="c1"># An LDAnnotatedStudyLocus is also an AnnotatedStudyLocus: replace its ldSet.</span>
+        <span class="n">loci</span><span class="o">.</span><span class="n">df</span><span class="o">.</span><span class="n">drop</span><span class="p">(</span><span class="s2">&quot;ldSet&quot;</span><span class="p">)</span>
+        <span class="o">.</span><span class="n">join</span><span class="p">(</span>
+            <span class="n">study_index</span><span class="o">.</span><span class="n">df</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="s2">&quot;studyId&quot;</span><span class="p">,</span> <span class="s2">&quot;ldPopulationStructure&quot;</span><span class="p">),</span>
+            <span class="n">on</span><span class="o">=</span><span class="s2">&quot;studyId&quot;</span><span class="p">,</span>
+            <span class="n">how</span><span class="o">=</span><span class="s2">&quot;left&quot;</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="o">.</span><span class="n">join</span><span class="p">(</span>
+            <span class="n">lead_ld_sets</span><span class="p">,</span>
+            <span class="n">on</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;leadVariantId&quot;</span><span class="p">,</span> <span class="s2">&quot;chromosome&quot;</span><span class="p">],</span>
+            <span class="n">how</span><span class="o">=</span><span class="s2">&quot;left&quot;</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="o">.</span><span class="n">withColumn</span><span class="p">(</span>
+            <span class="s2">&quot;qualityControls&quot;</span><span class="p">,</span>
+            <span class="n">StudyLocus</span><span class="o">.</span><span class="n">update_quality_flag</span><span class="p">(</span>
+                <span class="n">StudyLocus</span><span class="o">.</span><span class="n">update_quality_flag</span><span class="p">(</span>
+                    <span class="n">f</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">&quot;qualityControls&quot;</span><span class="p">),</span>
+                    <span class="n">resolved</span><span class="o">.</span><span class="n">isNull</span><span class="p">(),</span>
+                    <span class="n">StudyLocusQualityCheck</span><span class="o">.</span><span class="n">UNRESOLVED_LD</span><span class="p">,</span>
+                <span class="p">),</span>
+                <span class="n">f</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">&quot;ldPopulationStructure&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">isNull</span><span class="p">(),</span>
+                <span class="n">StudyLocusQualityCheck</span><span class="o">.</span><span class="n">NO_POPULATION</span><span class="p">,</span>
+            <span class="p">),</span>
+        <span class="p">)</span>
+        <span class="o">.</span><span class="n">withColumn</span><span class="p">(</span>
+            <span class="s2">&quot;ldSet&quot;</span><span class="p">,</span>
+            <span class="n">f</span><span class="o">.</span><span class="n">transform</span><span class="p">(</span>
+                <span class="n">f</span><span class="o">.</span><span class="n">coalesce</span><span class="p">(</span><span class="n">resolved</span><span class="p">,</span> <span class="n">f</span><span class="o">.</span><span class="n">when</span><span class="p">(</span><span class="n">lead</span><span class="o">.</span><span class="n">isNotNull</span><span class="p">(),</span> <span class="n">lead_only</span><span class="p">)),</span>
+                <span class="k">lambda</span> <span class="n">tag</span><span class="p">:</span> <span class="n">f</span><span class="o">.</span><span class="n">when</span><span class="p">(</span><span class="n">tag</span><span class="p">[</span><span class="s2">&quot;tagVariantId&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="n">lead</span><span class="p">,</span> <span class="n">lead_only</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span><span class="o">.</span><span class="n">otherwise</span><span class="p">(</span>
+                    <span class="n">tag</span>
+                <span class="p">),</span>
+            <span class="p">)</span><span class="o">.</span><span class="n">cast</span><span class="p">(</span><span class="n">schema</span><span class="p">[</span><span class="s2">&quot;ldSet&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">dataType</span><span class="p">),</span>
+        <span class="p">)</span>
+    <span class="p">)</span>
+    <span class="k">return</span> <span class="n">LDAnnotatedStudyLocus</span><span class="p">(</span>
+        <span class="n">_df</span><span class="o">=</span><span class="n">annotated</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="o">*</span><span class="n">schema</span><span class="o">.</span><span class="n">fieldNames</span><span class="p">()),</span> <span class="n">_schema</span><span class="o">=</span><span class="n">schema</span>
+    <span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="gentropy.method.annotation.annotate_locus" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">annotate_locus</span><span class="p">(</span><span class="n">loci</span><span class="p">:</span> <span class="n">StudyLocus</span><span class="p">,</span> <span class="n">summary_statistics</span><span class="p">:</span> <span class="n">SummaryStatistics</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">AnnotatedStudyLocus</span></code>
+
+<a href="#gentropy.method.annotation.annotate_locus" class="headerlink" title="Permanent link">&para;</a></h4>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Collect the summary statistics inside each locus into <code>locus</code>.</p>
+<p>An association belongs to a locus when it has the same study and
+chromosome and its position lies between <code>locusStart</code> and <code>locusEnd</code>,
+both included. Only the bounds decide, so loci from any clumping method
+are collected the same way. The entries are sorted by position, and a
+locus with no association inside gets an empty array.</p>
+<p>Rows that share an <code>id</code>, such as a lead and the variants clumped into
+it, describe one locus: it is collected once and given to each of them.
+The loci are broadcast to the join, as there are far fewer of them than
+associations.</p>
+<p><code>locus</code> is meant to hold everything the study measured: summary
+statistics built from curated top hits give a locus of a few rows that
+looks complete.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>loci</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="gentropy.dataset.study_locus.StudyLocus" href="../../datasets/study_locus/#gentropy.dataset.study_locus.StudyLocus">StudyLocus</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The loci to annotate.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>summary_statistics</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="gentropy.dataset.summary_statistics.SummaryStatistics" href="../../datasets/summary_statistics/#gentropy.dataset.summary_statistics.SummaryStatistics">SummaryStatistics</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The statistics to collect.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+<th>Name</th>          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+<td><code>AnnotatedStudyLocus</code></td>            <td>
+                  <code><a class="autorefs autorefs-internal" title="gentropy.dataset.study_locus.AnnotatedStudyLocus" href="../../datasets/study_locus/#gentropy.dataset.study_locus.AnnotatedStudyLocus">AnnotatedStudyLocus</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The same rows, with <code>locus</code> filled.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Examples:</span></p>
+    <div class="language-pycon highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">gentropy.dataset.summary_statistics</span><span class="w"> </span><span class="kn">import</span> <span class="n">SummaryStatistics</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">loci</span> <span class="o">=</span> <span class="n">StudyLocus</span><span class="p">(</span>
+<span class="gp">... </span>    <span class="n">spark</span><span class="o">.</span><span class="n">createDataFrame</span><span class="p">(</span>
+<span class="gp">... </span>        <span class="p">[(</span><span class="s2">&quot;L1&quot;</span><span class="p">,</span> <span class="s2">&quot;GCST1&quot;</span><span class="p">,</span> <span class="s2">&quot;1&quot;</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">300</span><span class="p">,</span> <span class="s2">&quot;1_200_A_T&quot;</span><span class="p">,</span> <span class="p">[])],</span>
+<span class="gp">... </span>        <span class="n">StudyLocus</span><span class="o">.</span><span class="n">get_schema</span><span class="p">(),</span>
+<span class="gp">... </span>    <span class="p">)</span>
+<span class="gp">... </span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">rows</span> <span class="o">=</span> <span class="p">[</span>
+<span class="gp">... </span>    <span class="p">(</span><span class="s2">&quot;GCST1&quot;</span><span class="p">,</span> <span class="s2">&quot;1_250_C_G&quot;</span><span class="p">,</span> <span class="s2">&quot;1&quot;</span><span class="p">,</span> <span class="mi">250</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">,</span> <span class="mi">5000</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">,</span> <span class="o">-</span><span class="mi">9</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">,</span> <span class="mf">0.01</span><span class="p">),</span>
+<span class="gp">... </span>    <span class="p">(</span><span class="s2">&quot;GCST1&quot;</span><span class="p">,</span> <span class="s2">&quot;1_200_A_T&quot;</span><span class="p">,</span> <span class="s2">&quot;1&quot;</span><span class="p">,</span> <span class="mi">200</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">,</span> <span class="mi">5000</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="o">-</span><span class="mi">10</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">,</span> <span class="mf">0.01</span><span class="p">),</span>
+<span class="gp">... </span>    <span class="p">(</span><span class="s2">&quot;GCST1&quot;</span><span class="p">,</span> <span class="s2">&quot;1_900_G_A&quot;</span><span class="p">,</span> <span class="s2">&quot;1&quot;</span><span class="p">,</span> <span class="mi">900</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">,</span> <span class="mi">5000</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="o">-</span><span class="mi">8</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">,</span> <span class="mf">0.01</span><span class="p">),</span>
+<span class="gp">... </span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">summary_statistics</span> <span class="o">=</span> <span class="n">SummaryStatistics</span><span class="p">(</span>
+<span class="gp">... </span>    <span class="n">spark</span><span class="o">.</span><span class="n">createDataFrame</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="n">SummaryStatistics</span><span class="o">.</span><span class="n">get_schema</span><span class="p">())</span>
+<span class="gp">... </span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">annotated</span> <span class="o">=</span> <span class="n">annotate_locus</span><span class="p">(</span><span class="n">loci</span><span class="p">,</span> <span class="n">summary_statistics</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">type</span><span class="p">(</span><span class="n">annotated</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span>
+<span class="go">&#39;AnnotatedStudyLocus&#39;</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="p">(</span><span class="n">row</span><span class="p">,)</span> <span class="o">=</span> <span class="n">annotated</span><span class="o">.</span><span class="n">df</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="s2">&quot;id&quot;</span><span class="p">,</span> <span class="s2">&quot;locus&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">collect</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">row</span><span class="o">.</span><span class="n">id</span><span class="p">,</span> <span class="p">[</span><span class="n">entry</span><span class="o">.</span><span class="n">variantId</span> <span class="k">for</span> <span class="n">entry</span> <span class="ow">in</span> <span class="n">row</span><span class="o">.</span><span class="n">locus</span><span class="p">]</span>
+<span class="go">(&#39;L1&#39;, [&#39;1_200_A_T&#39;, &#39;1_250_C_G&#39;])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">row</span><span class="o">.</span><span class="n">locus</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+<span class="go">Row(variantId=&#39;1_200_A_T&#39;, pValueMantissa=1.0, pValueExponent=-10, effectAlleleFrequencyFromSource=0.30000001192092896, sampleSize=5000, beta=0.2, standardError=0.01)</span>
+</code></pre></div>
+
+
+            <details class="quote">
+              <summary>Source code in <code>src/gentropy/method/annotation.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 82</span>
+<span class="normal"> 83</span>
+<span class="normal"> 84</span>
+<span class="normal"> 85</span>
+<span class="normal"> 86</span>
+<span class="normal"> 87</span>
+<span class="normal"> 88</span>
+<span class="normal"> 89</span>
+<span class="normal"> 90</span>
+<span class="normal"> 91</span>
+<span class="normal"> 92</span>
+<span class="normal"> 93</span>
+<span class="normal"> 94</span>
+<span class="normal"> 95</span>
+<span class="normal"> 96</span>
+<span class="normal"> 97</span>
+<span class="normal"> 98</span>
+<span class="normal"> 99</span>
+<span class="normal">100</span>
+<span class="normal">101</span>
+<span class="normal">102</span>
+<span class="normal">103</span>
+<span class="normal">104</span>
+<span class="normal">105</span>
+<span class="normal">106</span>
+<span class="normal">107</span>
+<span class="normal">108</span>
+<span class="normal">109</span>
+<span class="normal">110</span>
+<span class="normal">111</span>
+<span class="normal">112</span>
+<span class="normal">113</span>
+<span class="normal">114</span>
+<span class="normal">115</span>
+<span class="normal">116</span>
+<span class="normal">117</span>
+<span class="normal">118</span>
+<span class="normal">119</span>
+<span class="normal">120</span>
+<span class="normal">121</span>
+<span class="normal">122</span>
+<span class="normal">123</span>
+<span class="normal">124</span>
+<span class="normal">125</span>
+<span class="normal">126</span>
+<span class="normal">127</span>
+<span class="normal">128</span>
+<span class="normal">129</span>
+<span class="normal">130</span>
+<span class="normal">131</span>
+<span class="normal">132</span>
+<span class="normal">133</span>
+<span class="normal">134</span>
+<span class="normal">135</span>
+<span class="normal">136</span>
+<span class="normal">137</span>
+<span class="normal">138</span>
+<span class="normal">139</span>
+<span class="normal">140</span>
+<span class="normal">141</span>
+<span class="normal">142</span>
+<span class="normal">143</span>
+<span class="normal">144</span>
+<span class="normal">145</span>
+<span class="normal">146</span>
+<span class="normal">147</span>
+<span class="normal">148</span>
+<span class="normal">149</span>
+<span class="normal">150</span>
+<span class="normal">151</span>
+<span class="normal">152</span>
+<span class="normal">153</span>
+<span class="normal">154</span>
+<span class="normal">155</span>
+<span class="normal">156</span>
+<span class="normal">157</span>
+<span class="normal">158</span>
+<span class="normal">159</span>
+<span class="normal">160</span>
+<span class="normal">161</span>
+<span class="normal">162</span>
+<span class="normal">163</span>
+<span class="normal">164</span>
+<span class="normal">165</span>
+<span class="normal">166</span>
+<span class="normal">167</span>
+<span class="normal">168</span>
+<span class="normal">169</span>
+<span class="normal">170</span>
+<span class="normal">171</span>
+<span class="normal">172</span>
+<span class="normal">173</span>
+<span class="normal">174</span>
+<span class="normal">175</span>
+<span class="normal">176</span>
+<span class="normal">177</span>
+<span class="normal">178</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">annotate_locus</span><span class="p">(</span>
+    <span class="n">loci</span><span class="p">:</span> <span class="n">StudyLocus</span><span class="p">,</span> <span class="n">summary_statistics</span><span class="p">:</span> <span class="n">SummaryStatistics</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">AnnotatedStudyLocus</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Collect the summary statistics inside each locus into ``locus``.</span>
+
+<span class="sd">    An association belongs to a locus when it has the same study and</span>
+<span class="sd">    chromosome and its position lies between ``locusStart`` and ``locusEnd``,</span>
+<span class="sd">    both included. Only the bounds decide, so loci from any clumping method</span>
+<span class="sd">    are collected the same way. The entries are sorted by position, and a</span>
+<span class="sd">    locus with no association inside gets an empty array.</span>
+
+<span class="sd">    Rows that share an ``id``, such as a lead and the variants clumped into</span>
+<span class="sd">    it, describe one locus: it is collected once and given to each of them.</span>
+<span class="sd">    The loci are broadcast to the join, as there are far fewer of them than</span>
+<span class="sd">    associations.</span>
+
+<span class="sd">    ``locus`` is meant to hold everything the study measured: summary</span>
+<span class="sd">    statistics built from curated top hits give a locus of a few rows that</span>
+<span class="sd">    looks complete.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        loci (StudyLocus): The loci to annotate.</span>
+<span class="sd">        summary_statistics (SummaryStatistics): The statistics to collect.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        AnnotatedStudyLocus: The same rows, with ``locus`` filled.</span>
+
+<span class="sd">    Examples:</span>
+<span class="sd">        &gt;&gt;&gt; from gentropy.dataset.summary_statistics import SummaryStatistics</span>
+<span class="sd">        &gt;&gt;&gt; loci = StudyLocus(</span>
+<span class="sd">        ...     spark.createDataFrame(</span>
+<span class="sd">        ...         [(&quot;L1&quot;, &quot;GCST1&quot;, &quot;1&quot;, 100, 300, &quot;1_200_A_T&quot;, [])],</span>
+<span class="sd">        ...         StudyLocus.get_schema(),</span>
+<span class="sd">        ...     )</span>
+<span class="sd">        ... )</span>
+<span class="sd">        &gt;&gt;&gt; rows = [</span>
+<span class="sd">        ...     (&quot;GCST1&quot;, &quot;1_250_C_G&quot;, &quot;1&quot;, 250, 0.1, 5000, 2.0, -9, 0.3, 0.01),</span>
+<span class="sd">        ...     (&quot;GCST1&quot;, &quot;1_200_A_T&quot;, &quot;1&quot;, 200, 0.2, 5000, 1.0, -10, 0.3, 0.01),</span>
+<span class="sd">        ...     (&quot;GCST1&quot;, &quot;1_900_G_A&quot;, &quot;1&quot;, 900, 0.1, 5000, 1.0, -8, 0.3, 0.01),</span>
+<span class="sd">        ... ]</span>
+<span class="sd">        &gt;&gt;&gt; summary_statistics = SummaryStatistics(</span>
+<span class="sd">        ...     spark.createDataFrame(rows, SummaryStatistics.get_schema())</span>
+<span class="sd">        ... )</span>
+<span class="sd">        &gt;&gt;&gt; annotated = annotate_locus(loci, summary_statistics)</span>
+<span class="sd">        &gt;&gt;&gt; type(annotated).__name__</span>
+<span class="sd">        &#39;AnnotatedStudyLocus&#39;</span>
+<span class="sd">        &gt;&gt;&gt; (row,) = annotated.df.select(&quot;id&quot;, &quot;locus&quot;).collect()</span>
+<span class="sd">        &gt;&gt;&gt; row.id, [entry.variantId for entry in row.locus]</span>
+<span class="sd">        (&#39;L1&#39;, [&#39;1_200_A_T&#39;, &#39;1_250_C_G&#39;])</span>
+<span class="sd">        &gt;&gt;&gt; row.locus[0]</span>
+<span class="sd">        Row(variantId=&#39;1_200_A_T&#39;, pValueMantissa=1.0, pValueExponent=-10, effectAlleleFrequencyFromSource=0.30000001192092896, sampleSize=5000, beta=0.2, standardError=0.01)</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">schema</span> <span class="o">=</span> <span class="n">AnnotatedStudyLocus</span><span class="o">.</span><span class="n">get_schema</span><span class="p">()</span>
+    <span class="c1"># One row per association: where it is, and its entry in a locus.</span>
+    <span class="n">entries</span> <span class="o">=</span> <span class="n">summary_statistics</span><span class="o">.</span><span class="n">df</span><span class="o">.</span><span class="n">select</span><span class="p">(</span>
+        <span class="n">f</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">&quot;studyId&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">alias</span><span class="p">(</span><span class="s2">&quot;entryStudyId&quot;</span><span class="p">),</span>
+        <span class="n">f</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">&quot;chromosome&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">alias</span><span class="p">(</span><span class="s2">&quot;entryChromosome&quot;</span><span class="p">),</span>
+        <span class="s2">&quot;position&quot;</span><span class="p">,</span>
+        <span class="n">f</span><span class="o">.</span><span class="n">struct</span><span class="p">(</span>
+            <span class="s2">&quot;variantId&quot;</span><span class="p">,</span>
+            <span class="s2">&quot;pValueMantissa&quot;</span><span class="p">,</span>
+            <span class="s2">&quot;pValueExponent&quot;</span><span class="p">,</span>
+            <span class="s2">&quot;effectAlleleFrequencyFromSource&quot;</span><span class="p">,</span>
+            <span class="s2">&quot;sampleSize&quot;</span><span class="p">,</span>
+            <span class="s2">&quot;beta&quot;</span><span class="p">,</span>
+            <span class="s2">&quot;standardError&quot;</span><span class="p">,</span>
+        <span class="p">)</span><span class="o">.</span><span class="n">alias</span><span class="p">(</span><span class="s2">&quot;locus&quot;</span><span class="p">),</span>
+    <span class="p">)</span>
+    <span class="c1"># One row per locus, however many rows share its id.</span>
+    <span class="n">bounds</span> <span class="o">=</span> <span class="n">loci</span><span class="o">.</span><span class="n">df</span><span class="o">.</span><span class="n">select</span><span class="p">(</span>
+        <span class="s2">&quot;id&quot;</span><span class="p">,</span> <span class="s2">&quot;studyId&quot;</span><span class="p">,</span> <span class="s2">&quot;chromosome&quot;</span><span class="p">,</span> <span class="s2">&quot;locusStart&quot;</span><span class="p">,</span> <span class="s2">&quot;locusEnd&quot;</span>
+    <span class="p">)</span><span class="o">.</span><span class="n">distinct</span><span class="p">()</span>
+    <span class="n">collected</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">entries</span><span class="o">.</span><span class="n">join</span><span class="p">(</span>
+            <span class="n">f</span><span class="o">.</span><span class="n">broadcast</span><span class="p">(</span><span class="n">bounds</span><span class="p">),</span>
+            <span class="n">on</span><span class="o">=</span><span class="p">(</span><span class="n">f</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">&quot;entryStudyId&quot;</span><span class="p">)</span> <span class="o">==</span> <span class="n">f</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">&quot;studyId&quot;</span><span class="p">))</span>
+            <span class="o">&amp;</span> <span class="p">(</span><span class="n">f</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">&quot;entryChromosome&quot;</span><span class="p">)</span> <span class="o">==</span> <span class="n">f</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">&quot;chromosome&quot;</span><span class="p">))</span>
+            <span class="o">&amp;</span> <span class="n">f</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">&quot;position&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">between</span><span class="p">(</span><span class="n">f</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">&quot;locusStart&quot;</span><span class="p">),</span> <span class="n">f</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">&quot;locusEnd&quot;</span><span class="p">)),</span>
+        <span class="p">)</span>
+        <span class="o">.</span><span class="n">groupBy</span><span class="p">(</span><span class="s2">&quot;id&quot;</span><span class="p">)</span>
+        <span class="o">.</span><span class="n">agg</span><span class="p">(</span>
+            <span class="c1"># Sorting (position, entry) pairs orders the entries along the locus:</span>
+            <span class="n">f</span><span class="o">.</span><span class="n">transform</span><span class="p">(</span>
+                <span class="n">f</span><span class="o">.</span><span class="n">array_sort</span><span class="p">(</span><span class="n">f</span><span class="o">.</span><span class="n">collect_list</span><span class="p">(</span><span class="n">f</span><span class="o">.</span><span class="n">struct</span><span class="p">(</span><span class="s2">&quot;position&quot;</span><span class="p">,</span> <span class="s2">&quot;locus&quot;</span><span class="p">))),</span>
+                <span class="k">lambda</span> <span class="n">pair</span><span class="p">:</span> <span class="n">pair</span><span class="p">[</span><span class="s2">&quot;locus&quot;</span><span class="p">],</span>
+            <span class="p">)</span><span class="o">.</span><span class="n">alias</span><span class="p">(</span><span class="s2">&quot;locus&quot;</span><span class="p">)</span>
+        <span class="p">)</span>
+    <span class="p">)</span>
+    <span class="n">annotated</span> <span class="o">=</span> <span class="n">loci</span><span class="o">.</span><span class="n">df</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">collected</span><span class="p">,</span> <span class="n">on</span><span class="o">=</span><span class="s2">&quot;id&quot;</span><span class="p">,</span> <span class="n">how</span><span class="o">=</span><span class="s2">&quot;left&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">withColumn</span><span class="p">(</span>
+        <span class="s2">&quot;locus&quot;</span><span class="p">,</span> <span class="n">f</span><span class="o">.</span><span class="n">coalesce</span><span class="p">(</span><span class="n">f</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">&quot;locus&quot;</span><span class="p">),</span> <span class="n">f</span><span class="o">.</span><span class="n">array</span><span class="p">()</span><span class="o">.</span><span class="n">cast</span><span class="p">(</span><span class="n">schema</span><span class="p">[</span><span class="s2">&quot;locus&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">dataType</span><span class="p">))</span>
+    <span class="p">)</span>
+    <span class="k">return</span> <span class="n">AnnotatedStudyLocus</span><span class="p">(</span>
+        <span class="n">_df</span><span class="o">=</span><span class="n">annotated</span><span class="o">.</span><span class="n">select</span><span class="p">(</span>
+            <span class="o">*</span><span class="p">[</span><span class="n">name</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">schema</span><span class="o">.</span><span class="n">fieldNames</span><span class="p">()</span> <span class="k">if</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">annotated</span><span class="o">.</span><span class="n">columns</span><span class="p">]</span>
+        <span class="p">),</span>
+        <span class="n">_schema</span><span class="o">=</span><span class="n">schema</span><span class="p">,</span>
+    <span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="gentropy.method.annotation.keep_lead_entry" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">keep_lead_entry</span><span class="p">(</span><span class="n">loci</span><span class="p">:</span> <span class="n">_Loci</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">_Loci</span></code>
+
+<a href="#gentropy.method.annotation.keep_lead_entry" class="headerlink" title="Permanent link">&para;</a></h4>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Reduce <code>locus</code> to the lead's own entry.</p>
+<p>The LD annotation, the LD clumping and the posteriors of PICS read the lead's
+entry of <code>locus</code> only, for its p-value. On summary statistics <code>locus</code>
+holds thousands of entries per locus; with the lead's entry only, these
+steps neither shuffle nor cache them. A locus whose lead has no entry gets
+an empty <code>locus</code>.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>loci</code>
+            </td>
+            <td>
+                  <code><span title="gentropy.method.annotation._Loci">_Loci</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The loci, annotated or LD-annotated.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+<th>Name</th>          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+<td><code>_Loci</code></td>            <td>
+                  <code><span title="gentropy.method.annotation._Loci">_Loci</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The same loci, as the same dataset type, with the lead's entry in <code>locus</code>.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Examples:</span></p>
+    <div class="language-pycon highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="k">def</span><span class="w"> </span><span class="nf">entry</span><span class="p">(</span><span class="n">variant</span><span class="p">,</span> <span class="n">exponent</span><span class="p">):</span>
+<span class="gp">... </span>    <span class="k">return</span> <span class="p">(</span><span class="n">variant</span><span class="p">,</span> <span class="mf">5.0</span><span class="p">,</span> <span class="n">exponent</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">,</span> <span class="mi">1000</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.01</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">rows</span> <span class="o">=</span> <span class="p">[(</span><span class="s2">&quot;L1&quot;</span><span class="p">,</span> <span class="s2">&quot;S1&quot;</span><span class="p">,</span> <span class="s2">&quot;1&quot;</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1000</span><span class="p">,</span> <span class="s2">&quot;A&quot;</span><span class="p">,</span> <span class="p">[],</span> <span class="p">[</span><span class="n">entry</span><span class="p">(</span><span class="s2">&quot;A&quot;</span><span class="p">,</span> <span class="o">-</span><span class="mi">8</span><span class="p">),</span> <span class="n">entry</span><span class="p">(</span><span class="s2">&quot;B&quot;</span><span class="p">,</span> <span class="o">-</span><span class="mi">7</span><span class="p">)])]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">loci</span> <span class="o">=</span> <span class="n">AnnotatedStudyLocus</span><span class="p">(</span>
+<span class="gp">... </span>    <span class="n">spark</span><span class="o">.</span><span class="n">createDataFrame</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="n">AnnotatedStudyLocus</span><span class="o">.</span><span class="n">get_schema</span><span class="p">()),</span>
+<span class="gp">... </span>    <span class="n">AnnotatedStudyLocus</span><span class="o">.</span><span class="n">get_schema</span><span class="p">(),</span>
+<span class="gp">... </span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">lead_only</span> <span class="o">=</span> <span class="n">keep_lead_entry</span><span class="p">(</span><span class="n">loci</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">type</span><span class="p">(</span><span class="n">lead_only</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="p">,</span> <span class="p">[</span><span class="n">e</span><span class="o">.</span><span class="n">variantId</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">lead_only</span><span class="o">.</span><span class="n">df</span><span class="o">.</span><span class="n">first</span><span class="p">()</span><span class="o">.</span><span class="n">locus</span><span class="p">]</span>
+<span class="go">(&#39;AnnotatedStudyLocus&#39;, [&#39;A&#39;])</span>
+</code></pre></div>
+
+
+            <details class="quote">
+              <summary>Source code in <code>src/gentropy/method/annotation.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">46</span>
+<span class="normal">47</span>
+<span class="normal">48</span>
+<span class="normal">49</span>
+<span class="normal">50</span>
+<span class="normal">51</span>
+<span class="normal">52</span>
+<span class="normal">53</span>
+<span class="normal">54</span>
+<span class="normal">55</span>
+<span class="normal">56</span>
+<span class="normal">57</span>
+<span class="normal">58</span>
+<span class="normal">59</span>
+<span class="normal">60</span>
+<span class="normal">61</span>
+<span class="normal">62</span>
+<span class="normal">63</span>
+<span class="normal">64</span>
+<span class="normal">65</span>
+<span class="normal">66</span>
+<span class="normal">67</span>
+<span class="normal">68</span>
+<span class="normal">69</span>
+<span class="normal">70</span>
+<span class="normal">71</span>
+<span class="normal">72</span>
+<span class="normal">73</span>
+<span class="normal">74</span>
+<span class="normal">75</span>
+<span class="normal">76</span>
+<span class="normal">77</span>
+<span class="normal">78</span>
+<span class="normal">79</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">keep_lead_entry</span><span class="p">(</span><span class="n">loci</span><span class="p">:</span> <span class="n">_Loci</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">_Loci</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Reduce ``locus`` to the lead&#39;s own entry.</span>
+
+<span class="sd">    The LD annotation, the LD clumping and the posteriors of PICS read the lead&#39;s</span>
+<span class="sd">    entry of ``locus`` only, for its p-value. On summary statistics ``locus``</span>
+<span class="sd">    holds thousands of entries per locus; with the lead&#39;s entry only, these</span>
+<span class="sd">    steps neither shuffle nor cache them. A locus whose lead has no entry gets</span>
+<span class="sd">    an empty ``locus``.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        loci (_Loci): The loci, annotated or LD-annotated.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        _Loci: The same loci, as the same dataset type, with the lead&#39;s entry in ``locus``.</span>
+
+<span class="sd">    Examples:</span>
+<span class="sd">        &gt;&gt;&gt; def entry(variant, exponent):</span>
+<span class="sd">        ...     return (variant, 5.0, exponent, 0.3, 1000, 0.1, 0.01)</span>
+<span class="sd">        &gt;&gt;&gt; rows = [(&quot;L1&quot;, &quot;S1&quot;, &quot;1&quot;, 1, 1000, &quot;A&quot;, [], [entry(&quot;A&quot;, -8), entry(&quot;B&quot;, -7)])]</span>
+<span class="sd">        &gt;&gt;&gt; loci = AnnotatedStudyLocus(</span>
+<span class="sd">        ...     spark.createDataFrame(rows, AnnotatedStudyLocus.get_schema()),</span>
+<span class="sd">        ...     AnnotatedStudyLocus.get_schema(),</span>
+<span class="sd">        ... )</span>
+<span class="sd">        &gt;&gt;&gt; lead_only = keep_lead_entry(loci)</span>
+<span class="sd">        &gt;&gt;&gt; type(lead_only).__name__, [e.variantId for e in lead_only.df.first().locus]</span>
+<span class="sd">        (&#39;AnnotatedStudyLocus&#39;, [&#39;A&#39;])</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">lead</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">&quot;leadVariantId&quot;</span><span class="p">)</span>
+    <span class="k">return</span> <span class="nb">type</span><span class="p">(</span><span class="n">loci</span><span class="p">)(</span>
+        <span class="n">_df</span><span class="o">=</span><span class="n">loci</span><span class="o">.</span><span class="n">df</span><span class="o">.</span><span class="n">withColumn</span><span class="p">(</span>
+            <span class="s2">&quot;locus&quot;</span><span class="p">,</span> <span class="n">f</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="s2">&quot;locus&quot;</span><span class="p">,</span> <span class="k">lambda</span> <span class="n">e</span><span class="p">:</span> <span class="n">e</span><span class="p">[</span><span class="s2">&quot;variantId&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="n">lead</span><span class="p">)</span>
+        <span class="p">),</span>
+        <span class="n">_schema</span><span class="o">=</span><span class="n">loci</span><span class="o">.</span><span class="n">schema</span><span class="p">,</span>
+    <span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+<hr />
+<div class="md-source-file">
+  <small>
+    <ul
+      class="metadata page-metadata"
+      data-bi-name="page info"
+      lang="en-us"
+      dir="ltr"
+    >
+      <!-- mkdocs-git-revision-date-plugin -->
+      
+      <li>
+        <span class="icon twemoji">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M14.47 15.08 11 13V7h1.5v5.25l3.08 1.83c-.41.28-.79.62-1.11 1m-1.39 4.84c-.36.05-.71.08-1.08.08-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8c0 .37-.03.72-.08 1.08.69.1 1.33.32 1.92.64.1-.56.16-1.13.16-1.72 0-5.5-4.5-10-10-10S2 6.5 2 12s4.47 10 10 10c.59 0 1.16-.06 1.72-.16-.32-.59-.54-1.23-.64-1.92M18 15v3h-3v2h3v3h2v-3h3v-2h-3v-3h-2Z"/></svg>
+        </span>
+        <span class="label"> <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-timeago" title="October 22, 2026 12:45:00 UTC"><span class="timeago" datetime="2026-10-22T12:45:00+00:00" locale="en"></span></span><span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-iso_date" title="October 22, 2026 12:45:00 UTC">2026-10-22</span> </span>
+      </li>
+       
+      <li>
+        <span class="icon twemoji">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1-2.1-2M12.5 7v5.2l4 2.4-1 1L11 13V7h1.5M11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2v1.8Z"/></svg>
+        </span>
+        <span class="label"> <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-timeago" title="October 22, 2026 12:45:00 UTC"><span class="timeago" datetime="2026-10-22T12:45:00+00:00" locale="en"></span></span><span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-iso_date" title="October 22, 2026 12:45:00 UTC">2026-10-22</span> </span>
+      </li>
+      
+
+      <li>
+        <span class="icon twemoji">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2Z"/></svg>
+        </span>
+        <span class="label"> Contributors </span>
+      </li>
+      <li class="contributors-holder">
+        <ul class="contributors" data-bi-name="contributors"></ul>
+      </li>
+    </ul>
+  </small>
+</div>
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12Z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        <div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/gentropy" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.5.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    <script id="__config" type="application/json">{"base": "../../..", "features": ["navigation.instant", "navigation.top", "navigation.tabs", "navigation.tabs.sticky", "content.code.annotate", "search.suggest", "search.highlight"], "search": "../../../assets/javascripts/workers/search.b8dbb3d2.min.js", "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.3220b9d7.min.js"></script>
+      
+        <script src="../../../js/timeago.min.js"></script>
+      
+        <script src="../../../js/timeago_mkdocs_material.js"></script>
+      
+        <script src="../../../assets/javascripts/extra.js"></script>
+      
+    
+  </body>
+</html>
