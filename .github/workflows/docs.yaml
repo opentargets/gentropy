@@ -18,6 +18,10 @@ jobs:
         with:
           fetch-depth: 0
           token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/setup-java@v6
+        with:
+          java-version: "11"
+          distribution: "temurin"
       - uses: astral-sh/setup-uv@v7
         with:
           python-version: ${{ env.PYTHON_VERSION_DEFAULT }}
