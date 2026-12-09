@@ -1,7 +1,7 @@
 [project]
 name = "gentropy"
 # !! version is managed by semantic_release
-version = "0.0.0"
+version = "3.4.0"
 description = "Open Targets python framework for post-GWAS analysis"
 authors = [{ name = "Open Targets core team", email = "data@opentargets.org" }]
 license = "Apache-2.0"
@@ -28,6 +28,8 @@ Documentation = "https://opentargets.github.io/gentropy/"
 
 [project.scripts]
 gentropy = "gentropy.cli:main"
+
+
 
 [dependency-groups]
 docs = [
@@ -69,6 +71,7 @@ dev = [
   "ruff >=0.8.1, <0.16.0",
   "pandas-stubs>=2.2.3, <2.4.0",
 ]
+
 [tool.semantic_release]
 logging_use_named_masks = true
 build_command = "pip install uv && uv build"
@@ -76,9 +79,6 @@ assets = []
 version_toml = ["pyproject.toml:project.version"]
 upload_to_pypi = false
 upload_to_release = true
-
-[tool.hatch.build.targets.wheel]
-packages = ["src/gentropy"]
 
 [tool.semantic_release.branches.main]
 match = "(main|master)"
@@ -89,9 +89,15 @@ match = "dev"
 prerelease = true
 prerelease_token = "rc"
 
+
 [tool.semantic_release.publish]
 dist_glob_patterns = ["dist/*"]
 upload_to_vcs_release = true
+
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/gentropy"]
+
 
 [tool.semantic-release.changelog.default_templates]
 changelog_file = "CHANGELOG.md"
@@ -100,9 +106,6 @@ changelog_file = "CHANGELOG.md"
 exclude_commit_patterns = ["chore\\(release\\):"]
 template_dir = "templates"
 
-[build-system]
-requires = ["hatchling"]
-build-backend = "hatchling.build"
 
 [tool.deptry]
 extend_exclude = ["src/conftest.py", "src/utils"]
@@ -111,6 +114,7 @@ extend_exclude = ["src/conftest.py", "src/utils"]
 DEP001 = ["gentropy"]
 DEP003 = ["gentropy"]
 DEP002 = ["xgboost", "xgboost-cpu"]
+
 
 [tool.interrogate]
 fail-under = 95
@@ -126,10 +130,12 @@ filterwarnings = [
   "ignore:.*it is preferred to specify type hints for pandas UDF.*:UserWarning"
 ]
 
+
 [tool.ty.environment]
 python = ".venv/bin/python"
 
 # Semi-strict mode for mypy
+
 [tool.mypy]
 check_untyped_defs = true
 disallow_any_generics = true
@@ -156,6 +162,7 @@ module = [
   "sklearn",
 ]
 ignore_missing_imports = true
+
 
 
 [tool.ruff.lint]
@@ -260,6 +267,7 @@ docstring-quotes = "double"
 [tool.ruff.lint.pydocstyle]
 convention = "google"
 
+
 [tool.pydoclint]
 style = 'google'
 exclude = '\\.git|\\.venv|__init__.py|tests|docs'
@@ -271,3 +279,9 @@ skip-checking-short-docstrings = false
 check-class-attributes = false
 should-declare-assert-error-if-assert-statement-exists = true # make sure that assert Raises are captured in docstrings
 skip-checking-raises = true
+
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
