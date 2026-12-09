@@ -378,6 +378,10 @@ _L2G_FEATURES_LIST: list[str] = [
     # trans-pQTL colocalisation via protein-protein interactions
     "transPQtlColocH4Maximum",
     "transPQtlColocH4MaximumNeighbourhood",
+    # predicted pleiotropy prior from Open Targets gene data;
+    # approxPops and approxPopsNeighbourhood are opt-in
+    "predictedPleiotropyPrior",
+    "predictedPleiotropyPriorNeighbourhood",
 ]
 
 _L2G_HYPERPARAMETERS: dict[str, Any] = {
@@ -484,8 +488,12 @@ class LocusToGeneFeatureMatrixConfig(StepConfig):
     target_index_path: str | None = None
     intervals_path: str | None = None
     gene_interactions_path: str | None = None
-    pathway_index_path: str | None = None
-    pathway_enrichment_path: str | None = None
+    go_path: str | None = None
+    reactome_path: str | None = None
+    baseline_expression_path: str | None = None
+    biosample_index_path: str | None = None
+    mouse_phenotype_path: str | None = None
+    target_essentiality_path: str | None = None
     feature_matrix_path: str = MISSING
     features_list: list[str] = field(
         default_factory=lambda: [
@@ -531,9 +539,27 @@ class LocusToGeneFeatureMatrixConfig(StepConfig):
             # trans-pQTL colocalisation via protein-protein interactions
             "transPQtlColocH4Maximum",
             "transPQtlColocH4MaximumNeighbourhood",
+            # predicted pleiotropy prior from Open Targets gene data;
+            # approxPops and approxPopsNeighbourhood are opt-in
+            "predictedPleiotropyPrior",
+            "predictedPleiotropyPriorNeighbourhood",
         ]
     )
     append_null_features: bool = False
+    pathway_p_value_adjusted_threshold: float = 0.05
+    pathway_min_pathway_size: int = 5
+    pathway_max_pathway_size: int = 4000
+    pathway_min_disease_genes: int = 25
+    biosample_p_value_adjusted_threshold: float = 0.01
+    biosample_min_disease_genes: int = 25
+    pleiotropy_prior_lambda_grid: list[float] | None = None
+    pleiotropy_prior_min_term_size: int = 10
+    pleiotropy_prior_max_term_size: int = 2_000
+    pleiotropy_prior_string_min_score: float = 0.7
+    pleiotropy_prior_intact_min_score: float = 0.5
+    approx_pops_min_genes: int = 50
+    approx_pops_components: int = 100
+    approx_pops_group_expression_by_source: bool = False
     _target_: str = "gentropy.l2g.LocusToGeneFeatureMatrixStep"
 
 
@@ -715,6 +741,7 @@ class FinemapperConfig(StepConfig):
     imputed_r2_threshold: float = MISSING
     ld_score_threshold: float = MISSING
     ld_min_r2: float = MISSING
+    ignore_qc: bool = False
     _target_: str = "gentropy.susie_finemapper.SusieFineMapperStep"
 
 
@@ -785,21 +812,6 @@ class MolecularComplexIngestionConfig(StepConfig):
     output_path: str = MISSING
 
     _target_: str = "gentropy.molecular_complex.MolecularComplexIngestionStep"
-
-
-@dataclass
-class PathwayIngestionConfig(StepConfig):
-    """Pathway library and enrichment ingestion step configuration."""
-
-    pathway_library_path: str = MISSING
-    pathway_enrichment_source_path: str = MISSING
-    target_index_path: str = MISSING
-    pathway_index_path: str = MISSING
-    pathway_enrichment_path: str = MISSING
-    exclude_unmapped_pathways: bool = False
-    recompute_missing_adjusted_p_value: bool = True
-
-    _target_: str = "gentropy.pathway.PathwayIngestionStep"
 
 
 @dataclass
@@ -983,11 +995,6 @@ def register_config() -> None:
         group="step",
         name="molecular_complex_ingestion",
         node=MolecularComplexIngestionConfig,
-    )
-    cs.store(
-        group="step",
-        name="pathway_ingestion",
-        node=PathwayIngestionConfig,
     )
     cs.store(
         group="step",

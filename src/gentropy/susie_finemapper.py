@@ -19,8 +19,10 @@ lead p-value threshold drops a credible set whose lead has no reported p-value.
 `r2Overall` is the squared correlation with the lead in the LD matrix used for fine-mapping,
 an out-of-sample reference panel; every credible set carries the `OUT_OF_SAMPLE_LD` flag.
 
-Study gating (study type, ancestry, summary statistics availability and study flags) is not done
-here: the fine-mapping manifest decides which loci are fine-mapped.
+Before fine-mapping, the step checks the study against the constraints of `study_constraints`:
+study type, summary statistics, study quality controls, analysis flags and ancestry. A study that
+fails any of them is not fine-mapped and the log names the failed constraints; `ignore_qc` runs
+it anyway.
 """
 
 from __future__ import annotations
@@ -42,13 +44,27 @@ from gentropy.dataset.credible_set import (
     CredibleSetVariant,
     CredibleSetVariantQualityCheck,
 )
-from gentropy.dataset.study_index import StudyIndex
+from gentropy.dataset.study_index import (
+    StudyAnalysisFlag,
+    StudyIndex,
+    StudyQualityCheck,
+    StudyType,
+)
 from gentropy.dataset.study_locus import (
     AnnotatedStudyLocus,
     FinemappingMethod,
     StudyLocusQualityCheck,
 )
 from gentropy.method.carma import CARMA
+from gentropy.method.fine_mapping.constraint import (
+    SUSIE_LD_POPULATIONS,
+    HasAllowedAnalysisFlags,
+    HasAllowedMajorAncestry,
+    HasSumstats,
+    IsAllowedStudyType,
+    MethodConstraint,
+    PassSumstatQC,
+)
 from gentropy.method.ld_matrix_interface import LDMatrixInterface
 from gentropy.method.sumstat_imputation import SummaryStatisticsImputation
 from gentropy.method.susie_inf import SUSIE_inf
@@ -58,6 +74,47 @@ COVERAGE = 0.95
 
 # Sample size given to SuSiE-inf when the study index reports none.
 DEFAULT_SAMPLE_SIZE = 100_000
+
+
+def study_constraints() -> list[MethodConstraint]:
+    """The constraints a study must pass to be fine-mapped with SuSiE-inf.
+
+    They follow the MultiSuSiE planner, except that pQTL studies are allowed too. A function
+    rather than a constant, because building the expressions needs an active Spark session.
+
+    Returns:
+        list[MethodConstraint]: The constraints, in the order they are reported.
+    """
+    return [
+        IsAllowedStudyType(allowed_study_types=[StudyType.GWAS, StudyType.PQTL]),
+        HasSumstats(),
+        PassSumstatQC(
+            disallowed_reasons=[
+                StudyQualityCheck.FAILED_GC_LAMBDA_CHECK,
+                StudyQualityCheck.FAILED_MEAN_BETA_CHECK,
+                StudyQualityCheck.FAILED_PZ_CHECK,
+                StudyQualityCheck.NO_OT_CURATION,
+                StudyQualityCheck.SMALL_NUMBER_OF_SNPS,
+                StudyQualityCheck.SUMSTATS_NOT_AVAILABLE,
+            ]
+        ),
+        HasAllowedAnalysisFlags(
+            disallowed_flags=[
+                StudyAnalysisFlag.MULTIVARIATE_ANALYSIS,
+                StudyAnalysisFlag.EXWAS,
+                StudyAnalysisFlag.NON_ADDITIVE,
+                StudyAnalysisFlag.WGS_WAS,
+                StudyAnalysisFlag.GXG,
+                StudyAnalysisFlag.GxE,
+                StudyAnalysisFlag.CASE_CASE_STUDY,
+            ]
+        ),
+        HasAllowedMajorAncestry(
+            allowed_ancestries=SUSIE_LD_POPULATIONS,
+            relative_sample_size_threshold=0.95,
+        ),
+    ]
+
 
 # Fields of a locus entry carried to the credible set variants.
 MARGINAL_COLUMNS = (
@@ -108,6 +165,7 @@ class SusieFineMapperStep:
         imputed_r2_threshold: float = 0.9,
         ld_score_threshold: float = 5,
         ld_min_r2: float = 0.8,
+        ignore_qc: bool = False,
     ) -> None:
         """Run fine-mapping on one study locus listed in a manifest.
 
@@ -136,6 +194,7 @@ class SusieFineMapperStep:
             imputed_r2_threshold (float): imputed R2 threshold, default is 0.9
             ld_score_threshold (float): LD score threshold ofr imputation, default is 5
             ld_min_r2 (float): Threshold to filter CS by leads in high LD, default is 0.8
+            ignore_qc (bool): fine-map the locus even when its study fails the study constraints, default is False
         """
         # Read locus manifest.
         study_locus_manifest = pd.read_csv(study_locus_manifest_path)
@@ -172,6 +231,7 @@ class SusieFineMapperStep:
             ld_score_threshold=ld_score_threshold,
             ld_min_r2=ld_min_r2,
             log_output=log_output,
+            ignore_qc=ignore_qc,
         )
 
         if result_logging is not None:
@@ -673,12 +733,13 @@ class SusieFineMapperStep:
         cs_lbf_thr: float = 2,
         ld_min_r2: float = 0.9,
         log_output: str = "",
+        ignore_qc: bool = False,
     ) -> dict[str, Any] | None:
         """Susie fine-mapper function that uses an annotated study-locus row as input.
 
         The study index gives the major population, which chooses the LD matrix, the study type
-        and the sample size, 100,000 when the study reports none. Whether the study should be
-        fine-mapped at all is decided by the fine-mapping manifest, not here.
+        and the sample size, 100,000 when the study reports none. A study that fails any of
+        `study_constraints` is not fine-mapped unless `ignore_qc` is set.
 
         Args:
             session (Session): Spark session
@@ -699,6 +760,7 @@ class SusieFineMapperStep:
             cs_lbf_thr (float): credible set logBF threshold for filtering credible sets, default is 2
             ld_min_r2 (float): Threshold to fillter CS by leads in high LD, default is 0.9
             log_output (str): path to the log output
+            ignore_qc (bool): fine-map the locus even when its study fails the study constraints, default is False
 
         Returns:
             dict[str, Any] | None: dictionary with the credible sets, their variants, the log, the LD matrix and the fine-mapped variants, or None
@@ -711,13 +773,25 @@ class SusieFineMapperStep:
         locusStart = study_locus_row["locusStart"]
         locusEnd = study_locus_row["locusEnd"]
 
+        constraints = study_constraints()
         study = (
             study_index.df.filter(f.col("studyId") == studyId)
+            # A study without analysis flags has none of the disallowed ones.
+            .withColumn(
+                "analysisFlags",
+                f.coalesce(f.col("analysisFlags"), f.array().cast("array<string>")),
+            )
             .select(
                 "studyType",
                 "nSamples",
                 major_population(f.col("ldPopulationStructure")).alias(
                     "majorPopulation"
+                ),
+                *(
+                    f.coalesce(constraint.expression, f.lit(False)).alias(
+                        constraint.name
+                    )
+                    for constraint in constraints
                 ),
             )
             .collect()
@@ -735,9 +809,6 @@ class SusieFineMapperStep:
             return None
 
         major_population_name = study[0]["majorPopulation"]
-        # This is a temporary solution
-        if major_population_name == "eas":
-            major_population_name = "csa"
 
         N_total = (
             DEFAULT_SAMPLE_SIZE
@@ -748,6 +819,24 @@ class SusieFineMapperStep:
         locusStart = max(locusStart, 0)
 
         region = chromosome + ":" + str(int(locusStart)) + "-" + str(int(locusEnd))
+
+        failed_constraints = [
+            constraint.name
+            for constraint in constraints
+            if not study[0][constraint.name]
+        ]
+        if failed_constraints:
+            error_mg = "Study fails the constraints: " + ", ".join(failed_constraints)
+            if log_output != "":
+                SusieFineMapperStep._empty_log_mg(
+                    studyId=studyId,
+                    region=region,
+                    error_mg=error_mg,
+                    path_out=log_output,
+                )
+            logging.warning(error_mg)
+            if not ignore_qc:
+                return None
 
         if major_population_name is None:
             if log_output != "":

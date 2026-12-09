@@ -1,7 +1,7 @@
 """Module representing fine-mapping."""
 
-from gentropy.common.types import LDPopulation
 from gentropy.dataset.study_index import StudyAnalysisFlag, StudyQualityCheck
+from gentropy.method.fine_mapping.constraint import SUSIE_LD_POPULATIONS
 from gentropy.method.fine_mapping.constraint_set import (
     ConstraintSet,
     MultiSuSiEConstraintSet,
@@ -37,11 +37,7 @@ class FineMappingConstraintRegistry:
                     StudyAnalysisFlag.GxE,
                     StudyAnalysisFlag.CASE_CASE_STUDY,
                 ],
-                allowed_ancestries=[
-                    LDPopulation.NFE,
-                    LDPopulation.AFR,
-                    LDPopulation.EAS,
-                ],
+                allowed_ancestries=SUSIE_LD_POPULATIONS,
                 disallowed_reasons=[
                     StudyQualityCheck.FAILED_GC_LAMBDA_CHECK,
                     StudyQualityCheck.FAILED_MEAN_BETA_CHECK,
