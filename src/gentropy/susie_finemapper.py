@@ -735,9 +735,6 @@ class SusieFineMapperStep:
             return None
 
         major_population_name = study[0]["majorPopulation"]
-        # This is a temporary solution
-        if major_population_name == "eas":
-            major_population_name = "csa"
 
         N_total = (
             DEFAULT_SAMPLE_SIZE
