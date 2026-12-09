@@ -11,9 +11,6 @@ concurrency:
   group: deploy
   cancel-in-progress: false # prevent hickups with semantic-release
 
-env:
-  PYTHON_VERSION_DEFAULT: "3.11.11"
-
 jobs:
   release:
     # Ensure the workflow can be run only from main & dev branches!
@@ -89,22 +86,3 @@ jobs:
           name: python-package-distributions
           path: dist/
       - uses: pypa/gh-action-pypi-publish@release/v1
-
-  documentation:
-    needs: release
-    runs-on: ubuntu-latest
-    if: github.ref == 'refs/heads/main' && needs.release.outputs.released == 'true'
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          fetch-depth: 0
-          token: ${{ secrets.GITHUB_TOKEN }}
-      - uses: actions/setup-python@v7
-        with:
-          python-version: ${{ env.PYTHON_VERSION_DEFAULT }}
-      - uses: astral-sh/setup-uv@v7
-        with:
-          activate-environment: true
-      - run: uv sync --group docs
-      - name: Publish docs
-        run: uv run mkdocs gh-deploy --force
