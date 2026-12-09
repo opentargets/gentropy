@@ -1,0 +1,27 @@
+name: Documentation
+
+"on":
+  workflow_dispatch:
+
+env:
+  PYTHON_VERSION_DEFAULT: "3.11"
+
+jobs:
+  documentation:
+    # Ensure the workflow can be run only from release tags or main!
+    if: startsWith(github.ref, 'refs/tags/v') || github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # mkdocs gh-deploy pushes to the gh-pages branch
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: astral-sh/setup-uv@v7
+        with:
+          python-version: ${{ env.PYTHON_VERSION_DEFAULT }}
+          activate-environment: true
+      - run: uv sync --group docs
+      - name: Publish docs
+        run: uv run mkdocs gh-deploy --force
