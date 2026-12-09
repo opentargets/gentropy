@@ -6,10 +6,9 @@ from typing import TYPE_CHECKING
 
 import pandas as pd
 import pytest
+from gentropy.common.session import Log4j, Session
 from pyspark.errors import PySparkException
 from pyspark.sql import SparkSession
-
-from gentropy.common.session import Log4j, Session
 
 if TYPE_CHECKING:
     from collections.abc import Generator

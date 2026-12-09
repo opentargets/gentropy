@@ -9,19 +9,17 @@ from enum import Enum
 from functools import reduce
 from typing import TYPE_CHECKING, Any, Generic, NamedTuple, ParamSpec, Self, TypeVar
 
+from gentropy.common.schemas import SchemaValidationError, compare_struct_schemas
+from gentropy.common.session import Session
 from pyspark.sql import DataFrame
 from pyspark.sql import functions as f
 from pyspark.sql import types as t
 from pyspark.sql.window import Window
 
-from gentropy.common.schemas import SchemaValidationError, compare_struct_schemas
-from gentropy.common.session import Session
-
 if TYPE_CHECKING:
+    from gentropy.common.session import Session
     from pyspark.sql import Column
     from pyspark.sql.types import StructType
-
-    from gentropy.common.session import Session
 
 T = TypeVar("T", bound="Dataset")
 P = ParamSpec("P")

@@ -4,18 +4,18 @@ from pathlib import Path
 from unittest.mock import MagicMock, patch
 
 import pytest
-from pyspark.sql import Row
-from pyspark.sql import functions as f
-from pyspark.sql import types as t
-
 from gentropy.common.processing import infer_allele_frequency_from_maf
 from gentropy.common.session import Session
-from gentropy.dataset.study_index import ProteinQuantitativeTraitLocusStudyIndex
-from gentropy.dataset.summary_statistics import SummaryStatistics
 from gentropy.datasource.decode.summary_statistics import (
     deCODEHarmonisationConfig,
     deCODESummaryStatistics,
 )
+from pyspark.sql import Row
+from pyspark.sql import functions as f
+from pyspark.sql import types as t
+
+from gentropy.dataset.study_index import ProteinQuantitativeTraitLocusStudyIndex
+from gentropy.dataset.summary_statistics import SummaryStatistics
 
 
 def assert_sumstat_equal(l1: list[Row], l2: list[Row]) -> bool:

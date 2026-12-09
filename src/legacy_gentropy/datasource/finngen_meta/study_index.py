@@ -2,15 +2,15 @@
 
 from __future__ import annotations
 
-from pyspark.sql import Column
-from pyspark.sql import functions as f
-
-from gentropy import StudyIndex
 from gentropy.datasource.finngen.efo_mapping import EFOMapping
 from gentropy.datasource.finngen_meta import (
     FinnGenMetaManifest,
     MetaAnalysisDataSource,
 )
+from pyspark.sql import Column
+from pyspark.sql import functions as f
+
+from gentropy import StudyIndex
 
 
 class FinnGenMetaStudyIndex:

@@ -3,11 +3,11 @@
 from __future__ import annotations
 
 import numpy as np
+from gentropy.dataset.summary_statistics_qc import SummaryStatisticsQC
 from pyspark.sql import SparkSession
 from pyspark.sql import functions as f
 
 from gentropy.dataset.summary_statistics import SummaryStatistics
-from gentropy.dataset.summary_statistics_qc import SummaryStatisticsQC
 
 
 class TestSummaryStatisticsQC:

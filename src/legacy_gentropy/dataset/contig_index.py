@@ -5,10 +5,9 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
-from pyspark.sql import functions as f
-
 from gentropy.common.schemas import parse_spark_schema
 from gentropy.dataset.dataset import Dataset
+from pyspark.sql import functions as f
 
 if TYPE_CHECKING:
     from pyspark.sql.types import StructType

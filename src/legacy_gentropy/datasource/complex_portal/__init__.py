@@ -19,13 +19,13 @@ proteomics pipeline to annotate multi-protein SomaScan aptamers with a
 
 from __future__ import annotations
 
+from gentropy.dataset.dataset import Dataset
+from gentropy.dataset.molecular_complex import MolecularComplex
 from pyspark.sql import Column
 from pyspark.sql import functions as f
 from pyspark.sql import types as t
 
 from gentropy import Session
-from gentropy.dataset.dataset import Dataset
-from gentropy.dataset.molecular_complex import MolecularComplex
 
 
 class ComplexTab(Dataset):

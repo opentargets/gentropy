@@ -6,7 +6,6 @@ from typing import TYPE_CHECKING
 
 import numpy as np
 import pyspark.sql.functions as f
-
 from gentropy.common.session import Session
 from gentropy.datasource.gnomad.ld import GnomADLDMatrix
 from gentropy.datasource.pan_ukbb_ld.ld import PanUKBBLDMatrix

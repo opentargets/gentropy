@@ -12,11 +12,10 @@ from unittest import mock
 from unittest.mock import MagicMock
 
 import pytest
-from pyspark.sql import SparkSession
-
 from gentropy.common.session import Session
 from gentropy.external.gcs import GCSAuthType, GCSConfig
 from gentropy.external.s3 import S3Config
+from pyspark.sql import SparkSession
 
 # ---------------------------------------------------------------------------
 # Shared constants

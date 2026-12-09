@@ -3,7 +3,6 @@
 from unittest.mock import MagicMock, patch
 
 import pytest
-
 from gentropy.common.session import Session
 from gentropy.method.ld_matrix_interface import LDMatrixInterface
 

@@ -5,18 +5,17 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 import pyspark.sql.functions as f
+from gentropy.datasource.ensembl.api import fetch_coordinates_from_rsids
 
 from gentropy.common.spark import (
     create_empty_column_if_not_exists,
     safe_array_union,
 )
 from gentropy.dataset.study_locus import StudyLocus
-from gentropy.datasource.ensembl.api import fetch_coordinates_from_rsids
 
 if TYPE_CHECKING:
-    from pyspark.sql import DataFrame
-
     from gentropy.common.session import Session
+    from pyspark.sql import DataFrame
 
 
 class OpenTargetsVariant:

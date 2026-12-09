@@ -2,8 +2,9 @@
 
 from __future__ import annotations
 
-from gentropy import Session
 from gentropy.datasource.complex_portal import ComplexTab
+
+from gentropy import Session
 
 
 class MolecularComplexIngestionStep:

@@ -9,6 +9,12 @@ from typing import Any
 import numpy as np
 import pandas as pd
 import pyspark.sql.functions as f
+from gentropy.common.session import Session
+from gentropy.method.carma import CARMA
+from gentropy.method.ld_annotation import LDAnnotator
+from gentropy.method.ld_matrix_interface import LDMatrixInterface
+from gentropy.method.sumstat_imputation import SummaryStatisticsImputation
+from gentropy.method.susie_inf import SUSIE_inf
 from pyspark.sql import DataFrame, Row, Window
 from pyspark.sql.functions import desc, row_number
 from pyspark.sql.types import (
@@ -19,7 +25,6 @@ from pyspark.sql.types import (
     StructType,
 )
 
-from gentropy.common.session import Session
 from gentropy.common.spark import order_array_of_structs_by_field
 from gentropy.common.stats import neglogpval_from_z2, pvalue_from_neglogpval
 from gentropy.dataset.study_index import StudyIndex
@@ -28,11 +33,6 @@ from gentropy.dataset.study_locus import (
     StudyLocus,
     StudyLocusQualityCheck,
 )
-from gentropy.method.carma import CARMA
-from gentropy.method.ld_annotation import LDAnnotator
-from gentropy.method.ld_matrix_interface import LDMatrixInterface
-from gentropy.method.sumstat_imputation import SummaryStatisticsImputation
-from gentropy.method.susie_inf import SUSIE_inf
 
 
 class SusieFineMapperStep:

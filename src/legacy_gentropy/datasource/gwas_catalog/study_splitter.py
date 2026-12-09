@@ -8,10 +8,9 @@ import pyspark.sql.functions as f
 from pyspark.sql.window import Window
 
 if TYPE_CHECKING:
-    from pyspark.sql import Column
-
     from gentropy.datasource.gwas_catalog.associations import StudyLocusGWASCatalog
     from gentropy.datasource.gwas_catalog.study_index import StudyIndexGWASCatalog
+    from pyspark.sql import Column
 
 
 class GWASCatalogStudySplitter:

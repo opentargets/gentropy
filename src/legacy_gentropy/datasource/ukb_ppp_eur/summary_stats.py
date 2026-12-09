@@ -4,10 +4,10 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
+from gentropy.common.processing import harmonise_summary_stats
 from pyspark.sql import SparkSession
 
 from gentropy import Session
-from gentropy.common.processing import harmonise_summary_stats
 from gentropy.dataset.summary_statistics import SummaryStatistics
 
 

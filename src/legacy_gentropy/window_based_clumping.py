@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from gentropy.common.session import Session
 from gentropy.config import WindowBasedClumpingStepConfig
+
 from gentropy.dataset.summary_statistics import SummaryStatistics
 
 

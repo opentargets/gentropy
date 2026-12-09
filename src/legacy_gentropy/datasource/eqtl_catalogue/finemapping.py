@@ -6,6 +6,9 @@ from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
 import pyspark.sql.functions as f
+from gentropy.common.processing import flag_non_atgc_alleles, normalize_chromosome
+from gentropy.common.session import NativeFileFormat, Session
+from gentropy.datasource.eqtl_catalogue.study_index import EqtlCatalogueStudyIndex
 from pyspark.sql import Column, DataFrame, Window
 from pyspark.sql.types import (
     DoubleType,
@@ -15,12 +18,9 @@ from pyspark.sql.types import (
     StructType,
 )
 
-from gentropy.common.processing import flag_non_atgc_alleles, normalize_chromosome
-from gentropy.common.session import NativeFileFormat, Session
 from gentropy.common.spark import clean_strings_from_symbols
 from gentropy.common.stats import split_pvalue_column
 from gentropy.dataset.study_locus import FinemappingMethod, StudyLocus
-from gentropy.datasource.eqtl_catalogue.study_index import EqtlCatalogueStudyIndex
 
 if TYPE_CHECKING:
     pass

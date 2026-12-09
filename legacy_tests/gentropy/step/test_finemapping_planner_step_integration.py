@@ -6,11 +6,11 @@ from pathlib import Path
 from unittest.mock import MagicMock, patch
 
 import pytest
+from gentropy.dataset.fine_mapping import FineMappingRoute
+from gentropy.finemapping_planner import FineMappingPlanGeneratorStep
 
 from gentropy import Session
-from gentropy.dataset.fine_mapping import FineMappingRoute
 from gentropy.dataset.study_index import StudyIndex, StudyType
-from gentropy.finemapping_planner import FineMappingPlanGeneratorStep
 
 STUDY_REQUIRED_SCHEMA = (
     "studyId STRING, projectId STRING, studyType STRING, "

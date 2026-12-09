@@ -8,12 +8,13 @@ from typing import Any
 import pyspark.sql.functions as f
 import pyspark.sql.types as t
 import pytest
-from gentropy.dataset.study_locus import (
-    CredibleInterval,
-    CredibleSetConfidenceClass,
-    StudyLocus,
-    StudyLocusQualityCheck,
-)
+from gentropy.common.schemas import SchemaValidationError
+from gentropy.common.session import Session
+from gentropy.dataset.colocalisation import Colocalisation
+from gentropy.dataset.l2g_feature_matrix import L2GFeatureMatrix
+from gentropy.dataset.study_locus_overlap import StudyLocusOverlap
+from gentropy.dataset.target_index import TargetIndex
+from gentropy.method.l2g.feature_factory import L2GFeatureInputLoader
 from pyspark.sql import Column, Row, SparkSession
 from pyspark.sql.types import (
     ArrayType,
@@ -25,17 +26,16 @@ from pyspark.sql.types import (
     StructType,
 )
 
-from gentropy.common.schemas import SchemaValidationError
-from gentropy.common.session import Session
-from gentropy.dataset.colocalisation import Colocalisation
-from gentropy.dataset.l2g_feature_matrix import L2GFeatureMatrix
 from gentropy.dataset.ld_index import LDIndex
 from gentropy.dataset.study_index import StudyIndex
-from gentropy.dataset.study_locus_overlap import StudyLocusOverlap
+from gentropy.dataset.study_locus import (
+    CredibleInterval,
+    CredibleSetConfidenceClass,
+    StudyLocus,
+    StudyLocusQualityCheck,
+)
 from gentropy.dataset.summary_statistics import SummaryStatistics
-from gentropy.dataset.target_index import TargetIndex
 from gentropy.dataset.variant_index import VariantIndex
-from gentropy.method.l2g.feature_factory import L2GFeatureInputLoader
 
 
 @pytest.mark.parametrize(

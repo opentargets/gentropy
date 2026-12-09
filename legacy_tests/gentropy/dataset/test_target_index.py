@@ -2,9 +2,8 @@
 
 from __future__ import annotations
 
-from pyspark.sql import DataFrame
-
 from gentropy.dataset.target_index import TargetIndex
+from pyspark.sql import DataFrame
 
 
 def test_target_index_creation(mock_target_index: TargetIndex) -> None:

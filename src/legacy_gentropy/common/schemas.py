@@ -7,9 +7,8 @@ import json
 from collections import defaultdict
 from typing import cast
 
-from pyspark.sql.types import ArrayType, StructType
-
 from gentropy.assets import schemas
+from pyspark.sql.types import ArrayType, StructType
 
 
 class SchemaValidationError(Exception):

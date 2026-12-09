@@ -4,15 +4,15 @@ from collections.abc import Generator
 from pathlib import Path
 
 import pytest
-from pyspark.sql import SparkSession
-from pyspark.sql import types as t
-
-from gentropy import Session
 from gentropy.common.session import SparkWriteMode
 from gentropy.datasource.finngen_meta import MetaAnalysisDataSource
 from gentropy.datasource.finngen_meta.summary_statistics import (
     FinnGenUkbMvpMetaSummaryStatistics,
 )
+from pyspark.sql import SparkSession
+from pyspark.sql import types as t
+
+from gentropy import Session
 from utils.spark import get_spark_testing_conf
 
 

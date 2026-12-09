@@ -19,6 +19,7 @@ class CredibleSet(Dataset):
     ??? tip "Joining with other datasets"
         This dataset can be joined by `md5('studyid', 'chromosome', 'locusStart', locusEnd')` to the
         original StudyLocus that was used to perform the fine-mapping.
+
     Examples:
         >>> data = [
         ...     ("...", "...", 0, 0, "...", "...", "...", "...", 0.0, 0, 0.0, 0.0, []),
@@ -37,38 +38,34 @@ class CredibleSet(Dataset):
         return parse_spark_schema("credible_set.json")
 
 
-from dataclasses import dataclass
 from enum import Enum
 from typing import TYPE_CHECKING, Self
 
 import numpy as np
 import pyspark.sql.functions as f
+from gentropy.common.genomic_region import GenomicRegion, KnownGenomicRegions
+from gentropy.config import WindowBasedClumpingStepConfig
+from gentropy.dataset.dataset import Dataset, qc_test
+from gentropy.dataset.study_locus_overlap import StudyLocusOverlap
 from pyspark.sql.types import ArrayType, FloatType, LongType, StringType
 
-from gentropy.common.genomic_region import GenomicRegion, KnownGenomicRegions
-from gentropy.common.schemas import parse_spark_schema
 from gentropy.common.spark import (
     create_empty_column_if_not_exists,
     get_struct_field_schema,
     order_array_of_structs_by_field,
 )
 from gentropy.common.stats import get_logsum, neglogpval_from_pvalue
-from gentropy.config import WindowBasedClumpingStepConfig
-from gentropy.dataset.dataset import Dataset, qc_test
 from gentropy.dataset.study_index import StudyQualityCheck
-from gentropy.dataset.study_locus_overlap import StudyLocusOverlap
-from gentropy.method.clump import LDclumping
 
 if TYPE_CHECKING:
+    from gentropy.dataset.l2g_feature_matrix import L2GFeatureMatrix
+    from gentropy.dataset.target_index import TargetIndex
+    from gentropy.method.l2g.feature_factory import L2GFeatureInputLoader
     from pyspark.sql import Column, DataFrame
     from pyspark.sql.types import StructType
 
-    from gentropy.dataset.l2g_feature_matrix import L2GFeatureMatrix
-    from gentropy.dataset.ld_index import LDIndex
     from gentropy.dataset.study_index import StudyIndex
     from gentropy.dataset.summary_statistics import SummaryStatistics
-    from gentropy.dataset.target_index import TargetIndex
-    from gentropy.method.l2g.feature_factory import L2GFeatureInputLoader
 
 
 class CredibleSetConfidenceClass(Enum):

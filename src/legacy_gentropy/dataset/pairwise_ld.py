@@ -7,11 +7,10 @@ from math import sqrt
 from typing import TYPE_CHECKING
 
 import numpy as np
-from pyspark.sql import functions as f
-from pyspark.sql import types as t
-
 from gentropy.common.schemas import parse_spark_schema
 from gentropy.dataset.dataset import Dataset
+from pyspark.sql import functions as f
+from pyspark.sql import types as t
 
 if TYPE_CHECKING:
     from pyspark.sql.types import StructType

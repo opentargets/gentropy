@@ -3,13 +3,13 @@
 from unittest.mock import MagicMock
 
 import pytest
+from gentropy.datasource.finngen.efo_mapping import EFOMapping
+from gentropy.datasource.finngen_meta import FinnGenMetaManifest, MetaAnalysisDataSource
+from gentropy.datasource.finngen_meta.study_index import FinnGenMetaStudyIndex
 from pyspark.sql import Row
 from pyspark.sql import types as t
 
 from gentropy import Session
-from gentropy.datasource.finngen.efo_mapping import EFOMapping
-from gentropy.datasource.finngen_meta import FinnGenMetaManifest, MetaAnalysisDataSource
-from gentropy.datasource.finngen_meta.study_index import FinnGenMetaStudyIndex
 
 
 class TestFinnGenMetaStudyIndex:

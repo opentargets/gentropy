@@ -2,11 +2,10 @@
 
 from typing import Any, Protocol
 
-from pyspark.sql import Column
-from pyspark.sql import functions as f
-
 from gentropy.dataset.colocalisation import Colocalisation
 from gentropy.dataset.study_locus_overlap import StudyLocusOverlap
+from pyspark.sql import Column
+from pyspark.sql import functions as f
 
 
 class ColocalisationMethodInterface(Protocol):

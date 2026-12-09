@@ -5,16 +5,16 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 import pytest
+from gentropy.dataset.l2g_feature_matrix import L2GFeatureMatrix
+from gentropy.dataset.l2g_gold_standard import L2GGoldStandard
+from gentropy.dataset.l2g_prediction import L2GPrediction
+from gentropy.dataset.study_locus_overlap import StudyLocusOverlap
 from pyspark.sql import DataFrame
 from pyspark.sql import functions as f
 from pyspark.sql.types import FloatType
 
-from gentropy.dataset.l2g_feature_matrix import L2GFeatureMatrix
-from gentropy.dataset.l2g_gold_standard import L2GGoldStandard
-from gentropy.dataset.l2g_prediction import L2GPrediction
 from gentropy.dataset.study_index import StudyIndex
 from gentropy.dataset.study_locus import StudyLocus
-from gentropy.dataset.study_locus_overlap import StudyLocusOverlap
 
 if TYPE_CHECKING:
     from pyspark.sql import SparkSession

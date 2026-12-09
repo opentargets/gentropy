@@ -4,8 +4,9 @@ from __future__ import annotations
 
 from gentropy.common.genomic_region import GenomicRegion, KnownGenomicRegions
 from gentropy.common.session import Session
-from gentropy.dataset.summary_statistics import SummaryStatistics
 from gentropy.method.locus_breaker_clumping import LocusBreakerClumping
+
+from gentropy.dataset.summary_statistics import SummaryStatistics
 
 
 class LocusBreakerClumpingStep:

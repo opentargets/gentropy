@@ -4,12 +4,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, ClassVar
 
-from pyspark.sql import functions as f
-from pyspark.sql import types as t
-
 from gentropy.common.processing import normalize_chromosome
 from gentropy.dataset.intervals import IntervalDataSource, Intervals
 from gentropy.dataset.target_index import TargetIndex
+from pyspark.sql import functions as f
+from pyspark.sql import types as t
 
 if TYPE_CHECKING:
     from pyspark.sql import DataFrame, SparkSession

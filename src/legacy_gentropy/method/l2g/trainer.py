@@ -16,6 +16,8 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 import shap
+from gentropy.dataset.l2g_feature_matrix import L2GFeatureMatrix
+from gentropy.method.l2g.model import LocusToGeneModel
 from sklearn.base import clone
 from sklearn.metrics import (
     accuracy_score,
@@ -34,9 +36,6 @@ from wandb.data_types import Image
 from wandb.errors.term import termlog as wandb_termlog
 from wandb.sdk.wandb_init import init as wandb_init
 from wandb.sklearn import plot_classifier
-
-from gentropy.dataset.l2g_feature_matrix import L2GFeatureMatrix
-from gentropy.method.l2g.model import LocusToGeneModel
 
 if TYPE_CHECKING:
     from matplotlib.axes._axes import Axes

@@ -7,10 +7,10 @@ from typing import TYPE_CHECKING, Any
 import pyspark.sql.functions as f
 import pyspark.sql.types as t
 import pytest
+from gentropy.method.ld_annotation import LDAnnotator
 from pyspark.sql import Row
 
 from gentropy.dataset.study_locus import StudyLocus
-from gentropy.method.ld_annotation import LDAnnotator
 
 if TYPE_CHECKING:
     from pyspark.sql import SparkSession

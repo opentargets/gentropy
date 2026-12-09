@@ -3,10 +3,9 @@
 from __future__ import annotations
 
 import pytest
-from pyspark.sql import functions as f
-
 from gentropy.common.processing import extract_chromosome, parse_efos
 from gentropy.common.session import Session
+from pyspark.sql import functions as f
 
 
 @pytest.mark.usefixtures("session")

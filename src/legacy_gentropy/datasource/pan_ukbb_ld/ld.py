@@ -7,11 +7,10 @@ from typing import TYPE_CHECKING
 import hail as hl
 import numpy as np
 import pyspark.sql.functions as f
-from hail.linalg import BlockMatrix
-from pyspark.sql.window import Window
-
 from gentropy.common.session import Session
 from gentropy.config import PanUKBBConfig
+from hail.linalg import BlockMatrix
+from pyspark.sql.window import Window
 
 if TYPE_CHECKING:
     from pyspark.sql import DataFrame, Row

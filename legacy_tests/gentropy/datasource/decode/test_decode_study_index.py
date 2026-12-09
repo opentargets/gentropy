@@ -3,19 +3,19 @@
 from __future__ import annotations
 
 import pytest
-from pyspark.sql import Row
-from pyspark.sql import functions as f
-from pyspark.sql import types as t
-
 from gentropy.common.session import Session
 from gentropy.dataset.molecular_complex import MolecularComplex
-from gentropy.dataset.study_index import ProteinQuantitativeTraitLocusStudyIndex
 from gentropy.datasource.decode.aptamer_metadata import AptamerMetadata
 from gentropy.datasource.decode.manifest import deCODEManifest
 from gentropy.datasource.decode.study_index import (
     deCODEStudyIdParts,
     deCODEStudyIndex,
 )
+from pyspark.sql import Row
+from pyspark.sql import functions as f
+from pyspark.sql import types as t
+
+from gentropy.dataset.study_index import ProteinQuantitativeTraitLocusStudyIndex
 
 
 class TestdeCODEStudyIdParts:

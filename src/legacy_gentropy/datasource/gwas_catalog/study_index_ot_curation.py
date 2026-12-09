@@ -7,9 +7,8 @@ from typing import TYPE_CHECKING
 
 import pyspark.sql.functions as f
 import pyspark.sql.types as t
-from pyspark import SparkFiles
-
 from gentropy.common.session import Session
+from pyspark import SparkFiles
 
 if TYPE_CHECKING:
     from pyspark.sql import DataFrame

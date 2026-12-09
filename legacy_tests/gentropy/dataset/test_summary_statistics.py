@@ -6,10 +6,10 @@ from typing import TYPE_CHECKING
 
 import numpy as np
 import pytest
-from pyspark.sql import types as t
-
 from gentropy.common.genomic_region import GenomicRegion
 from gentropy.common.session import Session
+from pyspark.sql import types as t
+
 from gentropy.dataset.study_locus import StudyLocus
 from gentropy.dataset.summary_statistics import SummaryStatistics
 

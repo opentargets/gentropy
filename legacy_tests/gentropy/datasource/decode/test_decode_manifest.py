@@ -3,10 +3,10 @@
 from datetime import datetime
 from pathlib import Path
 
+from gentropy.datasource.decode.manifest import deCODEManifest
 from pyspark.sql import Row
 
 from gentropy import Session
-from gentropy.datasource.decode.manifest import deCODEManifest
 
 
 class TestdeCODEManifest:

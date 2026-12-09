@@ -3,11 +3,11 @@
 from pathlib import Path
 
 import pytest
+from gentropy.common.session import Session
+from gentropy.credible_set_qc import CredibleSetQCStep
 from pyspark.sql import functions as f
 from pyspark.sql import types as t
 
-from gentropy.common.session import Session
-from gentropy.credible_set_qc import CredibleSetQCStep
 from gentropy.dataset.study_locus import StudyLocus
 
 

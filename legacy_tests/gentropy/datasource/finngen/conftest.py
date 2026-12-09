@@ -5,10 +5,9 @@ from collections.abc import Callable
 from unittest.mock import MagicMock
 
 import pytest
+from gentropy.datasource.finngen.efo_mapping import EFOMapping
 from pyspark.sql import SparkSession
 from pyspark.sql import types as T
-
-from gentropy.datasource.finngen.efo_mapping import EFOMapping
 
 
 @pytest.fixture()

@@ -6,10 +6,10 @@ from pathlib import Path
 from unittest.mock import MagicMock, patch
 
 import pytest
-
-from gentropy import Session
 from gentropy.dataset.dataset import DatasetValidationResult
 from gentropy.intervals import IntervalE2GStep, IntervalEpiractionStep
+
+from gentropy import Session
 
 
 class TestIntervalE2GStep:

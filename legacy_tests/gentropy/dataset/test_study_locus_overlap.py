@@ -2,9 +2,8 @@
 
 from __future__ import annotations
 
-from pyspark.sql import SparkSession
-
 from gentropy.dataset.study_locus_overlap import StudyLocusOverlap
+from pyspark.sql import SparkSession
 
 
 def test_study_locus_overlap_creation(

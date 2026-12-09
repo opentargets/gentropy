@@ -5,10 +5,10 @@ from __future__ import annotations
 import pyspark.sql.functions as f
 import pyspark.sql.types as t
 import pytest
+from gentropy.method.pics import PICS
 from pyspark.sql import Row, SparkSession
 
 from gentropy.dataset.study_locus import StudyLocus
-from gentropy.method.pics import PICS
 
 
 class TestFinemap:

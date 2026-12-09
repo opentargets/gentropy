@@ -6,19 +6,19 @@ from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
 import pyspark.sql.functions as f
+from gentropy.common.schemas import parse_spark_schema
+from gentropy.dataset.dataset import Dataset
 from pyspark.sql import Window
 
-from gentropy.common.schemas import parse_spark_schema
 from gentropy.common.spark import get_record_with_maximum_value
-from gentropy.dataset.dataset import Dataset
 from gentropy.dataset.study_locus import StudyLocus
 
 if TYPE_CHECKING:
+    from gentropy.dataset.l2g_feature_matrix import L2GFeatureMatrix
+    from gentropy.dataset.study_locus_overlap import StudyLocusOverlap
     from pyspark.sql import DataFrame
     from pyspark.sql.types import StructType
 
-    from gentropy.dataset.l2g_feature_matrix import L2GFeatureMatrix
-    from gentropy.dataset.study_locus_overlap import StudyLocusOverlap
     from gentropy.dataset.variant_index import VariantIndex
 
 

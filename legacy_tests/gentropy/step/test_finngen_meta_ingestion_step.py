@@ -4,12 +4,12 @@ from pathlib import Path
 from unittest.mock import MagicMock, patch
 
 import pytest
-from pyspark.sql import DataFrame, Row
-
-from gentropy import Session
 from gentropy.finngen_ukb_mvp_meta import (
     FinngenUkbMvpMetaSummaryStatisticsIngestionStep,
 )
+from pyspark.sql import DataFrame, Row
+
+from gentropy import Session
 
 
 class TestFinnGenMetaIngestionStep:

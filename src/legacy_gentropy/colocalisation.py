@@ -5,10 +5,10 @@ from __future__ import annotations
 from typing import Literal, NotRequired, TypedDict
 
 import pyspark.sql.functions as f
-
 from gentropy.common.session import Session
-from gentropy.dataset.study_locus import FinemappingMethod, StudyLocus
 from gentropy.method.colocalisation import ColocalisationMethod
+
+from gentropy.dataset.study_locus import FinemappingMethod, StudyLocus
 
 
 class ColocalisationMethodParams(TypedDict):

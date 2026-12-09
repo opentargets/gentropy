@@ -5,9 +5,9 @@ from __future__ import annotations
 from unittest.mock import MagicMock, patch
 
 import pytest
+from gentropy.finemapping_planner import FineMappingPlanGeneratorStep
 
 from gentropy import Session
-from gentropy.finemapping_planner import FineMappingPlanGeneratorStep
 
 
 class TestFineMappingPlanGeneratorStepOrchestration:

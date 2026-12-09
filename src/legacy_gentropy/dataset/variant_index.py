@@ -7,16 +7,16 @@ from typing import TYPE_CHECKING
 
 import pyspark.sql.functions as f
 import pyspark.sql.types as t
+from gentropy.common.schemas import parse_spark_schema
+from gentropy.dataset.amino_acid_variants import AminoAcidVariants
+from gentropy.dataset.dataset import Dataset
 from pyspark.sql.window import Window
 
-from gentropy.common.schemas import parse_spark_schema
 from gentropy.common.spark import (
     get_nested_struct_schema,
     rename_all_columns,
     safe_array_union,
 )
-from gentropy.dataset.amino_acid_variants import AminoAcidVariants
-from gentropy.dataset.dataset import Dataset
 
 if TYPE_CHECKING:
     from pyspark.sql import Column, DataFrame

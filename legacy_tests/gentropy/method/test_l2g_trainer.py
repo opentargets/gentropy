@@ -10,10 +10,9 @@ from unittest.mock import patch
 import numpy as np
 import pandas as pd
 import pytest
-from xgboost import XGBClassifier
-
 from gentropy.method.l2g.model import LocusToGeneModel
 from gentropy.method.l2g.trainer import LocusToGeneTrainer
+from xgboost import XGBClassifier
 
 if TYPE_CHECKING:
     from gentropy.dataset.l2g_feature_matrix import L2GFeatureMatrix

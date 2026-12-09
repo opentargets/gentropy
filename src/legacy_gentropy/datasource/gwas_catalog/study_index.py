@@ -7,9 +7,9 @@ from typing import TYPE_CHECKING
 
 import pyspark.sql.functions as f
 import pyspark.sql.types as t
+from gentropy.common.processing import parse_efos
 from pyspark.sql.types import ArrayType, StringType
 
-from gentropy.common.processing import parse_efos
 from gentropy.common.spark import column2camel_case
 from gentropy.dataset.study_index import StudyIndex, StudyQualityCheck
 

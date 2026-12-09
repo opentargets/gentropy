@@ -4,11 +4,9 @@ from pathlib import Path
 from typing import Literal
 
 import pytest
-
 from gentropy.colocalisation import ColocalisationStep
 from gentropy.common.session import Session
 from gentropy.dataset.colocalisation import Colocalisation
-from gentropy.dataset.study_locus import StudyLocus
 from gentropy.method.colocalisation import (
     ColocalisationMethod,
     InvalidColocalisationMethodError,
@@ -16,6 +14,8 @@ from gentropy.method.colocalisation import (
 from gentropy.method.colocalisation.coloc import Coloc
 from gentropy.method.colocalisation.ecaviar import ECaviar
 from gentropy.method.colocalisation.model import ColocalisationMethodInterface
+
+from gentropy.dataset.study_locus import StudyLocus
 
 
 @pytest.mark.step_test

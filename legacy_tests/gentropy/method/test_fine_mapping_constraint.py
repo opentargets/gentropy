@@ -8,16 +8,16 @@ that are awkward to express in a doctest (nulls, ordering nuances).
 from __future__ import annotations
 
 import pytest
-from pyspark.sql import SparkSession
-
 from gentropy.common.types import LDPopulation
-from gentropy.dataset.study_index import StudyIndex, StudyQualityCheck, StudyType
 from gentropy.method.fine_mapping.constraint import (
     HasAllowedMajorAncestry,
     HasMappedTrait,
     MethodConstraint,
     PassSumstatQC,
 )
+from pyspark.sql import SparkSession
+
+from gentropy.dataset.study_index import StudyIndex, StudyQualityCheck, StudyType
 
 STUDY_REQUIRED_SCHEMA = (
     "studyId STRING, projectId STRING, studyType STRING, hasSumstats BOOLEAN, "

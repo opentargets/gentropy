@@ -8,12 +8,13 @@ from gentropy.common.session import Session
 from gentropy.common.types import LDPopulation, VariantPopulation
 from gentropy.config import GnomadVariantConfig, LDIndexConfig
 from gentropy.dataset.variant_direction import DEFAULT_WINDOW_SIZE, VariantDirection
-from gentropy.dataset.variant_index import VariantIndex
 from gentropy.datasource.gnomad.ld import GnomADLDMatrix
 from gentropy.datasource.gnomad.variants import (
     GnomADVariantFrequencies,
     GnomADVariantRsIds,
 )
+
+from gentropy.dataset.variant_index import VariantIndex
 
 
 class LDIndexStep:

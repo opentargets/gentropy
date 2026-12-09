@@ -10,17 +10,16 @@ from __future__ import annotations
 from typing import Any, cast
 
 import pytest
-from pandas.testing import assert_frame_equal
-from pydantic import ValidationError
-from pyspark.sql import SparkSession
-from pyspark.sql.types import DoubleType, StringType, StructField, StructType
-
 from gentropy.dataset.colocalisation import Colocalisation
 from gentropy.dataset.study_locus_overlap import StudyLocusOverlap
 from gentropy.method.colocalisation.coloc import Coloc
 from gentropy.method.colocalisation.coloc_pip import ColocPIP
 from gentropy.method.colocalisation.coloc_pip_ecaviar import ColocPIPECaviar
 from gentropy.method.colocalisation.ecaviar import ECaviar
+from pandas.testing import assert_frame_equal
+from pydantic import ValidationError
+from pyspark.sql import SparkSession
+from pyspark.sql.types import DoubleType, StringType, StructField, StructType
 
 
 def test_coloc(mock_study_locus_overlap: StudyLocusOverlap) -> None:

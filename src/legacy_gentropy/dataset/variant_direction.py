@@ -6,12 +6,12 @@ from dataclasses import dataclass
 from enum import Enum
 
 import pyspark.sql.functions as f
+from gentropy.common.schemas import parse_spark_schema
+from gentropy.dataset.dataset import Dataset
 from pyspark.sql import Column
 from pyspark.sql import types as t
 
 from gentropy import VariantIndex
-from gentropy.common.schemas import parse_spark_schema
-from gentropy.dataset.dataset import Dataset
 
 #: Default genomic window size (bp) used to partition the VariantDirection dataset.
 #: This constant must be used consistently when creating the VariantDirection

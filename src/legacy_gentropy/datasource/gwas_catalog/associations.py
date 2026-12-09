@@ -9,15 +9,15 @@ from itertools import chain
 from typing import TYPE_CHECKING, cast
 
 import pyspark.sql.functions as f
+from gentropy.assets import data
+from gentropy.common.processing import parse_efos
+from gentropy.common.types import PValComponents
+from gentropy.config import WindowBasedClumpingStepConfig
 from pyspark.sql.types import DoubleType, FloatType, IntegerType, StringType
 from pyspark.sql.window import Window
 
-from gentropy.assets import data
-from gentropy.common.processing import parse_efos
 from gentropy.common.spark import get_record_with_maximum_value
 from gentropy.common.stats import normalise_gwas_statistics, pvalue_from_neglogpval
-from gentropy.common.types import PValComponents
-from gentropy.config import WindowBasedClumpingStepConfig
 from gentropy.dataset.study_locus import StudyLocus, StudyLocusQualityCheck
 
 if TYPE_CHECKING:

@@ -3,9 +3,9 @@
 from __future__ import annotations
 
 import pyspark.sql.functions as f
+from gentropy.dataset.l2g_gold_standard import L2GGoldStandard
 from pyspark.sql import DataFrame
 
-from gentropy.dataset.l2g_gold_standard import L2GGoldStandard
 from gentropy.dataset.study_locus import StudyLocus
 from gentropy.dataset.variant_index import VariantIndex
 

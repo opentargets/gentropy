@@ -8,18 +8,18 @@ from typing import TYPE_CHECKING
 
 import pyspark.sql.functions as f
 import shap
+from gentropy.common.schemas import parse_spark_schema
+from gentropy.common.session import Session
+from gentropy.dataset.dataset import Dataset
+from gentropy.dataset.l2g_feature_matrix import L2GFeatureMatrix
+from gentropy.method.l2g.model import LocusToGeneModel
 from pydantic import SecretStr
 from pyspark.sql import DataFrame
 from pyspark.sql.types import StringType, StructType
 
-from gentropy.common.schemas import parse_spark_schema
-from gentropy.common.session import Session
 from gentropy.common.spark import pivot_df
-from gentropy.dataset.dataset import Dataset
-from gentropy.dataset.l2g_feature_matrix import L2GFeatureMatrix
 from gentropy.dataset.study_index import StudyIndex
 from gentropy.dataset.study_locus import StudyLocus
-from gentropy.method.l2g.model import LocusToGeneModel
 
 if TYPE_CHECKING:
     from pandas import DataFrame as pd_dataframe

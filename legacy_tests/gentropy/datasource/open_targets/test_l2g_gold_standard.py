@@ -5,6 +5,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 import pytest
+from gentropy.dataset.l2g_feature_matrix import L2GFeatureMatrix
+from gentropy.dataset.l2g_gold_standard import L2GGoldStandard
+from gentropy.datasource.open_targets.l2g_gold_standard import (
+    OpenTargetsL2GGoldStandard,
+)
+from gentropy.method.l2g.feature_factory import L2GFeatureInputLoader
 from pyspark.sql import DataFrame
 from pyspark.sql.types import (
     ArrayType,
@@ -16,19 +22,13 @@ from pyspark.sql.types import (
     StructType,
 )
 
-from gentropy.dataset.l2g_feature_matrix import L2GFeatureMatrix
-from gentropy.dataset.l2g_gold_standard import L2GGoldStandard
 from gentropy.dataset.study_index import StudyIndex
 from gentropy.dataset.variant_index import VariantIndex
-from gentropy.datasource.open_targets.l2g_gold_standard import (
-    OpenTargetsL2GGoldStandard,
-)
-from gentropy.method.l2g.feature_factory import L2GFeatureInputLoader
 
 if TYPE_CHECKING:
+    from gentropy.dataset.colocalisation import Colocalisation
     from pyspark.sql.session import SparkSession
 
-    from gentropy.dataset.colocalisation import Colocalisation
     from gentropy.dataset.study_locus import StudyLocus
 
 

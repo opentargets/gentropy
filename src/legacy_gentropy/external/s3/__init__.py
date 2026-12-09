@@ -5,9 +5,8 @@ from __future__ import annotations
 import os
 from typing import ClassVar
 
-from pydantic import SecretStr
-
 from gentropy.external import ExternalConfig
+from pydantic import SecretStr
 
 
 class S3Config(ExternalConfig):

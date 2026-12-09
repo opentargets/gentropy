@@ -8,15 +8,14 @@ from typing import TYPE_CHECKING
 
 import pyspark.sql.functions as f
 import pytest
-
 from gentropy.dataset.l2g_gold_standard import L2GGoldStandard
-from gentropy.dataset.study_locus import StudyLocus
 from gentropy.l2g import LocusToGeneTrainTestSplitStep
 
-if TYPE_CHECKING:
-    from pyspark.sql import SparkSession
+from gentropy.dataset.study_locus import StudyLocus
 
+if TYPE_CHECKING:
     from gentropy.common.session import Session
+    from pyspark.sql import SparkSession
 
 
 class TestWriteSplitStats:

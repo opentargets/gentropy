@@ -1,12 +1,12 @@
 """Test FinnGen Meta Manifest."""
 
 import pytest
+from gentropy.datasource.finngen_meta import FinnGenMetaManifest, MetaAnalysisDataSource
 from pyspark.sql import Row
 from pyspark.sql import functions as f
 from pyspark.sql import types as t
 
 from gentropy import Session
-from gentropy.datasource.finngen_meta import FinnGenMetaManifest, MetaAnalysisDataSource
 
 
 class TestFinnGenMetaManifest:

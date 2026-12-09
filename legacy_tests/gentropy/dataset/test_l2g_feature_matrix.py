@@ -6,6 +6,11 @@ from typing import TYPE_CHECKING
 
 import pyspark.sql.functions as f
 import pytest
+from gentropy.dataset.colocalisation import Colocalisation
+from gentropy.dataset.l2g_feature_matrix import L2GFeatureMatrix
+from gentropy.dataset.l2g_gold_standard import L2GGoldStandard
+from gentropy.dataset.target_index import TargetIndex
+from gentropy.method.l2g.feature_factory import L2GFeatureInputLoader
 from pyspark.sql.types import (
     ArrayType,
     BooleanType,
@@ -16,13 +21,8 @@ from pyspark.sql.types import (
     StructType,
 )
 
-from gentropy.dataset.colocalisation import Colocalisation
-from gentropy.dataset.l2g_feature_matrix import L2GFeatureMatrix
-from gentropy.dataset.l2g_gold_standard import L2GGoldStandard
 from gentropy.dataset.study_index import StudyIndex
 from gentropy.dataset.study_locus import StudyLocus
-from gentropy.dataset.target_index import TargetIndex
-from gentropy.method.l2g.feature_factory import L2GFeatureInputLoader
 
 if TYPE_CHECKING:
     from pyspark.sql import SparkSession

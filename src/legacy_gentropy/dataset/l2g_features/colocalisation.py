@@ -6,18 +6,18 @@ from functools import reduce
 from typing import TYPE_CHECKING, Any
 
 import pyspark.sql.functions as f
+from gentropy.dataset.colocalisation import Colocalisation
+from gentropy.dataset.l2g_features.l2g_feature import L2GFeature
+from gentropy.dataset.l2g_gold_standard import L2GGoldStandard
+from gentropy.dataset.target_index import TargetIndex
+from gentropy.method.colocalisation import ColocalisationMethod
 from pyspark.sql import DataFrame as SparkDataFrame
 from pyspark.sql import Window
 
 from gentropy.common.spark import convert_from_wide_to_long
-from gentropy.dataset.colocalisation import Colocalisation
-from gentropy.dataset.l2g_features.l2g_feature import L2GFeature
-from gentropy.dataset.l2g_gold_standard import L2GGoldStandard
 from gentropy.dataset.study_index import StudyIndex
 from gentropy.dataset.study_locus import StudyLocus
-from gentropy.dataset.target_index import TargetIndex
 from gentropy.dataset.variant_index import VariantIndex
-from gentropy.method.colocalisation import ColocalisationMethod
 
 if TYPE_CHECKING:
     from pyspark.sql import DataFrame
@@ -47,8 +47,9 @@ def extract_maximum_coloc_probability_per_region_and_gene(
         InvalidColocalisationMethodError: if `filter_by_colocalisation_method` is not a valid colocalisation method
         ValueError: if `filter_by_qtls` is not in the list of valid QTL types
     """
-    from gentropy.common.spark import get_record_with_maximum_value
     from gentropy.datasource.eqtl_catalogue import StudyType
+
+    from gentropy.common.spark import get_record_with_maximum_value
 
     valid_qtls = {v.value for v in StudyType}
 

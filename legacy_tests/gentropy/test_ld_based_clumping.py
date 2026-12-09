@@ -6,7 +6,6 @@ from pathlib import Path
 from unittest.mock import MagicMock, patch
 
 import pytest
-
 from gentropy.common.session import Session
 from gentropy.ld_based_clumping import LDBasedClumpingStep
 

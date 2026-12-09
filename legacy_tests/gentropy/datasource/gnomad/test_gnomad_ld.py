@@ -9,11 +9,11 @@ from unittest.mock import MagicMock, patch
 
 import hail as hl
 import pytest
+from gentropy.datasource.gnomad.ld import GnomADLDMatrix
 from pyspark.sql import DataFrame, Row, SparkSession
 from pyspark.sql import functions as f
 
 from gentropy import Session
-from gentropy.datasource.gnomad.ld import GnomADLDMatrix
 
 
 @pytest.mark.parametrize(

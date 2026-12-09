@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from gentropy.common.session import Session
+
 from gentropy.dataset.ld_index import LDIndex
 from gentropy.dataset.study_index import StudyIndex
 from gentropy.dataset.study_locus import StudyLocus

@@ -24,16 +24,16 @@ from __future__ import annotations
 from functools import partial
 from typing import NamedTuple
 
+from gentropy.dataset.molecular_complex import MolecularComplex
+from gentropy.datasource.decode import deCODEDataSource, deCODEPublicationMetadata
+from gentropy.datasource.decode.aptamer_metadata import AptamerMetadata
+from gentropy.datasource.decode.manifest import deCODEManifest
 from pyspark.sql import functions as f
 from pyspark.sql import types as t
 from pyspark.sql.column import Column
 
 from gentropy import StudyIndex
-from gentropy.dataset.molecular_complex import MolecularComplex
 from gentropy.dataset.study_index import ProteinQuantitativeTraitLocusStudyIndex
-from gentropy.datasource.decode import deCODEDataSource, deCODEPublicationMetadata
-from gentropy.datasource.decode.aptamer_metadata import AptamerMetadata
-from gentropy.datasource.decode.manifest import deCODEManifest
 
 
 class deCODEStudyIdParts(NamedTuple):

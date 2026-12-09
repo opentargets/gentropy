@@ -5,14 +5,14 @@ from pathlib import Path
 from unittest.mock import MagicMock, patch
 
 import pytest
-from pyspark.sql import DataFrame, Row
-
-from gentropy import Session
 from gentropy.decode_ingestion import (
     deCODEManifestGenerationStep,
     deCODESummaryStatisticsHarmonisationStep,
     deCODESummaryStatisticsQCStep,
 )
+from pyspark.sql import DataFrame, Row
+
+from gentropy import Session
 
 
 @pytest.fixture

@@ -113,13 +113,7 @@ flowchart TD
 
 from __future__ import annotations
 
-from gentropy import (
-    Session,
-    SummaryStatistics,
-    SummaryStatisticsQC,
-)
 from gentropy.dataset.molecular_complex import MolecularComplex
-from gentropy.dataset.study_index import ProteinQuantitativeTraitLocusStudyIndex
 from gentropy.dataset.variant_direction import DEFAULT_WINDOW_SIZE, VariantDirection
 from gentropy.datasource.decode.aptamer_metadata import AptamerMetadata
 from gentropy.datasource.decode.manifest import deCODEManifest
@@ -128,6 +122,13 @@ from gentropy.datasource.decode.summary_statistics import (
     deCODEHarmonisationConfig,
     deCODESummaryStatistics,
 )
+
+from gentropy import (
+    Session,
+    SummaryStatistics,
+    SummaryStatisticsQC,
+)
+from gentropy.dataset.study_index import ProteinQuantitativeTraitLocusStudyIndex
 
 
 class deCODEManifestGenerationStep:

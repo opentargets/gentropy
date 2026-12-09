@@ -4,9 +4,9 @@ from collections.abc import Callable
 from unittest.mock import MagicMock
 
 import pytest
+from gentropy.datasource.finngen.efo_mapping import EFOMapping
 
 from gentropy import Session
-from gentropy.datasource.finngen.efo_mapping import EFOMapping
 
 
 def test_efo_mapping_from_path(

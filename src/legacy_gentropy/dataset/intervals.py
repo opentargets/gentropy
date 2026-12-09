@@ -6,15 +6,14 @@ from dataclasses import dataclass
 from enum import Enum
 from typing import TYPE_CHECKING
 
-from pyspark.sql import Window
-from pyspark.sql import functions as f
-from pyspark.sql import types as t
-
 from gentropy.common.schemas import parse_spark_schema
 from gentropy.dataset.biosample_index import BiosampleIndex
 from gentropy.dataset.contig_index import ContigIndex
 from gentropy.dataset.dataset import Dataset, DatasetValidationResult, qc_test
 from gentropy.dataset.target_index import TargetIndex
+from pyspark.sql import Window
+from pyspark.sql import functions as f
+from pyspark.sql import types as t
 
 if TYPE_CHECKING:
     from pyspark.sql import Column

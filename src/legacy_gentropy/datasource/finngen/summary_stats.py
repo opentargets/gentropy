@@ -6,10 +6,10 @@ from dataclasses import dataclass
 
 import pyspark.sql.functions as f
 import pyspark.sql.types as t
-from gentropy.common.stats import split_pvalue_column
 from pyspark.sql import SparkSession
 from pyspark.sql.types import StringType, StructField, StructType
 
+from gentropy.common.stats import split_pvalue_column
 from gentropy.dataset.summary_statistics import SummaryStatistics
 
 

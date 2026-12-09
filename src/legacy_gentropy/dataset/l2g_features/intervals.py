@@ -5,13 +5,13 @@ from __future__ import annotations
 from typing import Any
 
 import pyspark.sql.functions as f
-from pyspark.sql import DataFrame, Window
-
 from gentropy.common.processing import extract_chromosome, extract_position
-from gentropy.common.spark import convert_from_wide_to_long
 from gentropy.dataset.intervals import Intervals
 from gentropy.dataset.l2g_features.l2g_feature import L2GFeature
 from gentropy.dataset.l2g_gold_standard import L2GGoldStandard
+from pyspark.sql import DataFrame, Window
+
+from gentropy.common.spark import convert_from_wide_to_long
 from gentropy.dataset.study_locus import StudyLocus
 
 

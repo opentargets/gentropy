@@ -2,10 +2,9 @@
 from __future__ import annotations
 
 import hydra
+from gentropy.config import Config, register_config
 from hydra.utils import instantiate
 from omegaconf import OmegaConf
-
-from gentropy.config import Config, register_config
 
 register_config()
 

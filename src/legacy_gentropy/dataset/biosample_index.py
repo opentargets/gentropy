@@ -7,11 +7,10 @@ from functools import reduce
 from typing import TYPE_CHECKING
 
 import pyspark.sql.functions as f
-from pyspark.sql import DataFrame
-from pyspark.sql.types import ArrayType, StringType
-
 from gentropy.common.schemas import parse_spark_schema
 from gentropy.dataset.dataset import Dataset
+from pyspark.sql import DataFrame
+from pyspark.sql.types import ArrayType, StringType
 
 if TYPE_CHECKING:
     from pyspark.sql.types import StructType

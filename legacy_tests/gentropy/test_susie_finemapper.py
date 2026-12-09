@@ -7,7 +7,6 @@ from unittest.mock import MagicMock, patch
 
 import pandas as pd
 import pytest
-
 from gentropy.common.session import Session
 from gentropy.susie_finemapper import SusieFineMapperStep
 

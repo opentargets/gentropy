@@ -1,11 +1,12 @@
 """Module representing fine-mapping."""
 
 from gentropy.common.types import LDPopulation
-from gentropy.dataset.study_index import StudyAnalysisFlag, StudyQualityCheck
 from gentropy.method.fine_mapping.constraint_set import (
     ConstraintSet,
     MultiSuSiEConstraintSet,
 )
+
+from gentropy.dataset.study_index import StudyAnalysisFlag, StudyQualityCheck
 
 
 class FineMappingConstraintRegistry:

@@ -3,9 +3,10 @@
 from __future__ import annotations
 
 from gentropy.common.session import Session
+from gentropy.dataset.target_index import TargetIndex
+
 from gentropy.dataset.study_index import StudyIndex
 from gentropy.dataset.study_locus import CredibleInterval, StudyLocus
-from gentropy.dataset.target_index import TargetIndex
 
 
 class StudyLocusValidationStep:

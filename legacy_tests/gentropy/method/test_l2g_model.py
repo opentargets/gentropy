@@ -8,9 +8,8 @@ from unittest.mock import MagicMock, patch
 import numpy as np
 import pytest
 import skops.io as sio
-from xgboost import XGBClassifier
-
 from gentropy.method.l2g.model import LocusToGeneModel
+from xgboost import XGBClassifier
 
 if TYPE_CHECKING:
     from gentropy.common.session import Session

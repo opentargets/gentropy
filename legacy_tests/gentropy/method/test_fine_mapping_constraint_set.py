@@ -3,12 +3,12 @@
 from __future__ import annotations
 
 import pytest
-from pyspark.sql import Row, SparkSession
-
 from gentropy.common.types import LDPopulation
 from gentropy.dataset.fine_mapping import FineMappingPlanner, FineMappingRoute
-from gentropy.dataset.study_index import StudyIndex, StudyType
 from gentropy.method.fine_mapping.constraint_set import MultiSuSiEConstraintSet
+from pyspark.sql import Row, SparkSession
+
+from gentropy.dataset.study_index import StudyIndex, StudyType
 
 STUDY_REQUIRED_SCHEMA = (
     "studyId STRING, projectId STRING, studyType STRING, "

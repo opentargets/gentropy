@@ -5,10 +5,10 @@ from __future__ import annotations
 import numpy as np
 import pyspark.sql.functions as f
 import pytest
+from gentropy.dataset.dataset import Dataset
 from pyspark.sql import Column, SparkSession
 from pyspark.sql.types import DoubleType, IntegerType, StructField, StructType
 
-from gentropy.dataset.dataset import Dataset
 from gentropy.dataset.study_index import StudyIndex
 
 

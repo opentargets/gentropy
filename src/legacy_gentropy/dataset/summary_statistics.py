@@ -6,11 +6,11 @@ from dataclasses import dataclass
 from typing import TYPE_CHECKING, Self
 
 import pyspark.sql.functions as f
-
 from gentropy.common.genomic_region import GenomicRegion
 from gentropy.common.schemas import parse_spark_schema
-from gentropy.common.stats import split_pvalue
 from gentropy.dataset.dataset import Dataset
+
+from gentropy.common.stats import split_pvalue
 
 if TYPE_CHECKING:
     from pyspark.sql.types import StructType

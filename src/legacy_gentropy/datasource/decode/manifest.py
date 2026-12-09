@@ -8,12 +8,12 @@ to locate per-study TSV gzip files and to associate each assay with a project id
 
 from __future__ import annotations
 
+from gentropy.dataset.dataset import Dataset
+from gentropy.datasource.decode import deCODEDataSource
 from pyspark.sql import functions as f
 from pyspark.sql import types as t
 
 from gentropy import Session
-from gentropy.dataset.dataset import Dataset
-from gentropy.datasource.decode import deCODEDataSource
 
 
 class deCODEManifest(Dataset):

@@ -5,13 +5,13 @@ from __future__ import annotations
 from pathlib import Path
 
 import pytest
+from gentropy.common.session import Session
+from gentropy.datasource.eqtl_catalogue.finemapping import EqtlCatalogueFinemapping
+from gentropy.datasource.eqtl_catalogue.study_index import EqtlCatalogueStudyIndex
 from pyspark.sql import DataFrame
 from pyspark.sql import functions as f
 
 from gentropy import StudyIndex, StudyLocus
-from gentropy.common.session import Session
-from gentropy.datasource.eqtl_catalogue.finemapping import EqtlCatalogueFinemapping
-from gentropy.datasource.eqtl_catalogue.study_index import EqtlCatalogueStudyIndex
 
 
 @pytest.fixture

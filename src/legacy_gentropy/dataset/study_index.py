@@ -10,22 +10,21 @@ from enum import Enum
 from itertools import chain
 from typing import TYPE_CHECKING, cast
 
+from gentropy.assets import data
+from gentropy.common.schemas import parse_spark_schema
+from gentropy.dataset.dataset import Dataset, qc_test
 from pyspark.sql import functions as f
 from pyspark.sql import types as t
 from pyspark.sql.window import Window
 
-from gentropy.assets import data
-from gentropy.common.schemas import parse_spark_schema
 from gentropy.common.spark import convert_from_wide_to_long, filter_array_struct
-from gentropy.dataset.dataset import Dataset, qc_test
 
 if TYPE_CHECKING:
-    from pyspark.sql import Column, DataFrame
-    from pyspark.sql.types import StructType
-
     from gentropy.dataset.biosample_index import BiosampleIndex
     from gentropy.dataset.summary_statistics_qc import SummaryStatisticsQC
     from gentropy.dataset.target_index import TargetIndex
+    from pyspark.sql import Column, DataFrame
+    from pyspark.sql.types import StructType
 
 
 class StudyAnalysisFlag(Enum):

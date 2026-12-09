@@ -6,9 +6,9 @@ from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
 import pyspark.sql.functions as f
-
 from gentropy.common.schemas import parse_spark_schema
 from gentropy.dataset.dataset import Dataset
+
 from gentropy.dataset.study_locus import StudyLocus
 
 if TYPE_CHECKING:

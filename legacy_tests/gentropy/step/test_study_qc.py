@@ -4,10 +4,10 @@ from pathlib import Path
 from unittest.mock import MagicMock, patch
 
 import pytest
+from gentropy.study_validation import StudyValidationStep
 from pyspark.sql import Row
 
 from gentropy import Session
-from gentropy.study_validation import StudyValidationStep
 
 
 class TestStudyQcStep:

@@ -4,13 +4,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from gentropy.dataset.study_locus import StudyLocus
 from gentropy.datasource.open_targets.variants import OpenTargetsVariant
 
-if TYPE_CHECKING:
-    from pyspark.sql import SparkSession
+from gentropy.dataset.study_locus import StudyLocus
 
+if TYPE_CHECKING:
     from gentropy.common.session import Session
+    from pyspark.sql import SparkSession
 
 
 class TestOpenTargetsVariant:

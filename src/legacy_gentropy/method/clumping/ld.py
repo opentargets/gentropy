@@ -11,10 +11,11 @@ from pyspark.sql import Window
 if TYPE_CHECKING:
     from pyspark.sql import Column
 
+from gentropy.method.ld_annotation import LDAnnotate
+
 from gentropy.dataset.ld_index import LDIndex
 from gentropy.dataset.study_index import StudyIndex
 from gentropy.dataset.study_locus import StudyLocus, StudyLocusQualityFlag
-from gentropy.method.ld_annotation import LDAnnotate
 
 
 class LDClumpingConfig(BaseModel):

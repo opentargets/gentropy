@@ -4,8 +4,9 @@ from __future__ import annotations
 
 from gentropy.common.session import Session
 from gentropy.config import WindowBasedClumpingStepConfig
-from gentropy.dataset.study_locus import CredibleInterval, StudyLocus
 from gentropy.method.pics import PICS
+
+from gentropy.dataset.study_locus import CredibleInterval, StudyLocus
 
 
 class PICSStep:

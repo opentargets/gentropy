@@ -7,12 +7,11 @@ from math import floor, log10
 from typing import TYPE_CHECKING
 
 import numpy as np
+from gentropy.common.types import GWASEffect, PValComponents
+from gentropy.common.udf import chi2_inverse_survival_function, chi2_survival_function
 from pyspark.sql import Column
 from pyspark.sql import functions as f
 from pyspark.sql import types as t
-
-from gentropy.common.types import GWASEffect, PValComponents
-from gentropy.common.udf import chi2_inverse_survival_function, chi2_survival_function
 
 if TYPE_CHECKING:
     from numpy.typing import NDArray

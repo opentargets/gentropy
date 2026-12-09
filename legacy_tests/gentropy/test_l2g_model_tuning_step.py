@@ -7,7 +7,6 @@ from pathlib import Path
 from typing import TYPE_CHECKING
 
 import pytest
-
 from gentropy.l2g import LocusToGeneModelTuningStep
 
 if TYPE_CHECKING:

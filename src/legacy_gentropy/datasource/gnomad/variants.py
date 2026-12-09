@@ -5,9 +5,9 @@ from __future__ import annotations
 import hail as hl
 import pyspark.sql.functions as f
 import pyspark.sql.types as t
-
 from gentropy.common.types import VariantPopulation
 from gentropy.config import GnomadVariantConfig, VariantIndexConfig
+
 from gentropy.dataset.variant_index import VariantIndex
 
 

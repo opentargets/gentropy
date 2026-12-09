@@ -1,14 +1,14 @@
 """Test Interval dataset."""
 
 import pytest
-from pyspark.sql import DataFrame
-from pyspark.sql import functions as f
-
-from gentropy import Session
 from gentropy.dataset.biosample_index import BiosampleIndex
 from gentropy.dataset.contig_index import ContigIndex
 from gentropy.dataset.intervals import Intervals
 from gentropy.dataset.target_index import TargetIndex
+from pyspark.sql import DataFrame
+from pyspark.sql import functions as f
+
+from gentropy import Session
 
 
 @pytest.fixture

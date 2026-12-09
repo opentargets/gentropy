@@ -6,11 +6,11 @@ from itertools import chain
 from typing import TYPE_CHECKING
 
 import pyspark.sql.functions as f
+from gentropy.common.session import NativeFileFormat, Session
+from gentropy.datasource.eqtl_catalogue import QuantificationMethod, StudyType
 from pyspark.sql.types import IntegerType, StringType, StructField, StructType
 
-from gentropy.common.session import NativeFileFormat, Session
 from gentropy.dataset.study_index import StudyIndex
-from gentropy.datasource.eqtl_catalogue import QuantificationMethod, StudyType
 
 if TYPE_CHECKING:
     from pyspark.sql import DataFrame

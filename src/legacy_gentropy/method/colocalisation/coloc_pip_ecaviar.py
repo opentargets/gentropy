@@ -4,14 +4,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from pyspark.sql import functions as f
-from pyspark.sql import types as t
-
 from gentropy.dataset.colocalisation import Colocalisation
 from gentropy.dataset.study_locus_overlap import StudyLocusOverlap
 from gentropy.method.colocalisation.coloc_pip import ColocPIP, _ColocPIPConfig
 from gentropy.method.colocalisation.ecaviar import ECaviar
 from gentropy.method.colocalisation.model import ColocalisationMethodInterface
+from pyspark.sql import functions as f
+from pyspark.sql import types as t
 
 if TYPE_CHECKING:
     from typing import Any

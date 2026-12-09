@@ -3,8 +3,9 @@
 from __future__ import annotations
 
 from gentropy.common.session import Session
-from gentropy.dataset.summary_statistics import SummaryStatistics
 from gentropy.dataset.summary_statistics_qc import SummaryStatisticsQC
+
+from gentropy.dataset.summary_statistics import SummaryStatistics
 
 
 class SummaryStatisticsQCStep:

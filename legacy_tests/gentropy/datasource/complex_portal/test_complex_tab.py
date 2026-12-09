@@ -2,12 +2,11 @@
 
 from __future__ import annotations
 
-from pyspark.sql import functions as f
-from pyspark.sql import types as t
-
 from gentropy.common.session import Session
 from gentropy.dataset.molecular_complex import MolecularComplex
 from gentropy.datasource.complex_portal import ComplexTab
+from pyspark.sql import functions as f
+from pyspark.sql import types as t
 
 # Paths to bundled sample ComplexTAB files
 _EXPERIMENTAL_TSV = "tests/gentropy/data_samples/complex_tab/9606.tsv"

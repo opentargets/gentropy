@@ -10,12 +10,12 @@ from typing import TYPE_CHECKING
 import hail as hl
 import numpy as np
 import pyspark.sql.functions as f
+from gentropy.common.types import LDPopulation
+from gentropy.config import LDIndexConfig
 from hail.linalg import BlockMatrix
 from pyspark.sql import Window
 
 from gentropy.common.spark import get_top_ranked_in_window, get_value_from_row
-from gentropy.common.types import LDPopulation
-from gentropy.config import LDIndexConfig
 from gentropy.dataset.ld_index import LDIndex
 
 if TYPE_CHECKING:

@@ -6,11 +6,11 @@ from pathlib import Path
 
 import hail as hl
 import pytest
-
 from gentropy.common.session import Session
-from gentropy.dataset.study_locus import StudyLocus
 from gentropy.datasource.finngen.finemapping import FinnGenFinemapping
 from gentropy.finngen_finemapping_ingestion import FinnGenFinemappingIngestionStep
+
+from gentropy.dataset.study_locus import StudyLocus
 
 
 @pytest.mark.parametrize(

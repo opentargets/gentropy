@@ -4,12 +4,12 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from gentropy.assets.variant_consequences import VariantConsequence
+from gentropy.common.schemas import parse_spark_schema
 from pyspark.sql import SparkSession
 from pyspark.sql import functions as f
 from pyspark.sql import types as t
 
-from gentropy.assets.variant_consequences import VariantConsequence
-from gentropy.common.schemas import parse_spark_schema
 from gentropy.common.spark import (
     enforce_schema,
     get_nested_struct_schema,

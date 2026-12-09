@@ -15,12 +15,12 @@ from __future__ import annotations
 from typing import ClassVar, Protocol
 
 import pyspark.sql.types as t
+from gentropy.common.types import LDPopulation
+from gentropy.dataset.dataset import Dataset
 from pyspark.sql import Column
 from pyspark.sql import functions as f
 
 from gentropy.common.spark import order_array_of_structs_by_field
-from gentropy.common.types import LDPopulation
-from gentropy.dataset.dataset import Dataset
 from gentropy.dataset.study_index import (
     StudyAnalysisFlag,
     StudyQualityCheck,

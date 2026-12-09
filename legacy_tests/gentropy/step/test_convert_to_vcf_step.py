@@ -7,7 +7,6 @@ from typing import TYPE_CHECKING
 
 import pandas as pd
 import pytest
-
 from gentropy.common.session import Session
 from gentropy.variant_index import ConvertToVcfStep
 

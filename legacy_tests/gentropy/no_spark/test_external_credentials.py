@@ -6,11 +6,10 @@ import json
 from pathlib import Path
 
 import pytest
-from pydantic import SecretStr, ValidationError
-
 from gentropy.external import MissingApiKeyError
 from gentropy.external.hf_hub import HuggingFaceHubCredentials
 from gentropy.external.wandb import WandbCredentials
+from pydantic import SecretStr, ValidationError
 
 
 class TestWandbCredentials:

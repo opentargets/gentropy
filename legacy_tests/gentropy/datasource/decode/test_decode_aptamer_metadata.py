@@ -6,10 +6,9 @@ import csv
 from pathlib import Path
 
 import pytest
-from pyspark.sql import types as t
-
 from gentropy.common.session import Session
 from gentropy.datasource.decode.aptamer_metadata import AptamerMetadata
+from pyspark.sql import types as t
 
 
 class TestAptamerMetadataSchema:

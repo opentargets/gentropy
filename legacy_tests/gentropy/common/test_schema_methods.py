@@ -4,17 +4,16 @@ from __future__ import annotations
 
 from collections import defaultdict
 
+from gentropy.common.schemas import (
+    compare_array_schemas,
+    compare_struct_schemas,
+)
 from pyspark.sql.types import (
     ArrayType,
     IntegerType,
     StringType,
     StructField,
     StructType,
-)
-
-from gentropy.common.schemas import (
-    compare_array_schemas,
-    compare_struct_schemas,
 )
 
 

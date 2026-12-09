@@ -18,12 +18,6 @@ from __future__ import annotations
 
 from concurrent.futures import ThreadPoolExecutor
 
-from pydantic import BaseModel, ConfigDict, Field
-from pyspark.sql import DataFrame
-from pyspark.sql import functions as f
-from pyspark.sql import types as t
-
-from gentropy import Session, SummaryStatistics
 from gentropy.common.processing import (
     flag_equal_alleles,
     flag_non_atgc_alleles,
@@ -31,11 +25,17 @@ from gentropy.common.processing import (
     mac,
     normalize_chromosome,
 )
-from gentropy.common.stats import pvalue_from_neglogpval
-from gentropy.dataset.study_index import ProteinQuantitativeTraitLocusStudyIndex
 from gentropy.dataset.variant_direction import DEFAULT_WINDOW_SIZE, VariantDirection
 from gentropy.datasource.decode import deCODEDataSource
 from gentropy.datasource.decode.study_index import deCODEStudyIndex
+from pydantic import BaseModel, ConfigDict, Field
+from pyspark.sql import DataFrame
+from pyspark.sql import functions as f
+from pyspark.sql import types as t
+
+from gentropy import Session, SummaryStatistics
+from gentropy.common.stats import pvalue_from_neglogpval
+from gentropy.dataset.study_index import ProteinQuantitativeTraitLocusStudyIndex
 
 DECODE_SCHEMA = t.StructType(
     [

@@ -4,9 +4,8 @@ from __future__ import annotations
 
 from typing import Annotated, ClassVar
 
-from pydantic import BaseModel, SecretStr, StringConstraints
-
 from gentropy.external import BaseServiceCredentials
+from pydantic import BaseModel, SecretStr, StringConstraints
 
 
 class HuggingFaceHubCredentials(BaseServiceCredentials):

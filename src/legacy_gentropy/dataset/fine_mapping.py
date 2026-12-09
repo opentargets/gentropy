@@ -12,9 +12,8 @@ from __future__ import annotations
 
 from enum import StrEnum
 
-from pyspark.sql import types as t
-
 from gentropy.dataset.dataset import Dataset
+from pyspark.sql import types as t
 
 
 class FineMappingRoute(StrEnum):

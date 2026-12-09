@@ -6,12 +6,12 @@ from functools import reduce
 from typing import TYPE_CHECKING, Self
 
 import pyspark.sql.functions as f
+from gentropy.dataset.l2g_gold_standard import L2GGoldStandard
+from gentropy.method.l2g.feature_factory import FeatureFactory, L2GFeatureInputLoader
 from pandas import DataFrame as pd_dataframe
 from pyspark.sql import Window
 
 from gentropy.common.spark import convert_from_long_to_wide
-from gentropy.dataset.l2g_gold_standard import L2GGoldStandard
-from gentropy.method.l2g.feature_factory import FeatureFactory, L2GFeatureInputLoader
 
 if TYPE_CHECKING:
     from pyspark.sql import DataFrame

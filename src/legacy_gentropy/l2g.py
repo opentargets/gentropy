@@ -9,21 +9,14 @@ from typing import Any, NotRequired, TypedDict
 import numpy as np
 import pandas as pd
 import pyspark.sql.functions as f
-from wandb.sdk.wandb_login import login as wandb_login
-from xgboost import XGBClassifier
-
 from gentropy.common.schemas import compare_struct_schemas
 from gentropy.common.session import Session
-from gentropy.common.spark import calculate_harmonic_sum
 from gentropy.dataset.colocalisation import Colocalisation
 from gentropy.dataset.intervals import Intervals
 from gentropy.dataset.l2g_feature_matrix import L2GFeatureMatrix
 from gentropy.dataset.l2g_gold_standard import L2GGoldStandard
 from gentropy.dataset.l2g_prediction import L2GPrediction
-from gentropy.dataset.study_index import StudyIndex
-from gentropy.dataset.study_locus import StudyLocus
 from gentropy.dataset.target_index import TargetIndex
-from gentropy.dataset.variant_index import VariantIndex
 from gentropy.external.hf_hub import (
     HuggingFaceHubCredentials,
     HuggingFaceModelRepoHandle,
@@ -32,6 +25,13 @@ from gentropy.external.wandb import WandbCredentials
 from gentropy.method.l2g.feature_factory import L2GFeatureInputLoader
 from gentropy.method.l2g.model import LocusToGeneModel
 from gentropy.method.l2g.trainer import LocusToGeneTrainer
+from wandb.sdk.wandb_login import login as wandb_login
+from xgboost import XGBClassifier
+
+from gentropy.common.spark import calculate_harmonic_sum
+from gentropy.dataset.study_index import StudyIndex
+from gentropy.dataset.study_locus import StudyLocus
+from gentropy.dataset.variant_index import VariantIndex
 
 logger = logging.getLogger(__name__)
 

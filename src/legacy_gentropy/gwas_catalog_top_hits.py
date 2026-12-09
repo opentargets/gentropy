@@ -4,7 +4,6 @@ from __future__ import annotations
 
 from gentropy.common.session import Session
 from gentropy.config import WindowBasedClumpingStepConfig
-from gentropy.dataset.variant_index import VariantIndex
 from gentropy.datasource.gwas_catalog.associations import (
     GWASCatalogCuratedAssociationsParser,
 )
@@ -12,6 +11,8 @@ from gentropy.datasource.gwas_catalog.study_index import (
     StudyIndexGWASCatalogParser,
 )
 from gentropy.datasource.gwas_catalog.study_splitter import GWASCatalogStudySplitter
+
+from gentropy.dataset.variant_index import VariantIndex
 
 
 class GWASCatalogTopHitIngestionStep:

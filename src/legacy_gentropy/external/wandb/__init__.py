@@ -4,9 +4,8 @@ from __future__ import annotations
 
 from typing import ClassVar
 
-from pydantic import SecretStr
-
 from gentropy.external import BaseServiceCredentials
+from pydantic import SecretStr
 
 
 class WandbCredentials(BaseServiceCredentials):

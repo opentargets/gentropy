@@ -6,12 +6,12 @@ from typing import TYPE_CHECKING
 
 import pyspark.sql.functions as f
 import pyspark.sql.types as t
-from pydantic import BaseModel
-
-from gentropy.common.stats import get_logsum_column
 from gentropy.dataset.colocalisation import Colocalisation
 from gentropy.dataset.study_locus_overlap import StudyLocusOverlap
 from gentropy.method.colocalisation.model import ColocalisationMethodInterface
+from pydantic import BaseModel
+
+from gentropy.common.stats import get_logsum_column
 
 if TYPE_CHECKING:
     from typing import Any

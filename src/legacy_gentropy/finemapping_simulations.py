@@ -4,13 +4,12 @@ from typing import Any
 
 import numpy as np
 import pandas as pd
+from gentropy.common.session import Session
+from gentropy.susie_finemapper import SusieFineMapperStep
 from pyspark.sql import DataFrame
 from pyspark.sql.functions import array_contains, col, when
 from pyspark.sql.types import DoubleType, StringType, StructField, StructType
 from scipy.stats import chi2
-
-from gentropy.common.session import Session
-from gentropy.susie_finemapper import SusieFineMapperStep
 
 
 class FineMappingSimulations:

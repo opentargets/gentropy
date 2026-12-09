@@ -6,23 +6,22 @@ from typing import TYPE_CHECKING
 from unittest.mock import MagicMock
 
 import pytest
-from pyspark.sql import types as T
-
-from gentropy.dataset.study_index import StudyIndex
 from gentropy.datasource.finngen.efo_mapping import EFOMapping
 from gentropy.datasource.finngen.study_index import (
     FinngenPrefixMatch,
     FinnGenStudyIndex,
 )
 from gentropy.finngen_studies import FinnGenStudiesStep
+from pyspark.sql import types as T
+
+from gentropy.dataset.study_index import StudyIndex
 
 if TYPE_CHECKING:
     from collections.abc import Callable
     from pathlib import Path
 
-    from pyspark.sql import SparkSession
-
     from gentropy.common.session import Session
+    from pyspark.sql import SparkSession
 
 
 @pytest.fixture()

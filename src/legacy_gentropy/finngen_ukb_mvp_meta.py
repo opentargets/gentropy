@@ -4,18 +4,19 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from gentropy import StudyIndex
 from gentropy.common.session import Session
-from gentropy.dataset.summary_statistics import SummaryStatistics
 from gentropy.dataset.summary_statistics_qc import SummaryStatisticsQC
 from gentropy.dataset.variant_direction import VariantDirection
-from gentropy.dataset.variant_index import VariantIndex
 from gentropy.datasource.finngen.efo_mapping import EFOMapping
 from gentropy.datasource.finngen_meta import FinnGenMetaManifest
 from gentropy.datasource.finngen_meta.study_index import FinnGenMetaStudyIndex
 from gentropy.datasource.finngen_meta.summary_statistics import (
     FinnGenUkbMvpMetaSummaryStatistics,
 )
+
+from gentropy import StudyIndex
+from gentropy.dataset.summary_statistics import SummaryStatistics
+from gentropy.dataset.variant_index import VariantIndex
 
 if TYPE_CHECKING:
     from typing import Any

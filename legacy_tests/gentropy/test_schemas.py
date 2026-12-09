@@ -10,15 +10,13 @@ from typing import TYPE_CHECKING
 
 import pyspark.sql.functions as f
 import pytest
+from gentropy.common.schemas import SchemaValidationError
 from pyspark.sql.types import StructType
 
-from gentropy.common.schemas import SchemaValidationError
-
 if TYPE_CHECKING:
-    from pytest import FixtureRequest
-
     from gentropy.dataset.l2g_prediction import L2GPrediction
     from gentropy.dataset.target_index import TargetIndex
+    from pytest import FixtureRequest
 
 SCHEMA_DIR = "src/gentropy/assets/schemas"
 

@@ -3,11 +3,11 @@
 from pathlib import Path
 
 import pytest
-
 from gentropy.common.session import Session
-from gentropy.dataset.summary_statistics import SummaryStatistics
 from gentropy.dataset.summary_statistics_qc import SummaryStatisticsQC
 from gentropy.sumstat_qc_step import SummaryStatisticsQCStep
+
+from gentropy.dataset.summary_statistics import SummaryStatistics
 
 
 @pytest.mark.step_test

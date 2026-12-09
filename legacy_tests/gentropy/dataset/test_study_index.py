@@ -5,17 +5,17 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 import pytest
+from gentropy.dataset.biosample_index import BiosampleIndex
+from gentropy.dataset.summary_statistics_qc import SummaryStatisticsQC
+from gentropy.dataset.target_index import TargetIndex
 from pyspark.sql import DataFrame, Row, SparkSession
 from pyspark.sql import functions as f
 
-from gentropy.dataset.biosample_index import BiosampleIndex
 from gentropy.dataset.study_index import (
     StudyAnalysisFlag,
     StudyIndex,
     StudyQualityCheck,
 )
-from gentropy.dataset.summary_statistics_qc import SummaryStatisticsQC
-from gentropy.dataset.target_index import TargetIndex
 
 if TYPE_CHECKING:
     from typing import Any

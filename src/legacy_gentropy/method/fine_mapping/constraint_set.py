@@ -3,22 +3,8 @@
 import logging
 from typing import Protocol
 
-from pyspark.sql import DataFrame, Window
-from pyspark.sql import functions as f
-
-from gentropy.common.spark import (
-    all_struct_fields_in_array,
-    order_array_of_structs_by_field,
-)
-from gentropy.common.stats import effective_sample_size
 from gentropy.common.types import LDPopulation
 from gentropy.dataset.fine_mapping import FineMappingPlanner, FineMappingRoute
-from gentropy.dataset.study_index import (
-    StudyAnalysisFlag,
-    StudyIndex,
-    StudyQualityCheck,
-    StudyType,
-)
 from gentropy.method.fine_mapping.constraint import (
     ConstraintResult,
     HasAllowedAnalysisFlags,
@@ -28,6 +14,20 @@ from gentropy.method.fine_mapping.constraint import (
     IsAllowedStudyType,
     MethodConstraint,
     PassSumstatQC,
+)
+from pyspark.sql import DataFrame, Window
+from pyspark.sql import functions as f
+
+from gentropy.common.spark import (
+    all_struct_fields_in_array,
+    order_array_of_structs_by_field,
+)
+from gentropy.common.stats import effective_sample_size
+from gentropy.dataset.study_index import (
+    StudyAnalysisFlag,
+    StudyIndex,
+    StudyQualityCheck,
+    StudyType,
 )
 
 logger = logging.getLogger(__name__)

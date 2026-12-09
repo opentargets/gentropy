@@ -5,12 +5,11 @@ from __future__ import annotations
 from datetime import datetime
 
 import pytest
-from pyspark.sql import Row
-
 from gentropy.common.session import Session
 from gentropy.dataset.molecular_complex import MolecularComplex
 from gentropy.datasource.decode.aptamer_metadata import AptamerMetadata
 from gentropy.datasource.decode.manifest import deCODEManifest
+from pyspark.sql import Row
 
 
 @pytest.fixture()

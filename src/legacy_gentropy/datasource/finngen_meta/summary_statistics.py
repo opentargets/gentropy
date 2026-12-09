@@ -5,21 +5,20 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from pyspark.sql import Column, DataFrame
-
     from gentropy.common.session import Session
+    from pyspark.sql import Column, DataFrame
 
 from concurrent.futures import ThreadPoolExecutor
 
+from gentropy.common.processing import mac, maf, normalize_chromosome
+from gentropy.dataset.variant_direction import VariantDirection
+from gentropy.datasource.finngen_meta import FinnGenMetaManifest, MetaAnalysisDataSource
 from pyspark.sql import DataFrame
 from pyspark.sql import functions as f
 from pyspark.sql import types as t
 
-from gentropy.common.processing import mac, maf, normalize_chromosome
 from gentropy.common.stats import pvalue_from_neglogpval
 from gentropy.dataset.summary_statistics import SummaryStatistics
-from gentropy.dataset.variant_direction import VariantDirection
-from gentropy.datasource.finngen_meta import FinnGenMetaManifest, MetaAnalysisDataSource
 
 
 class FinnGenUkbMvpMetaSummaryStatistics:

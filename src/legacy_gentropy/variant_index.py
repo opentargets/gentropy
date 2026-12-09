@@ -5,13 +5,13 @@ from __future__ import annotations
 import math
 from functools import reduce
 
-from pyspark.sql import functions as f
-
 from gentropy.common.session import Session
 from gentropy.dataset.amino_acid_variants import AminoAcidVariants
-from gentropy.dataset.variant_index import VariantIndex
 from gentropy.datasource.ensembl.vep_parser import VariantEffectPredictorParser
 from gentropy.datasource.open_targets.variants import OpenTargetsVariant
+from pyspark.sql import functions as f
+
+from gentropy.dataset.variant_index import VariantIndex
 
 
 class VariantIndexStep:

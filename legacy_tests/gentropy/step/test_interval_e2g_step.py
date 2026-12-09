@@ -5,7 +5,6 @@ from __future__ import annotations
 from pathlib import Path
 
 import pytest
-
 from gentropy.common.session import Session
 from gentropy.intervals import IntervalE2GStep
 

@@ -6,10 +6,9 @@ from pathlib import Path
 from unittest.mock import MagicMock, patch
 
 import pytest
-from pyspark.sql import DataFrame, Row
-
 from gentropy.common.session import Session
 from gentropy.eqtl_catalogue import EqtlCatalogueStep
+from pyspark.sql import DataFrame, Row
 
 
 class TestEqtlCatalogueStep:

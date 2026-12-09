@@ -1,12 +1,12 @@
 """Test variant direction dataset."""
 
 import pytest
+from gentropy.common.session import Session
+from gentropy.dataset.variant_direction import VariantDirection
 from pyspark.sql import Row
 from pyspark.sql import types as t
 
 from gentropy import VariantIndex
-from gentropy.common.session import Session
-from gentropy.dataset.variant_direction import VariantDirection
 
 
 class TestVariantDirection:

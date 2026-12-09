@@ -3,10 +3,11 @@
 from __future__ import annotations
 
 from gentropy.common.session import Session
+from gentropy.method.susie_inf import SUSIE_inf
+
 from gentropy.dataset.ld_index import LDIndex
 from gentropy.dataset.study_index import StudyIndex
 from gentropy.dataset.study_locus import StudyLocus
-from gentropy.method.susie_inf import SUSIE_inf
 
 
 class CredibleSetQCStep:

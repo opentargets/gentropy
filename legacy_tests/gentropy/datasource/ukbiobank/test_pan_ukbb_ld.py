@@ -5,10 +5,9 @@ from unittest.mock import MagicMock, patch
 
 import numpy as np
 import pytest
+from gentropy.datasource.pan_ukbb_ld.ld import PanUKBBLDMatrix
 from numpy._typing._array_like import NDArray
 from pyspark.sql import DataFrame
-
-from gentropy.datasource.pan_ukbb_ld.ld import PanUKBBLDMatrix
 
 
 @pytest.fixture

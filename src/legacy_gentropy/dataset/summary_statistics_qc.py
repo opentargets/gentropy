@@ -9,13 +9,14 @@ from typing import TYPE_CHECKING, Concatenate
 
 from gentropy.common.schemas import parse_spark_schema
 from gentropy.dataset.dataset import Dataset
-from gentropy.dataset.summary_statistics import SummaryStatistics
 from gentropy.method.sumstat_quality_controls import (
     gc_lambda_check,
     mean_beta_check,
     number_of_variants,
     p_z_test,
 )
+
+from gentropy.dataset.summary_statistics import SummaryStatistics
 
 if TYPE_CHECKING:
     from pyspark.sql import DataFrame

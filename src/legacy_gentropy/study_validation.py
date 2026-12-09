@@ -2,12 +2,12 @@
 
 from __future__ import annotations
 
-from pyspark.sql import functions as f
-
 from gentropy.common.session import Session
 from gentropy.dataset.biosample_index import BiosampleIndex
-from gentropy.dataset.study_index import StudyIndex
 from gentropy.dataset.target_index import TargetIndex
+from pyspark.sql import functions as f
+
+from gentropy.dataset.study_index import StudyIndex
 
 
 class StudyValidationStep:

@@ -6,9 +6,8 @@ import os
 from enum import StrEnum
 from typing import ClassVar
 
-from pydantic import model_validator
-
 from gentropy.external import ExternalConfig
+from pydantic import model_validator
 
 
 class GCSAuthType(StrEnum):

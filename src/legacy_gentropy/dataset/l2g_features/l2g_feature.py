@@ -11,9 +11,9 @@ from gentropy.common.schemas import parse_spark_schema
 from gentropy.dataset.dataset import Dataset
 
 if TYPE_CHECKING:
+    from gentropy.dataset.l2g_gold_standard import L2GGoldStandard
     from pyspark.sql.types import StructType
 
-    from gentropy.dataset.l2g_gold_standard import L2GGoldStandard
     from gentropy.dataset.study_locus import StudyLocus
 
 

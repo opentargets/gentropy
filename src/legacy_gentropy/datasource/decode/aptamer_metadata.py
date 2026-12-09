@@ -8,13 +8,13 @@ creation to annotate each assay with curated gene symbols and UniProt protein ID
 
 from __future__ import annotations
 
+from gentropy.dataset.dataset import Dataset
 from pyspark.sql import DataFrame
 from pyspark.sql import functions as f
 from pyspark.sql import types as t
 
 from gentropy import Session
 from gentropy.common.spark import safe_split
-from gentropy.dataset.dataset import Dataset
 
 
 class AptamerMetadata(Dataset):

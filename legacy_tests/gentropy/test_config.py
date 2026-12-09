@@ -5,7 +5,6 @@ from __future__ import annotations
 from dataclasses import fields, is_dataclass
 
 import pytest
-
 from gentropy.config import (
     BiosampleIndexConfig,
     ColocalisationConfig,
