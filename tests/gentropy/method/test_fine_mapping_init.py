@@ -56,18 +56,18 @@ def test_registry_registers_multi_susie(spark: SparkSession) -> None:
     assert set(registry) == {"MultiSuSiE"}
 
 
-def test_multi_susie_allows_eas_ancestry(spark: SparkSession) -> None:
-    """EAS is an allowed major ancestry for the registered MultiSuSiE constraint set."""
+def test_multi_susie_disallows_eas_ancestry(spark: SparkSession) -> None:
+    """EAS is not an allowed major ancestry for the registered MultiSuSiE constraint set."""
     row = _study_row("s1", [("eas", 1.0)])
     result = _resolve_eligibility(spark, row)
-    assert _constraint_flag(result, "hasAllowedMajorAncestry") is True
+    assert _constraint_flag(result, "hasAllowedMajorAncestry") is False
 
 
-def test_multi_susie_disallows_csa_ancestry(spark: SparkSession) -> None:
-    """CSA is not an allowed major ancestry for the registered MultiSuSiE constraint set."""
+def test_multi_susie_allows_csa_ancestry(spark: SparkSession) -> None:
+    """CSA is an allowed major ancestry for the registered MultiSuSiE constraint set."""
     row = _study_row("s1", [("csa", 1.0)])
     result = _resolve_eligibility(spark, row)
-    assert _constraint_flag(result, "hasAllowedMajorAncestry") is False
+    assert _constraint_flag(result, "hasAllowedMajorAncestry") is True
 
 
 def test_multi_susie_disallows_case_case_study_flag(spark: SparkSession) -> None:
