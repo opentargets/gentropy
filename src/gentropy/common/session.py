@@ -683,7 +683,7 @@ class Session:
 
         for key, value in options.items():
             c = c.set(key, value)
-        c = self._append_jar(c, GCSConfig._HADOOP_CONNECTOR_JAR)
+        c = self._append_jar(c, conf.connector_jar)
         self._gcs_configuration = dict(conf)
         return c
 
@@ -721,27 +721,6 @@ class Session:
                 f"{existing_packages},{package}" if existing_packages else package
             )
             return c.set("spark.jars.packages", new_packages)
-        return c
-
-    @staticmethod
-    def _append_repository(c: SparkConf, repository: str) -> SparkConf:
-        """Append a Maven repository URL to the existing spark.jars.repositories configuration.
-
-        Ivy consults these repositories in addition to Maven Central when resolving
-        packages declared via ``spark.jars.packages``.
-
-        Args:
-            c (SparkConf): Existing Spark configuration.
-            repository (str): Maven repository URL to add (e.g. ``https://maven.google.com``).
-
-        Returns:
-            SparkConf: Adjusted spark configuration with the repository appended to
-                ``spark.jars.repositories``.
-        """
-        existing = c.get("spark.jars.repositories", "")
-        if repository not in existing:
-            new_repos = f"{existing},{repository}" if existing else repository
-            return c.set("spark.jars.repositories", new_repos)
         return c
 
     @staticmethod

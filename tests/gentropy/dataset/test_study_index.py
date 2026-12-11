@@ -5,7 +5,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 import pytest
-from pyspark.sql import DataFrame, SparkSession
+from pyspark.sql import SparkSession
 from pyspark.sql import functions as f
 
 from gentropy.dataset.study_index import (
@@ -24,11 +24,6 @@ if TYPE_CHECKING:
 def test_study_index_creation(mock_study_index: StudyIndex) -> None:
     """Test study index creation with mock data."""
     assert isinstance(mock_study_index, StudyIndex)
-
-
-def test_study_index_type_lut(mock_study_index: StudyIndex) -> None:
-    """Test study index type lut."""
-    assert isinstance(mock_study_index.study_type_lut(), DataFrame)
 
 
 def test_aggregate_and_map_ancestries__correctness(spark: SparkSession) -> None:
@@ -87,6 +82,59 @@ def test_aggregate_and_map_ancestries__correctness(spark: SparkSession) -> None:
         )
         == 1.0
     )
+
+
+@pytest.mark.parametrize(
+    ("samples", "expected"),
+    [
+        pytest.param(
+            [("South Asian", 60), ("Central Asian", 40)],
+            [("csa", 1.0)],
+            id="south and central asian",
+        ),
+        pytest.param(
+            [("Asian unspecified", 10)],
+            [("csa", 1.0)],
+            id="asian unspecified",
+        ),
+        pytest.param(
+            [("Greater Middle Eastern (Middle Eastern, North African or Persian)", 10)],
+            [("mid", 1.0)],
+            id="middle eastern",
+        ),
+        pytest.param(
+            [("European", 40), ("South Asian", 35), ("East Asian", 25)],
+            [("nfe", 0.4), ("csa", 0.35), ("eas", 0.25)],
+            id="asian samples no longer pooled",
+        ),
+    ],
+)
+def test_aggregate_and_map_ancestries__ld_panels(
+    spark: SparkSession,
+    samples: list[tuple[str, int]],
+    expected: list[tuple[str, float]],
+) -> None:
+    """South/Central Asian samples map to csa and Middle Eastern to mid, apart from East Asian."""
+    df = (
+        spark.createDataFrame(
+            [("s1", ancestry, size) for ancestry, size in samples],
+            "studyId string, ancestry string, sampleSize int",
+        )
+        .groupBy("studyId")
+        .agg(
+            f.collect_list(f.struct("ancestry", "sampleSize")).alias("discoverySamples")
+        )
+    )
+    row = df.select(
+        StudyIndex.aggregate_and_map_ancestries(f.col("discoverySamples")).alias(
+            "ldPopulationStructure"
+        )
+    ).first()
+    assert row is not None
+    assert sorted(
+        (p.ldPopulation, round(p.relativeSampleSize, 6))
+        for p in row.ldPopulationStructure
+    ) == sorted(expected)
 
 
 def test_aggregate_samples_by_ancestry__correctness(spark: SparkSession) -> None:
@@ -152,55 +200,6 @@ def test_aggregate_samples_by_ancestry__correctness(spark: SparkSession) -> None
         )
         == 300.0
     )
-
-
-class TestUniquenessValidation:
-    """A small test suite to ensure the gene validation works as intended."""
-
-    STUDY_DATA = [
-        # This is the only study to be flagged:
-        ("s1", "eqtl", "p"),
-        ("s1", "eqtl", "p"),  # Duplicate -> one should be flagged
-        ("s3", "gwas", "p"),
-        ("s4", "gwas", "p"),
-    ]
-    STUDY_COLUMNS = ["studyId", "studyType", "projectId"]
-
-    @pytest.fixture(autouse=True)
-    def _setup(self: TestUniquenessValidation, spark: SparkSession) -> None:
-        """Setup fixture."""
-        self.study_index = StudyIndex(
-            _df=spark.createDataFrame(self.STUDY_DATA, self.STUDY_COLUMNS).withColumn(
-                "qualityControls", f.array().cast("array<string>")
-            ),
-            _schema=StudyIndex.get_schema(),
-        )
-
-    def test_uniqueness_return_type(self: TestUniquenessValidation) -> None:
-        """Testing if the function returns the right type."""
-        assert isinstance(self.study_index.validate_unique_study_id(), StudyIndex)
-
-    def test_uniqueness_correct_data(self: TestUniquenessValidation) -> None:
-        """Testing if the function returns the right type."""
-        validated = self.study_index.validate_unique_study_id().persist()
-
-        # We have only one flagged study:
-        assert validated.df.filter(f.size(f.col("qualityControls")) > 0).count() == 1
-
-        # The flagged study identifiers are found more than once:
-        flagged_ids = {
-            study["studyId"]: study["count"]
-            for study in validated.df.filter(f.size(f.col("qualityControls")) > 0)
-            .groupBy("studyId")
-            .count()
-            .collect()
-        }
-
-        for _, count in flagged_ids.items():
-            assert count == 1
-
-        # the right study is found:
-        assert "s1" in flagged_ids
 
 
 class TestStudyIndexAnnotation:
@@ -691,7 +690,7 @@ class TestPQTLStudyIndexToStudy:
         The IG aptamers pair a resolvable heavy chain with IGK@ / IGL@, whose
         symbols and placeholder protein ids both miss. Two such targets produced
         identical rows, making the studyId non-unique and exposing the whole study
-        to validate_unique_study_id.
+        to the study validation duplicate check.
         """
         target = self._target_index(
             spark,

@@ -29,6 +29,9 @@ from gentropy.dataset.study_index import (
 )
 from gentropy.method.ld import LDAnnotator
 
+# The major populations SuSiE-based fine-mapping accepts: those with a Pan-UKBB LD matrix on our bucket.
+SUSIE_LD_POPULATIONS = [LDPopulation.NFE, LDPopulation.CSA, LDPopulation.AFR]
+
 
 class ConstraintResult(Dataset):
     """Class representing the result of applying a constraint to a StudyIndex dataset.
@@ -153,11 +156,11 @@ class PassSumstatQC(MethodConstraint):
     """Class representing the constraint for the MultiSuSiE method.
 
     Examples:
-        >>> data = [("s1", "p", "gwas", []), ("s2", "p", "gwas", [StudyQualityCheck.UNRESOLVED_TARGET.value]), ("s3", "p", "gwas", None)]
+        >>> data = [("s1", "p", "gwas", []), ("s2", "p", "gwas", [StudyQualityCheck.FAILED_PZ_CHECK.value]), ("s3", "p", "gwas", None)]
         >>> schema = "studyId STRING, projectId STRING, studyType STRING, qualityControls ARRAY<STRING>"
         >>> from gentropy.dataset.study_index import StudyIndex
         >>> si = StudyIndex(_df=spark.createDataFrame(data, schema))
-        >>> constraint = PassSumstatQC(disallowed_reasons=[StudyQualityCheck.UNRESOLVED_TARGET])
+        >>> constraint = PassSumstatQC(disallowed_reasons=[StudyQualityCheck.FAILED_PZ_CHECK])
         >>> si.df.select("studyId", constraint.expression.alias("passSumstatQC")).orderBy("studyId").show(truncate=False)
         +-------+-------------+
         |studyId|passSumstatQC|

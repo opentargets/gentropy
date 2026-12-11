@@ -17,7 +17,7 @@ from gentropy.common.schemas import SchemaValidationError
 if TYPE_CHECKING:
     from pytest import FixtureRequest
 
-    from gentropy.dataset.l2g_prediction import L2GPrediction
+    from gentropy.dataset.colocalisation import Colocalisation
     from gentropy.dataset.target_index import TargetIndex
 
 SCHEMA_DIR = "src/gentropy/assets/schemas"
@@ -77,23 +77,23 @@ def test_schema_columns_camelcase(schema_json: str) -> None:
 
 
 class TestValidateSchema:
-    """Test validate_schema method using L2GPrediction (unnested) and TargetIndex (nested) as a testing dataset."""
+    """Test validate_schema method using Colocalisation (unnested) and TargetIndex (nested) as testing datasets."""
 
     @pytest.fixture()
     def mock_dataset_instance(
         self: TestValidateSchema, request: FixtureRequest
-    ) -> L2GPrediction | TargetIndex:
+    ) -> Colocalisation | TargetIndex:
         """Meta fixture to return the value of any requested fixture."""
         return request.getfixturevalue(request.param)
 
     @pytest.mark.parametrize(
         "mock_dataset_instance",
-        ["mock_l2g_predictions", "mock_target_index"],
+        ["mock_colocalisation", "mock_target_index"],
         indirect=True,
     )
     def test_validate_schema_extra_field(
         self: TestValidateSchema,
-        mock_dataset_instance: L2GPrediction | TargetIndex,
+        mock_dataset_instance: Colocalisation | TargetIndex,
     ) -> None:
         """Test that validate_schema raises an error if the observed schema has an extra field."""
         with pytest.raises(SchemaValidationError, match="extraField"):
@@ -103,43 +103,51 @@ class TestValidateSchema:
 
     @pytest.mark.parametrize(
         "mock_dataset_instance",
-        ["mock_l2g_predictions"],
+        ["mock_colocalisation"],
         indirect=True,
     )
     def test_validate_schema_missing_field(
         self: TestValidateSchema,
-        mock_dataset_instance: L2GPrediction | TargetIndex,
+        mock_dataset_instance: Colocalisation | TargetIndex,
     ) -> None:
-        """Test that validate_schema raises an error if the observed schema is missing a required field, geneId in this case."""
-        with pytest.raises(SchemaValidationError, match="geneId"):
-            mock_dataset_instance.df = mock_dataset_instance.df.drop("geneId")
+        """Test that validate_schema raises an error if the observed schema is missing a required field, leftLocusId in this case."""
+        with pytest.raises(SchemaValidationError, match="leftLocusId"):
+            mock_dataset_instance.df = mock_dataset_instance.df.drop("leftLocusId")
 
     @pytest.mark.parametrize(
-        "mock_dataset_instance",
-        ["mock_l2g_predictions", "mock_target_index"],
-        indirect=True,
+        ("mock_dataset_instance", "field"),
+        [
+            ("mock_colocalisation", "leftLocusId"),
+            ("mock_target_index", "id"),
+        ],
+        indirect=["mock_dataset_instance"],
     )
     def test_validate_schema_duplicated_field(
         self: TestValidateSchema,
-        mock_dataset_instance: L2GPrediction | TargetIndex,
+        mock_dataset_instance: Colocalisation | TargetIndex,
+        field: str,
     ) -> None:
-        """Test that validate_schema raises an error if the observed schema has a duplicated field, geneId in this case."""
-        with pytest.raises(SchemaValidationError, match="geneId"):
+        """Test that validate_schema raises an error if the observed schema has a duplicated field."""
+        with pytest.raises(SchemaValidationError, match=field):
             mock_dataset_instance.df = mock_dataset_instance.df.select(
-                "*", f.lit("A").alias("geneId")
+                "*", f.lit("A").alias(field)
             )
 
     @pytest.mark.parametrize(
-        "mock_dataset_instance",
-        ["mock_l2g_predictions", "mock_target_index"],
-        indirect=True,
+        ("mock_dataset_instance", "field"),
+        [
+            ("mock_colocalisation", "leftLocusId"),
+            ("mock_target_index", "id"),
+        ],
+        indirect=["mock_dataset_instance"],
     )
     def test_validate_schema_different_datatype(
         self: TestValidateSchema,
-        mock_dataset_instance: L2GPrediction | TargetIndex,
+        mock_dataset_instance: Colocalisation | TargetIndex,
+        field: str,
     ) -> None:
         """Test that validate_schema raises an error if any field in the observed schema has a different type than expected."""
-        with pytest.raises(SchemaValidationError, match="geneId"):
+        with pytest.raises(SchemaValidationError, match=field):
             mock_dataset_instance.df = mock_dataset_instance.df.withColumn(
-                "geneId", f.lit(1)
+                field, f.lit(1)
             )
