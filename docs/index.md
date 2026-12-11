@@ -37,7 +37,7 @@ Open Targets Gentropy is a Python package to facilitate the interpretation and a
 #### Key Features:
 
 - **Specialized Datatypes**: Introduces essential genetics datatypes like _StudyLocus_, _LocusToGene_, and _SummaryStatistics_.
-- **Performance-Oriented**: Optimized for large-scale genetic data analysis, including locus-to-gene scoring, fine mapping, and colocalization analysis.
+- **Performance-Oriented**: Optimized for large-scale genetic data analysis, including fine mapping and colocalization analysis.
 - **User-Friendly**: The package is designed to be intuitive, allowing both beginners and experienced researchers to conduct complex genetic with ease.
 
 ## About Open Targets

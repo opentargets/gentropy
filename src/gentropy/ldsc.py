@@ -651,10 +651,13 @@ class HeritabilityEstimateStep:
                 "expected iterable of population structures."
             )
 
+        # There are no LD scores for csa or mid: csa uses eas, and mid uses nfe, the closer of the two.
         pop_map = {
             "afr": "afr",
             "amr": "amr",
+            "csa": "eas",
             "eas": "eas",
+            "mid": "nfe",
             "fin": "fin",
             "nfe": "nfe",
         }

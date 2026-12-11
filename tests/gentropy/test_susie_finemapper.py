@@ -3,17 +3,24 @@
 from __future__ import annotations
 
 from pathlib import Path
+from typing import Any
 from unittest.mock import MagicMock, patch
 
 import numpy as np
 import pandas as pd
 import pytest
+from pyspark.sql import Row
 
 from gentropy.common.session import Session
 from gentropy.dataset.credible_set import (
     CredibleSet,
     CredibleSetVariant,
     CredibleSetVariantQualityCheck,
+)
+from gentropy.dataset.study_index import (
+    StudyAnalysisFlag,
+    StudyIndex,
+    StudyQualityCheck,
 )
 from gentropy.dataset.study_locus import StudyLocusQualityCheck
 from gentropy.susie_finemapper import SusieFineMapperStep
@@ -243,6 +250,7 @@ class TestSusieFineMapperStep:
             "imputed_r2_threshold",
             "ld_score_threshold",
             "ld_min_r2",
+            "ignore_qc",
         ]
 
         for param in expected_params:
@@ -268,6 +276,7 @@ class TestSusieFineMapperStep:
         assert sig.parameters["imputed_r2_threshold"].default == 0.9
         assert sig.parameters["ld_score_threshold"].default == 5
         assert sig.parameters["ld_min_r2"].default == 0.8
+        assert sig.parameters["ignore_qc"].default is False
 
     @pytest.mark.parametrize(
         "region,study_id",
@@ -433,5 +442,141 @@ class TestSusieInfToCredibleSets:
         }
         assert (
             self._credible_sets(session, lead_pval_threshold=1, with_marginals=False)
+            is None
+        )
+
+
+class _PassedStudyGate(Exception):
+    """Raised by a patched step once the study has passed the study constraints."""
+
+
+class TestStudyConstraints:
+    """The step fine-maps only studies that pass the study constraints, unless ignore_qc is set."""
+
+    PASSING_STUDY: dict[str, Any] = {
+        "studyId": "S1",
+        "projectId": "P1",
+        "studyType": "gwas",
+        "nSamples": 10_000,
+        "hasSumstats": True,
+        "qualityControls": [],
+        "analysisFlags": None,
+        "ldPopulationStructure": [("nfe", 0.97), ("afr", 0.03)],
+    }
+
+    STUDY_SCHEMA = (
+        "studyId string, projectId string, studyType string, nSamples int, "
+        "hasSumstats boolean, qualityControls array<string>, analysisFlags array<string>, "
+        "ldPopulationStructure array<struct<ldPopulation: string, relativeSampleSize: double>>"
+    )
+
+    LOCUS_ROW = {
+        "studyId": "S1",
+        "chromosome": "1",
+        "locusStart": 1_000,
+        "locusEnd": 2_000,
+    }
+
+    def _run(
+        self,
+        session: Session,
+        tmp_path: Path,
+        ignore_qc: bool = False,
+        **study: Any,
+    ) -> str | None:
+        """Run the step's per-locus function on one study up to the study gate.
+
+        Args:
+            session (Session): Session object.
+            tmp_path (Path): Directory for the log.
+            ignore_qc (bool): Whether to fine-map regardless of the study constraints.
+            **study (Any): Study index fields that differ from the passing study.
+
+        Returns:
+            str | None: The error message logged for the study, or None when it passed the gate.
+        """
+        row = {**self.PASSING_STUDY, **study}
+        study_index = StudyIndex(
+            _df=session.spark.createDataFrame([tuple(row.values())], self.STUDY_SCHEMA)
+        )
+        log_output = str(tmp_path / "locus.log")
+        with patch("gentropy.susie_finemapper.AnnotatedStudyLocus") as locus:
+            locus.get_schema.side_effect = _PassedStudyGate
+            try:
+                result = (
+                    SusieFineMapperStep.susie_finemapper_one_sl_row_gathered_boundaries(
+                        session=session,
+                        study_locus_row=Row(**self.LOCUS_ROW),
+                        study_index=study_index,
+                        ld_matrix_paths={},
+                        log_output=log_output,
+                        ignore_qc=ignore_qc,
+                    )
+                )
+            except _PassedStudyGate:
+                return None
+        assert result is None
+        return pd.read_csv(log_output, sep="\t").loc[0, "error"]
+
+    def test_passing_study(self, session: Session, tmp_path: Path) -> None:
+        """A GWAS of one allowed ancestry, with summary statistics and clean QC, is fine-mapped."""
+        assert self._run(session, tmp_path) is None
+
+    @pytest.mark.parametrize("population", ["nfe", "csa", "afr"])
+    def test_allowed_population(
+        self, session: Session, tmp_path: Path, population: str
+    ) -> None:
+        """Studies of nfe, csa or afr major ancestry are fine-mapped."""
+        assert (
+            self._run(session, tmp_path, ldPopulationStructure=[(population, 1.0)])
+            is None
+        )
+
+    def test_pqtl_study(self, session: Session, tmp_path: Path) -> None:
+        """Studies of pQTLs are fine-mapped, as GWAS are."""
+        assert self._run(session, tmp_path, studyType="pqtl") is None
+
+    @pytest.mark.parametrize(
+        ("study", "failed"),
+        [
+            ({"studyType": "eqtl"}, "isAllowedStudyType"),
+            ({"hasSumstats": False}, "hasSumstats"),
+            (
+                {"qualityControls": [StudyQualityCheck.FAILED_PZ_CHECK.value]},
+                "passSumstatQC",
+            ),
+            ({"qualityControls": None}, "passSumstatQC"),
+            (
+                {"analysisFlags": [StudyAnalysisFlag.CASE_CASE_STUDY.value]},
+                "hasAllowedAnalysisFlags",
+            ),
+            ({"ldPopulationStructure": [("fin", 1.0)]}, "hasAllowedMajorAncestry"),
+            ({"ldPopulationStructure": [("eas", 1.0)]}, "hasAllowedMajorAncestry"),
+            (
+                {"ldPopulationStructure": [("nfe", 0.9), ("afr", 0.1)]},
+                "hasAllowedMajorAncestry",
+            ),
+            ({"ldPopulationStructure": None}, "hasAllowedMajorAncestry"),
+        ],
+    )
+    def test_failing_study(
+        self, session: Session, tmp_path: Path, study: dict[str, Any], failed: str
+    ) -> None:
+        """A study failing a constraint is not fine-mapped and the log names the constraint."""
+        assert (
+            self._run(session, tmp_path, **study)
+            == f"Study fails the constraints: {failed}"
+        )
+
+    def test_ignore_qc(self, session: Session, tmp_path: Path) -> None:
+        """ignore_qc fine-maps a study that fails the constraints."""
+        assert (
+            self._run(
+                session,
+                tmp_path,
+                ignore_qc=True,
+                studyType="eqtl",
+                ldPopulationStructure=[("fin", 1.0)],
+            )
             is None
         )
