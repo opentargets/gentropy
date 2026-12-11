@@ -76,7 +76,7 @@ posterior mass are recorded, and the plot is saved.
 - Credible sets from SuSiE and PICS on the same study are one study at two stages: one study
   index row, two credible set datasets.
 - `CredibleSet.id` hashes the locus bounds and the method, so it changes between stages. Join
-  across stages on `studyId` and `variantId`.
+  across stages on `studyId` and `leadVariantId`.
 
 **Done when** the three datasets are written under the prefix, keys are unique, and every credible
 set has a study and members.
@@ -97,8 +97,12 @@ inputs each step needs into it.
   - `colocalisation`: the new credible sets plus the release credible sets that share a tag
     variant with them. Coloc of a pair uses only the two sets, so this is exact. Keep only pairs
     with the new study; check no release-vs-release pair is left.
-  - L2G feature matrix (gentropy `locus_to_gene_feature_matrix` until pipeline #475 merges,
-    then pts) on the new credible sets, with the release's other inputs.
+  - L2G feature matrix: pts once pipeline #475 merges. Until then gentropy's
+    `locus_to_gene_feature_matrix`, which #1367 removed from `dev`: run it from a commit before
+    #1367 (`7262ee45`). Give it the release credible sets plus the new ones, not the new ones
+    alone: the colocalisation features find each QTL partner's gene in that input, so without
+    the release sets every colocalisation feature is null. Keep only the new study's rows of
+    the matrix.
   - `l2g_predict` with the release's trained model. Not checked: where a release run keeps the
     model. Look under `gs://open-targets-pipeline-runs/<run>/`.
 - Use the features list from `pts/config.yaml` (`features_list`) of the pts version that made

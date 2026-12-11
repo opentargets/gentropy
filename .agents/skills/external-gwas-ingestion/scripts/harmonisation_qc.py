@@ -23,7 +23,8 @@ from pyspark.sql import DataFrame, SparkSession
 
 # gnomAD v4.1 in gentropy's variant index schema, requester pays.
 GNOMAD_VARIANT_INDEX = "gs://gnomad_data_2/v4.1/variant_index"
-# gnomAD v2.1.1 LD index, partitioned by chromosome, requester pays.
+# gnomAD v2.1.1 LD index, partitioned by chromosome, requester pays. Used for QC only: it is not
+# the LD index gentropy now builds for clumping and PICS (Pan-UKBB and FinnGen R12, #1356).
 GNOMAD_LD_INDEX = "gs://gnomad_data_2/v2.1.1/ld_index"
 # Reference frequencies where `p` and `1 - p` are too close to tell a mirror apart.
 MIRROR_TEST_EXCLUDED_AF = (0.35, 0.65)
@@ -66,7 +67,8 @@ def read_gnomad_variants(
         )
         condition = clause if condition is None else condition | clause
     variants = spark.read.parquet(GNOMAD_VARIANT_INDEX).select(*columns)
-    return variants if condition is None else variants.filter(condition)
+    # No positions means no variants, not the whole index.
+    return variants.limit(0) if condition is None else variants.filter(condition)
 
 
 def read_gnomad_ld(spark: SparkSession, chromosomes: Iterable[str]) -> DataFrame:

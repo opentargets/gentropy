@@ -11,17 +11,17 @@ The release is built in [opentargets/pipeline](https://github.com/opentargets/pi
 parquet and owns everything downstream of them.
 
 - **gentropy owns** datasource ingestion, summary statistics harmonisation and QC, clumping,
-  fine-mapping (SuSiE, PICS), the gnomAD variant and LD indexes, and the dataset classes and
-  schemas (`src/gentropy/assets/schemas/`). Staging DAGs in
+  fine-mapping (SuSiE, PICS), the gnomAD variant index, the LD index (Pan-UKBB and FinnGen R12),
+  and the dataset classes and schemas (`src/gentropy/assets/schemas/`). Staging DAGs in
   `pipeline/orchestration/src/orchestration/dags/<dag_id>/` run these steps, each pinned to a
   gentropy ref (`gentropy_ref` in the DAG's `config.yaml`).
 - **pts owns** study and credible set validation and QC flags, the variant index (it runs VEP),
   credible set annotation, colocalisation, the biosample index, L2G training, prediction,
   split, SHAP, evidence and associations.
-- **L2G is moving out.** The unified pipeline still calls three gentropy steps:
-  `locus_to_gene_feature_matrix`, `effector_gene_list` and `training_set`. pts ports of all
-  three, and the removal of the L2G layer from gentropy (#1367), are open. Do not build new L2G
-  work on gentropy; it belongs in pts.
+- **L2G has moved out.** #1367 removed the L2G steps and layer from gentropy. pts builds the
+  effector gene list and training set; until pipeline #475 merges, the feature matrix still
+  runs from a gentropy ref before #1367. Do not build new L2G work on gentropy; it belongs in
+  pts.
 
 A step pts already owns is not run from gentropy any more, even if its class is still here:
 check `pts/config.yaml` before relying on one. A change to a schema that pts reads

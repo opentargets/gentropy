@@ -10,8 +10,14 @@ exec > >(tee -a "${W}/logs/run.log") 2>&1
 echo "start $(date -Is)"
 
 finish() {
-    gcloud storage cp -r "${W}/logs" "${PREFIX}/vm/"
-    echo "$1" | gcloud storage cp - "${PREFIX}/vm/$1"
+    # Keep the VM if an upload fails, so the logs are not lost: --max-run-duration deletes it.
+    local uploaded=1
+    gcloud storage cp -r "${W}/logs" "${PREFIX}/vm/" || uploaded=0
+    echo "$1" | gcloud storage cp - "${PREFIX}/vm/$1" || uploaded=0
+    if [[ ${uploaded} -eq 0 ]]; then
+        echo "upload failed; leaving the VM to --max-run-duration"
+        exit 1
+    fi
     NAME=$(curl -s -H "Metadata-Flavor: Google" "${META}/name")
     ZONE=$(curl -s -H "Metadata-Flavor: Google" "${META}/zone" | awk -F/ '{print $NF}')
     gcloud compute instances delete "${NAME}" --zone "${ZONE}" --quiet

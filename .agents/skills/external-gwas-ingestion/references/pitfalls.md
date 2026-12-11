@@ -43,7 +43,7 @@ an excluding flag. On the first run this lost every PICS credible set.
 
 Clumping, PICS and `CredibleSet.from_members` each hash their own key, and the credible set key
 includes the method and locus bounds. A join across stages on the key returns nulls without an
-error. Join on `studyId` and `variantId`.
+error. Join on `studyId` and `leadVariantId`.
 
 ### Counts of credible sets are not counts of signals
 
