@@ -69,9 +69,6 @@ if TYPE_CHECKING:
     from pyspark.sql import DataFrame
     from pyspark.sql.types import StructType
 
-    from gentropy.dataset.l2g_feature_matrix import L2GFeatureMatrix
-    from gentropy.method.l2g.feature_factory import L2GFeatureInputLoader
-
 
 class CredibleSetVariantQualityCheck(Enum):
     """How the inputs of a credible set variant were chosen.
@@ -403,30 +400,3 @@ class CredibleSetLocus(Dataset):
             StructType: schema for the CredibleSetLocus dataset.
         """
         return parse_spark_schema("credible_set_locus.json")
-
-    def build_feature_matrix(
-        self: CredibleSetLocus,
-        features_list: list[str],
-        features_input_loader: L2GFeatureInputLoader,
-        append_null_features: bool = False,
-    ) -> L2GFeatureMatrix:
-        """Returns the feature matrix for the credible sets.
-
-        Args:
-            features_list (list[str]): List of features to include in the feature matrix.
-            features_input_loader (L2GFeatureInputLoader): Feature input loader to use.
-            append_null_features (bool): If True, appends null features to the feature matrix. Default is False. Usefull with small datasets that may have all null features, that are anyway required by the model.
-
-        Returns:
-            L2GFeatureMatrix: Feature matrix for these credible sets.
-        """
-        from gentropy.dataset.l2g_feature_matrix import L2GFeatureMatrix
-
-        feature_matrix = L2GFeatureMatrix.from_features_list(
-            self,
-            features_list,
-            features_input_loader,
-        )
-        if append_null_features:
-            feature_matrix = feature_matrix.append_null_features(features_list)
-        return feature_matrix.fill_na()

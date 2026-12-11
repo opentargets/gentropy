@@ -36,10 +36,6 @@ This section contains information about the data source harmonisation tools avai
 2. [FinnGen](finngen/_finngen.md) R12 LD matrix, for the LD index of the Finnish population
 3. [GnomAD](gnomad/_gnomad.md) v2.1.1 LD matrices, for fine-mapping
 
-## Locus-to-gene gold standard
-
-1. [Open Targets training set](open_targets/l2g_gold_standard.md)
-
 ## Gene annotation
 
 1. [Open Targets Platform Target Dataset](open_targets/_open_targets.md) (derived from Ensembl)
