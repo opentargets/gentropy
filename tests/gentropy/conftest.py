@@ -12,19 +12,13 @@ import pandas as pd
 import pytest
 from pyspark.sql import DataFrame, SparkSession
 
-from gentropy.common.genomic_region import LiftOverSpark
 from gentropy.common.session import Session
 from gentropy.dataset.biosample_index import BiosampleIndex
 from gentropy.dataset.colocalisation import Colocalisation
 from gentropy.dataset.credible_set import CredibleSet, CredibleSetLocus
 from gentropy.dataset.intervals import Intervals
-from gentropy.dataset.l2g_feature_matrix import L2GFeatureMatrix
-from gentropy.dataset.l2g_gold_standard import L2GGoldStandard
-from gentropy.dataset.l2g_prediction import L2GPrediction
 from gentropy.dataset.ld_index import LDIndex
 from gentropy.dataset.locus_overlap import LocusOverlap
-from gentropy.dataset.pathway_enrichment import PathwayEnrichment
-from gentropy.dataset.pathway_index import PathwayIndex
 from gentropy.dataset.study_index import StudyIndex
 from gentropy.dataset.study_locus import StudyLocus
 from gentropy.dataset.summary_statistics import SummaryStatistics
@@ -377,75 +371,6 @@ def mock_intervals(spark: SparkSession) -> Intervals:
 
 
 @pytest.fixture()
-def mock_pathway_index(spark: SparkSession) -> PathwayIndex:
-    """Mock pathway index dataset.
-
-    Three gene sets over three genes: gene1 sits in two of them, gene2 in two, gene3 in one.
-    The gene identifiers are already resolved, as they are in an ingested index, and pathway3
-    is one whose source identifier did not resolve.
-    """
-    return PathwayIndex(
-        _df=spark.createDataFrame(
-            [
-                (
-                    "pathway1 [Reactome]",
-                    "R-HSA-1",
-                    "R-HSA-1",
-                    "Reactome",
-                    ["GENE1", "GENE2"],
-                    ["gene1", "gene2"],
-                ),
-                (
-                    "pathway2 [GO BP]",
-                    "GO:0000002",
-                    "GO:0000002",
-                    "GO BP",
-                    ["GENE1", "GENE3"],
-                    ["gene1", "gene3"],
-                ),
-                (
-                    "pathway3 [GO BP]",
-                    "GO:0000003",
-                    None,
-                    "GO BP",
-                    ["GENE2"],
-                    ["gene2"],
-                ),
-            ],
-            PathwayIndex.get_schema(),
-        ),
-        _schema=PathwayIndex.get_schema(),
-    )
-
-
-@pytest.fixture()
-def mock_pathway_enrichment(spark: SparkSession) -> PathwayEnrichment:
-    """Mock disease-pathway enrichment dataset.
-
-    `disease1` is enriched for pathway1 only, `disease2` for pathway2 only, and `disease3` has
-    no adjusted p-value at all, the way whole diseases can come out of a gene set enrichment
-    run.
-    """
-    return PathwayEnrichment(
-        _df=spark.createDataFrame(
-            [
-                ("disease1", "pathway1 [Reactome]", "Reactome", 2.1, 0.0001, 0.001),
-                ("disease1", "pathway2 [GO BP]", "GO BP", 1.1, 0.3, 0.6),
-                ("disease1", "pathway3 [GO BP]", "GO BP", 1.0, 0.7, 0.9),
-                ("disease2", "pathway1 [Reactome]", "Reactome", 1.0, 0.8, 0.9),
-                ("disease2", "pathway2 [GO BP]", "GO BP", 2.4, 0.0002, 0.002),
-                ("disease2", "pathway3 [GO BP]", "GO BP", 1.2, 0.4, 0.7),
-                ("disease3", "pathway1 [Reactome]", "Reactome", 2.0, 0.001, None),
-                ("disease3", "pathway2 [GO BP]", "GO BP", 1.3, 0.02, None),
-                ("disease3", "pathway3 [GO BP]", "GO BP", 1.0, 0.5, None),
-            ],
-            PathwayEnrichment.get_schema(),
-        ),
-        _schema=PathwayEnrichment.get_schema(),
-    )
-
-
-@pytest.fixture()
 def mock_variant_index(spark: SparkSession) -> VariantIndex:
     """Mock variant index."""
     vi_schema = VariantIndex.get_schema()
@@ -601,10 +526,8 @@ def mock_ld_index(spark: SparkSession) -> LDIndex:
             "variantId",
             expr="cast(id as string)",
         )
-        .withColumnSpec(
-            "ldSet",
-            expr="array(named_struct('tagVariantId', cast(rand() as string), 'rValues', array(named_struct('population', cast(rand() as string), 'r', cast(rand() as double)))))",
-        )
+        .withColumnSpec("tagVariantId", expr="cast(rand() as string)")
+        .withColumnSpec("r", expr="rand()")
     )
 
     return LDIndex(_df=data_spec.build(), _schema=ld_schema)
@@ -796,134 +719,6 @@ def mock_biosample_index(spark: SparkSession) -> BiosampleIndex:
     )
 
     return BiosampleIndex(_df=data_spec.build(), _schema=bi_schema)
-
-
-@pytest.fixture()
-def liftover_chain_37_to_38(spark: SparkSession) -> LiftOverSpark:
-    """Sample liftover chain file."""
-    return LiftOverSpark("tests/gentropy/data_samples/grch37_to_grch38.over.chain")
-
-
-@pytest.fixture()
-def sample_l2g_gold_standard(spark: SparkSession) -> DataFrame:
-    """Sample L2G gold standard curation."""
-    return spark.read.json(
-        "tests/gentropy/data_samples/l2g_gold_standard_curation_sample.json.gz",
-    )
-
-
-@pytest.fixture()
-def sample_otp_interactions(spark: SparkSession) -> DataFrame:
-    """Sample OTP gene-gene interactions dataset."""
-    return spark.read.parquet(
-        "tests/gentropy/data_samples/otp_interactions_sample.parquet",
-    )
-
-
-@pytest.fixture()
-def mock_l2g_feature_matrix(spark: SparkSession) -> L2GFeatureMatrix:
-    """Mock l2g feature matrix dataset with balanced classes and sufficient samples for splitting.
-
-    The dataset is designed to ensure that when split using hierarchical_split:
-    - Each split will have both positive and negative examples
-    - There are enough unique genes and loci to allow for proper splitting
-    - The data structure matches what's expected by the hierarchical_split method
-    """
-    # Create a more robust test dataset with:
-    # - 4 unique traits
-    # - 8 unique genes (4 for each class)
-    # - 12 unique study loci (6 for each class)
-    # - Balanced positive/negative samples
-    return L2GFeatureMatrix(
-        _df=spark.createDataFrame(
-            [
-                # Positive class samples
-                # Each positive gene is unique to ensure clean splitting
-                ("loc1", "gene1", "trait1", 100.0, None, "positive"),
-                ("loc2", "gene2", "trait1", 200.0, 20.0, "positive"),
-                ("loc3", "gene3", "trait2", 300.0, 30.0, "positive"),
-                ("loc4", "gene4", "trait2", 400.0, 40.0, "positive"),
-                # Additional positive samples with same genes but different loci
-                ("loc5", "gene1", "trait3", 150.0, 15.0, "positive"),
-                ("loc6", "gene2", "trait4", 250.0, 25.0, "positive"),
-                # Negative class samples
-                # These share credibleSetId with positive samples to test proper negative propagation
-                ("loc1", "gene5", "trait1", 500.0, 50.0, "negative"),
-                ("loc2", "gene6", "trait1", 600.0, 60.0, "negative"),
-                ("loc3", "gene7", "trait2", 700.0, 70.0, "negative"),
-                ("loc4", "gene8", "trait2", 800.0, 80.0, "negative"),
-                # Additional negative samples with unique loci
-                ("loc7", "gene5", "trait3", 550.0, 55.0, "negative"),
-                ("loc8", "gene6", "trait4", 650.0, 65.0, "negative"),
-                # More samples to ensure each class has enough for splitting
-                ("loc9", "gene3", "trait3", 350.0, 35.0, "positive"),
-                ("loc10", "gene4", "trait4", 450.0, 45.0, "positive"),
-                ("loc9", "gene7", "trait3", 750.0, 75.0, "negative"),
-                ("loc10", "gene8", "trait4", 850.0, 85.0, "negative"),
-            ],
-            "credibleSetId STRING, geneId STRING, traitFromSourceMappedId STRING, distanceTssMean FLOAT, distanceSentinelTssMinimum FLOAT, goldStandardSet STRING",
-        ),
-        with_gold_standard=True,
-    )
-
-
-@pytest.fixture()
-def mock_l2g_gold_standard(spark: SparkSession) -> L2GGoldStandard:
-    """Mock l2g gold standard dataset."""
-    schema = L2GGoldStandard.get_schema()
-    data_spec = (
-        dg.DataGenerator(
-            spark, rows=400, partitions=4, randomSeedMethod="hash_fieldname"
-        )
-        .withSchema(schema)
-        .withColumnSpec(
-            "credibleSetId",
-            expr="cast(id as string)",
-        )
-        .withColumnSpec(
-            "variantId",
-            expr="cast(id as string)",
-        )
-        .withColumnSpec(
-            "geneId",
-            expr="cast(id as string)",
-        )
-        .withColumnSpec(
-            "traitFromSourceMappedId",
-            expr="cast(id as string)",
-        )
-        .withColumnSpec(
-            "goldStandardSet",
-            values=[
-                L2GGoldStandard.GS_NEGATIVE_LABEL,
-                L2GGoldStandard.GS_POSITIVE_LABEL,
-            ],
-        )
-    )
-
-    return L2GGoldStandard(_df=data_spec.build(), _schema=schema)
-
-
-@pytest.fixture()
-def mock_l2g_predictions(spark: SparkSession) -> L2GPrediction:
-    """Mock l2g predictions dataset."""
-    schema = L2GPrediction.get_schema()
-    data_spec = (
-        dg.DataGenerator(
-            spark, rows=400, partitions=4, randomSeedMethod="hash_fieldname"
-        )
-        .withSchema(schema)
-        .withColumnSpec(
-            "credibleSetId",
-            expr="cast(id as string)",
-        )
-        .withColumnSpec(
-            "geneId",
-            expr="cast(id as string)",
-        )
-    )
-
-    return L2GPrediction(_df=data_spec.build(), _schema=schema)
 
 
 @pytest.fixture()

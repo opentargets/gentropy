@@ -116,17 +116,6 @@ class deCODESummaryStatisticsQCConfig(StepConfig):
 
 
 @dataclass
-class BiosampleIndexConfig(StepConfig):
-    """Biosample index step configuration."""
-
-    cell_ontology_input_path: str = MISSING
-    uberon_input_path: str = MISSING
-    efo_input_path: str = MISSING
-    biosample_index_path: str = MISSING
-    _target_: str = "gentropy.biosample_index.BiosampleIndexStep"
-
-
-@dataclass
 class GWASCatalogStudyCurationConfig(StepConfig):
     """GWAS Catalog study curation step configuration."""
 
@@ -271,6 +260,64 @@ class FinngenMultiomeIngestionConfig(StepConfig):
 
 
 @dataclass
+class EqtlGenIngestionConfig(StepConfig):
+    """eQTLGen single-cell eQTL and co-eQTL ingestion step configuration."""
+
+    # `single_cell_eqtl` or `coeqtl`:
+    dataset: str = MISSING
+    finemapping_files: str = MISSING
+    study_index_output_path: str = MISSING
+    credible_set_output_path: str = MISSING
+    credible_set_variant_output_path: str = MISSING
+    # Needed for the co-eQTLs only, to map their gene symbols:
+    target_index_path: str | None = None
+    # The filters of the eQTLGen release 260326: pValueExponent <= -3 and a log10 Bayes factor
+    # of at least log10(e^2) = 2 / ln(10).
+    lead_pvalue_threshold: float = 1e-2
+    min_credible_set_log10_bayes_factor: float = 0.8685889638065036
+    _target_: str = "gentropy.eqtlgen_ingestion.EqtlGenIngestionStep"
+
+
+@dataclass
+class SleMapIngestionConfig(StepConfig):
+    """SLE-map single-cell eQTL ingestion step configuration."""
+
+    memberships_path: str = MISSING
+    components_path: str = MISSING
+    diagnostics_path: str = MISSING
+    donor_counts_path: str = MISSING
+    study_index_output_path: str = MISSING
+    credible_set_output_path: str = MISSING
+    credible_set_variant_output_path: str = MISSING
+    # As for the FinnGen multiome ingestion; None keeps every credible set:
+    purity_min_r2_threshold: float | None = 0.25
+    # As in the earlier SLE-map release; None keeps every credible set:
+    lead_pvalue_threshold: float | None = 1e-3
+    _target_: str = "gentropy.sle_map_ingestion.SleMapIngestionStep"
+
+
+@dataclass
+class PanUKBBLDAlignmentConfig(StepConfig):
+    """Pan-UKBB LD variant alignment step configuration."""
+
+    session: Any = field(
+        default_factory=lambda: {
+            "start_hail": True,
+        }
+    )
+    variant_index_path: str = MISSING
+    aligned_variant_table_template: str = MISSING
+    # Pan-UKBB's public bucket, which holds all six populations (see PanUKBBLDAlignmentStep).
+    variant_table_template: str = (
+        "s3a://pan-ukb-us-east-1/ld_release/UKBB.{POP}.ldadj.variant.b38.ht"
+    )
+    populations: list[str] = field(
+        default_factory=lambda: ["AFR", "AMR", "CSA", "EAS", "EUR", "MID"]
+    )
+    _target_: str = "gentropy.ld_index.PanUKBBLDAlignmentStep"
+
+
+@dataclass
 class LDIndexConfig(StepConfig):
     """LD index step configuration."""
 
@@ -280,23 +327,21 @@ class LDIndexConfig(StepConfig):
         }
     )
     ld_index_out: str = MISSING
+    pan_ukbb_aligned_variant_table_template: str = MISSING
+    pan_ukbb_populations: list[str] = field(
+        default_factory=lambda: ["AFR", "AMR", "CSA", "EAS", "EUR", "MID"]
+    )
+    # Pan-UKBB's public bucket, which holds all six populations (see LDIndexStep).
+    pan_ukbb_bm_template: str = "s3a://pan-ukb-us-east-1/ld_release/UKBB.{POP}.ldadj.bm"
+    # Blocks per Spark task: with one, the driver cannot dispatch tasks fast enough.
+    pan_ukbb_blocks_per_task: int = 16
+    finngen_ld_matrix_path: str | None = (
+        "gs://finngen-public-data-r12/ld_matrix/finngen_r12_chr*_ld.tsv.gz"
+    )
     min_r2: float = 0.5
-    ld_matrix_template: str = "gs://gcp-public-data--gnomad/release/2.1.1/ld/gnomad.genomes.r2.1.1.{POP}.common.adj.ld.bm"
-    ld_index_raw_template: str = "gs://gcp-public-data--gnomad/release/2.1.1/ld/gnomad.genomes.r2.1.1.{POP}.common.ld.variant_indices.ht"
-    liftover_ht_path: str = "gs://gcp-public-data--gnomad/release/2.1.1/liftover_grch38/ht/genomes/gnomad.genomes.r2.1.1.sites.liftover_grch38.ht"
-    grch37_to_grch38_chain_path: str = (
-        "gs://hail-common/references/grch37_to_grch38.over.chain.gz"
-    )
-    ld_populations: list[str] = field(
-        default_factory=lambda: [
-            "afr",  # African-American
-            "amr",  # American Admixed/Latino
-            "eas",  # East Asian
-            "fin",  # Finnish
-            "nfe",  # Non-Finnish European
-        ]
-    )
-    _target_: str = "gentropy.gnomad_ingestion.LDIndexStep"
+    # None builds every chromosome; a list, such as ["22"], builds only those.
+    chromosomes: list[str] | None = None
+    _target_: str = "gentropy.ld_index.LDIndexStep"
 
 
 @dataclass
@@ -308,207 +353,6 @@ class LDBasedClumpingConfig(StepConfig):
     ld_index_path: str = MISSING
     clumped_study_locus_output_path: str = MISSING
     _target_: str = "gentropy.ld_based_clumping.LDBasedClumpingStep"
-
-
-_L2G_FEATURES_LIST: list[str] = [
-    # max CLPP for each (study, locus, gene) aggregating over a specific qtl type
-    "eQtlColocClppMaximum",
-    "pQtlColocClppMaximum",
-    "sQtlColocClppMaximum",
-    # max H4 for each (study, locus, gene) aggregating over a specific qtl type
-    "eQtlColocH4Maximum",
-    "pQtlColocH4Maximum",
-    "sQtlColocH4Maximum",
-    # max CLPP for each (study, locus, gene) aggregating over a specific qtl type and in relation with the mean in the vicinity
-    "eQtlColocClppMaximumNeighbourhood",
-    "pQtlColocClppMaximumNeighbourhood",
-    "sQtlColocClppMaximumNeighbourhood",
-    # max H4 for each (study, locus, gene) aggregating over a specific qtl type and in relation with the mean in the vicinity
-    "eQtlColocH4MaximumNeighbourhood",
-    "pQtlColocH4MaximumNeighbourhood",
-    "sQtlColocH4MaximumNeighbourhood",
-    # distance to gene footprint
-    "distanceSentinelFootprint",
-    "distanceSentinelFootprintNeighbourhood",
-    "distanceFootprintMean",
-    "distanceFootprintMeanNeighbourhood",
-    # distance to gene tss
-    "distanceTssMean",
-    "distanceTssMeanNeighbourhood",
-    "distanceSentinelTss",
-    "distanceSentinelTssNeighbourhood",
-    # vep
-    "vepMaximum",
-    "vepMaximumNeighbourhood",
-    "vepMean",
-    "vepMeanNeighbourhood",
-    # intervals
-    "e2gMean",
-    "e2gMeanNeighbourhood",
-    # other
-    "geneCount500kb",
-    "proteinGeneCount500kb",
-    "credibleSetConfidence",
-    # trans-pQTL colocalisation via protein-protein interactions
-    "transPQtlColocH4Maximum",
-    "transPQtlColocH4MaximumNeighbourhood",
-]
-
-_L2G_HYPERPARAMETERS: dict[str, Any] = {
-    "n_estimators": 300,
-    "max_depth": 5,
-    "reg_alpha": 1,  # L1 regularization
-    "reg_lambda": 1.0,  # L2 regularization
-    "subsample": 0.8,
-    "colsample_bytree": 0.8,
-    "eta": 0.05,
-    "min_child_weight": 10,
-    "scale_pos_weight": 0.8,
-    "gamma": 0,  # min loss reduction to make a split
-    "max_delta_step": 1,  # stabilises updates for imbalanced data
-}
-
-
-@dataclass
-class LocusToGeneConfig(StepConfig):
-    """Locus to gene step configuration."""
-
-    run_mode: str = MISSING
-    credible_set_path: str | None = None
-    feature_matrix_path: str | None = None
-    predictions_path: str | None = None
-    l2g_threshold: float = 0.05
-    model_path: str = "opentargets/locus_to_gene"
-    features_list: list[str] = field(default_factory=lambda: list(_L2G_FEATURES_LIST))
-    hyperparameters: dict[str, Any] = field(
-        default_factory=lambda: dict(_L2G_HYPERPARAMETERS)
-    )
-    wandb_run_name: str | None = None
-    hf_hub_repo_id: str = "locus_to_gene"
-    hf_model_commit_message: str = "chore: update model"
-    hf_model_version: str | None = None  # Latest commit is picked when provided None
-    download_from_hub: bool = True
-    train_on_full_dataset: bool = False
-    explain_predictions: bool = False
-    wandb_credentials_path: str | None = None
-    hf_credentials_path: str | None = None
-    train_parquet_path: str | None = None
-    test_parquet_path: str | None = None
-    _target_: str = "gentropy.l2g.LocusToGeneStep"
-
-
-@dataclass
-class LocusToGeneTrainTestSplitConfig(StepConfig):
-    """Configuration for the train/test split step that precedes L2G training."""
-
-    credible_set_path: str = MISSING
-    feature_matrix_path: str = MISSING
-    gold_standard_curation_path: str = MISSING
-    train_parquet_path: str = MISSING
-    test_parquet_path: str = MISSING
-    test_size: float = 0.15
-    credible_set_variant_path: str | None = None
-    variant_index_path: str | None = None
-    gene_interactions_path: str | None = None
-    predefined_test_parquet_path: str | None = None
-    split_stats_path: str | None = None
-    features_list: list[str] = field(default_factory=lambda: list(_L2G_FEATURES_LIST))
-    _target_: str = "gentropy.l2g.LocusToGeneTrainTestSplitStep"
-
-
-@dataclass
-class LocusToGeneModelTuningConfig(StepConfig):
-    """Configuration for the L2G cross-validation step."""
-
-    train_feature_matrix_path: str = MISSING
-    test_feature_matrix_path: str = MISSING
-    features_list: Any = field(
-        default_factory=lambda: _L2G_FEATURES_LIST
-    )  # list[str] — Any avoids OmegaConf default_factory bug
-    hyperparameters: Any = field(
-        default_factory=lambda: _L2G_HYPERPARAMETERS
-    )  # dict[str, Any] — Any avoids OmegaConf default_factory bug
-    n_splits: int = 5
-    hyperparameter_grid: Any = (
-        None  # dict[str, Any] | None — Any avoids OmegaConf Optional[Dict] merge bug
-    )
-    cv_results_dir: str | None = None
-    holdout_only: bool = False
-    _target_: str = "gentropy.l2g.LocusToGeneModelTuningStep"
-
-
-@dataclass
-class LocusToGeneFeatureMatrixConfig(StepConfig):
-    """Locus to gene feature matrix step configuration."""
-
-    session: Any = field(
-        default_factory=lambda: {
-            "extended_spark_conf": {
-                "spark.driver.memory": "48g",
-                "spark.executor.memory": "48g",
-                "spark.sql.shuffle.partitions": "800",
-            }
-        }
-    )
-    credible_set_path: str = MISSING
-    credible_set_variant_path: str = MISSING
-    variant_index_path: str | None = None
-    colocalisation_path: str | None = None
-    study_index_path: str | None = None
-    target_index_path: str | None = None
-    intervals_path: str | None = None
-    gene_interactions_path: str | None = None
-    pathway_index_path: str | None = None
-    pathway_enrichment_path: str | None = None
-    feature_matrix_path: str = MISSING
-    features_list: list[str] = field(
-        default_factory=lambda: [
-            # max CLPP for each (study, locus, gene) aggregating over a specific qtl type
-            "eQtlColocClppMaximum",
-            "pQtlColocClppMaximum",
-            "sQtlColocClppMaximum",
-            # max H4 for each (study, locus, gene) aggregating over a specific qtl type
-            "eQtlColocH4Maximum",
-            "pQtlColocH4Maximum",
-            "sQtlColocH4Maximum",
-            # max CLPP for each (study, locus, gene) aggregating over a specific qtl type and in relation with the mean in the vicinity
-            "eQtlColocClppMaximumNeighbourhood",
-            "pQtlColocClppMaximumNeighbourhood",
-            "sQtlColocClppMaximumNeighbourhood",
-            # max H4 for each (study, locus, gene) aggregating over a specific qtl type and in relation with the mean in the vicinity
-            "eQtlColocH4MaximumNeighbourhood",
-            "pQtlColocH4MaximumNeighbourhood",
-            "sQtlColocH4MaximumNeighbourhood",
-            # distance to gene footprint
-            "distanceSentinelFootprint",
-            "distanceSentinelFootprintNeighbourhood",
-            "distanceFootprintMean",
-            "distanceFootprintMeanNeighbourhood",
-            # distance to gene tss
-            "distanceTssMean",
-            "distanceTssMeanNeighbourhood",
-            "distanceSentinelTss",
-            "distanceSentinelTssNeighbourhood",
-            # vep
-            "vepMaximum",
-            "vepMaximumNeighbourhood",
-            "vepMean",
-            "vepMeanNeighbourhood",
-            # intervals
-            "e2gMean",
-            "e2gMeanNeighbourhood",
-            # other
-            "geneCount500kb",
-            "proteinGeneCount500kb",
-            "credibleSetConfidence",
-            "isProteinCoding",
-            # trans-pQTL colocalisation via protein-protein interactions
-            "transPQtlColocH4Maximum",
-            "transPQtlColocH4MaximumNeighbourhood",
-        ]
-    )
-    append_null_features: bool = False
-    _target_: str = "gentropy.l2g.LocusToGeneFeatureMatrixStep"
 
 
 @dataclass
@@ -621,28 +465,6 @@ class GnomadVariantConfig(StepConfig):
 
 
 @dataclass
-class PanUKBBConfig(StepConfig):
-    """Pan UKB variant ingestion step configuration."""
-
-    session: Any = field(
-        default_factory=lambda: {
-            "start_hail": True,
-        }
-    )
-    pan_ukbb_ht_path: str = "gs://panukbb-ld-matrixes/ukb-diverse-pops-public-build-38/UKBB.{POP}.ldadj.variant.b38"
-    pan_ukbb_bm_path: str = "gs://panukbb-ld-matrixes/UKBB.{POP}.ldadj"
-    ukbb_annotation_path: str = "gs://panukbb-ld-matrixes/UKBB.{POP}.aligned.parquet"
-    pan_ukbb_pops: list[str] = field(
-        default_factory=lambda: [
-            "AFR",  # African
-            "CSA",  # Central/South Asian
-            "EUR",  # European
-        ]
-    )
-    _target_: str = "gentropy.pan_ukb_ingestion.PanUKBBVariantIndexStep"
-
-
-@dataclass
 class LocusBreakerClumpingConfig(StepConfig):
     """Locus breaker clumping step configuration."""
 
@@ -711,6 +533,7 @@ class FinemapperConfig(StepConfig):
     imputed_r2_threshold: float = MISSING
     ld_score_threshold: float = MISSING
     ld_min_r2: float = MISSING
+    ignore_qc: bool = False
     _target_: str = "gentropy.susie_finemapper.SusieFineMapperStep"
 
 
@@ -722,28 +545,6 @@ class SummaryStatisticsQCStepConfig(StepConfig):
     output_path: str = MISSING
     pval_threshold: float = MISSING
     _target_: str = "gentropy.sumstat_qc_step.SummaryStatisticsQCStep"
-
-
-@dataclass
-class CredibleSetValidationStepConfig(StepConfig):
-    """Configuration of the credible set validation step.
-
-    Credible sets and their variants are read from several sources, so both are lists of paths, in
-    the same order.
-    """
-
-    credible_set_path: list[str] = MISSING
-    credible_set_variant_path: list[str] = MISSING
-    study_index_path: str = MISSING
-    target_index_path: str = MISSING
-    disease_index_path: str = MISSING
-    valid_credible_set_path: str = MISSING
-    valid_credible_set_variant_path: str = MISSING
-    invalid_credible_set_path: str = MISSING
-    invalid_credible_set_variant_path: str = MISSING
-    invalid_qc_reasons: list[str] = MISSING
-    trans_qtl_threshold: int = MISSING
-    _target_: str = "gentropy.credible_set_validation.CredibleSetValidationStep"
 
 
 @dataclass
@@ -761,29 +562,6 @@ class CredibleSetQCStepConfig(StepConfig):
     ld_min_r2: float = 0.8
     n_partitions: int | None = 200
     _target_: str = "gentropy.credible_set_qc.CredibleSetQCStep"
-
-
-@dataclass
-class LocusToGeneEvidenceStepConfig(StepConfig):
-    """Configuration of the locus to gene evidence step."""
-
-    locus_to_gene_predictions_path: str = MISSING
-    credible_set_path: str = MISSING
-    study_index_path: str = MISSING
-    evidence_output_path: str = MISSING
-    locus_to_gene_threshold: float = 0.05
-    _target_: str = "gentropy.l2g.LocusToGeneEvidenceStep"
-
-
-@dataclass
-class LocusToGeneAssociationsStepConfig(StepConfig):
-    """Configuration of the locus to gene association step."""
-
-    evidence_input_path: str = MISSING
-    disease_index_path: str = MISSING
-    direct_associations_output_path: str = MISSING
-    indirect_associations_output_path: str = MISSING
-    _target_: str = "gentropy.l2g.LocusToGeneAssociationsStep"
 
 
 @dataclass
@@ -829,21 +607,6 @@ class MolecularComplexIngestionConfig(StepConfig):
 
 
 @dataclass
-class PathwayIngestionConfig(StepConfig):
-    """Pathway library and enrichment ingestion step configuration."""
-
-    pathway_library_path: str = MISSING
-    pathway_enrichment_source_path: str = MISSING
-    target_index_path: str = MISSING
-    pathway_index_path: str = MISSING
-    pathway_enrichment_path: str = MISSING
-    exclude_unmapped_pathways: bool = False
-    recompute_missing_adjusted_p_value: bool = True
-
-    _target_: str = "gentropy.pathway.PathwayIngestionStep"
-
-
-@dataclass
 class FineMappingPlanGeneratorConfig(StepConfig):
     """Fine-mapping plan generator step configuration."""
 
@@ -851,44 +614,6 @@ class FineMappingPlanGeneratorConfig(StepConfig):
     output_path: str = MISSING
     min_ess: int = 1000
     _target_: str = "gentropy.finemapping_planner.FineMappingPlanGeneratorStep"
-
-
-@dataclass
-class EffectorGeneListConfig(StepConfig):
-    """Effector Gene List (EGL) generation step configuration."""
-
-    effector_gene_list_path: str = MISSING
-    rare_variant_evidence_paths: list[str] | None = None
-    rare_variant_score_threshold: float = 0.75
-    clinical_evidence_path: str | None = None
-    approved_clinical_phases: list[str] = field(
-        default_factory=lambda: ["PHASE_4", "APPROVAL", "PHASE_3", "PREAPPROVAL"]
-    )
-    gold_standard_path: str | None = None
-    gold_standard_confidence: list[str] = field(
-        default_factory=lambda: ["High", "Medium"]
-    )
-    _target_: str = "gentropy.effector_gene_list.EffectorGeneListStep"
-
-
-@dataclass
-class TrainingSetConfig(StepConfig):
-    """L2G training set generation step configuration."""
-
-    feature_matrix_path: str = MISSING
-    credible_set_path: str = MISSING
-    study_index_path: str = MISSING
-    effector_gene_list_path: str = MISSING
-    training_set_path: str = MISSING
-    interaction_path: str | None = None
-    apply_replication_filter: bool = True
-    max_gsp_per_locus: int = 2
-    interaction_source: str = "string"
-    interaction_score_threshold: float = 0.75
-    apply_distance_filter: bool = True
-    protein_coding_only: bool = True
-    apply_deduplication: bool = True
-    _target_: str = "gentropy.training_set.TrainingSetStep"
 
 
 @dataclass
@@ -935,7 +660,6 @@ def register_config() -> None:
     cs.store(group="step/session", name="base_session", node=SessionConfig)
     cs.store(group="step", name="colocalisation", node=ColocalisationConfig)
     cs.store(group="step", name="eqtl_catalogue", node=EqtlCatalogueConfig)
-    cs.store(group="step", name="biosample_index", node=BiosampleIndexConfig)
     cs.store(
         group="step",
         name="gwas_catalog_study_curation",
@@ -958,22 +682,7 @@ def register_config() -> None:
     )
     cs.store(group="step", name="ld_based_clumping", node=LDBasedClumpingConfig)
     cs.store(group="step", name="ld_index", node=LDIndexConfig)
-    cs.store(group="step", name="locus_to_gene", node=LocusToGeneConfig)
-    cs.store(
-        group="step",
-        name="locus_to_gene_train_test_split",
-        node=LocusToGeneTrainTestSplitConfig,
-    )
-    cs.store(
-        group="step",
-        name="locus_to_gene_model_tuning",
-        node=LocusToGeneModelTuningConfig,
-    )
-    cs.store(
-        group="step",
-        name="locus_to_gene_feature_matrix",
-        node=LocusToGeneFeatureMatrixConfig,
-    )
+    cs.store(group="step", name="pan_ukbb_ld_alignment", node=PanUKBBLDAlignmentConfig)
     cs.store(group="step", name="finngen_studies", node=FinngenStudiesConfig)
 
     cs.store(
@@ -987,6 +696,8 @@ def register_config() -> None:
         node=FinngenMultiomeIngestionConfig,
     )
 
+    cs.store(group="step", name="eqtlgen_ingestion", node=EqtlGenIngestionConfig)
+    cs.store(group="step", name="sle_map_ingestion", node=SleMapIngestionConfig)
     cs.store(group="step", name="pics", node=PICSConfig)
     cs.store(group="step", name="gnomad_variants", node=GnomadVariantConfig)
     cs.store(group="step", name="ukb_ppp_eur_sumstat_preprocess", node=UkbPppEurConfig)
@@ -1002,16 +713,6 @@ def register_config() -> None:
     )
     cs.store(
         group="step",
-        name="locus_to_gene_evidence",
-        node=LocusToGeneEvidenceStepConfig,
-    )
-    cs.store(
-        group="step",
-        name="locus_to_gene_associations",
-        node=LocusToGeneAssociationsStepConfig,
-    )
-    cs.store(
-        group="step",
         name="finngen_ukb_mvp_meta_summary_statistics_ingestion",
         node=FinngenUkbMvpMetaSummaryStatisticsIngestionConfig,
     )
@@ -1021,11 +722,6 @@ def register_config() -> None:
         node=FinngenUkbMvpMetaStudyIndexConfig,
     )
     cs.store(group="step", name="credible_set_qc", node=CredibleSetQCStepConfig)
-    cs.store(
-        group="step",
-        name="credible_set_validation",
-        node=CredibleSetValidationStepConfig,
-    )
     cs.store(
         group="step", name="heritability_estimate", node=HeritabilityEstimateConfig
     )
@@ -1038,11 +734,6 @@ def register_config() -> None:
         group="step",
         name="molecular_complex_ingestion",
         node=MolecularComplexIngestionConfig,
-    )
-    cs.store(
-        group="step",
-        name="pathway_ingestion",
-        node=PathwayIngestionConfig,
     )
     cs.store(
         group="step",
@@ -1078,16 +769,6 @@ def register_config() -> None:
         group="step",
         name="fine_mapping_plan_generator",
         node=FineMappingPlanGeneratorConfig,
-    )
-    cs.store(
-        group="step",
-        name="effector_gene_list",
-        node=EffectorGeneListConfig,
-    )
-    cs.store(
-        group="step",
-        name="training_set",
-        node=TrainingSetConfig,
     )
     cs.store(
         group="step",
