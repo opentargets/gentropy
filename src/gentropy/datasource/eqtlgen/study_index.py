@@ -23,7 +23,14 @@ class EqtlGenStudyIndex:
     single-cell eQTLs, a pair of genes for the co-eQTLs. The gene of a co-eQTL study is `eGene`,
     the gene whose expression the eQTL changes. The sample size is the largest of the variants
     tested for the study: the co-eQTLs are a meta-analysis, so it changes between variants.
+
+    eQTLGen reports no ancestry, so every sample is taken as `ANCESTRY`. `ldPopulationStructure`
+    maps it to the gnomAD non-Finnish European population (`nfe`), from which the effect allele
+    frequency is taken downstream, as eQTLGen gives none: the rescaled effect size needs it.
     """
+
+    # The ancestry of every sample, mapped to `nfe` by `StudyIndex.aggregate_and_map_ancestries`.
+    ANCESTRY = "European"
 
     # (cell type, Cell Ontology term). CD4 T cells are CD4-positive, alpha-beta T cells for
     # both datasets, as for the FinnGen multiome and OneK1K studies.
@@ -180,6 +187,7 @@ class EqtlGenStudyIndex:
         }
         if unknown:
             session.logger.warning(f"Cell types without annotation: {sorted(unknown)}")
+        n_samples = f.col("nSamples").cast("integer")
         return StudyIndex(
             _df=studies.select(
                 "studyId",
@@ -188,8 +196,17 @@ class EqtlGenStudyIndex:
                 "geneId",
                 "traitFromSource",
                 cls._biosample().alias("biosampleFromSourceId"),
-                f.col("nSamples").cast("integer"),
+                n_samples.alias("nSamples"),
+                f.array(
+                    f.struct(
+                        n_samples.alias("sampleSize"),
+                        f.lit(cls.ANCESTRY).alias("ancestry"),
+                    )
+                ).alias("discoverySamples"),
                 f.lit(False).alias("hasSumstats"),
+            ).withColumn(
+                "ldPopulationStructure",
+                StudyIndex.aggregate_and_map_ancestries(f.col("discoverySamples")),
             ),
             _schema=StudyIndex.get_schema(),
         )
