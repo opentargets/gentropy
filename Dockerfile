@@ -56,12 +56,13 @@ COPY --from=amazoncorretto:21.0.13-al2023-headless /etc/pki/ca-trust/extracted/j
 # Copy harmonisation script
 COPY --chmod=0755 utils/harmonise_sumstats.sh harmonise-sumstats.sh
 
-# GCS connector jar, so sessions with add_gcs_connector=true need no internet access
-ARG GCS_CONNECTOR_VERSION=3.1.17
-ARG GCS_CONNECTOR_SHA256=423b95c346bcd09b257cb18106448d02b8911901f384724985e6be042e03022d
+# GCS connector jar, so sessions with add_gcs_connector=true need no internet access.
+# The 4.0 line is built against Hadoop 3.4, the Hadoop client pyspark 4.1 bundles.
+ARG GCS_CONNECTOR_VERSION=4.0.12
+ARG GCS_CONNECTOR_SHA256=9dbbe8f0c97cf4b39a23f16960ff9e1c1bfd2a3fa3d7a0e22a31ab44450fad38
 ENV GCS_CONNECTOR_JAR=/opt/gcs-connector/gcs-connector-${GCS_CONNECTOR_VERSION}-shaded.jar
 RUN mkdir -p /opt/gcs-connector \
-    && curl -fsSL -o "${GCS_CONNECTOR_JAR}" "https://storage.googleapis.com/hadoop-lib/gcs/gcs-connector-${GCS_CONNECTOR_VERSION}.jar" \
+    && curl -fsSL -o "${GCS_CONNECTOR_JAR}" "https://github.com/GoogleCloudDataproc/hadoop-connectors/releases/download/v${GCS_CONNECTOR_VERSION}/gcs-connector-${GCS_CONNECTOR_VERSION}-shaded.jar" \
     && echo "${GCS_CONNECTOR_SHA256}  ${GCS_CONNECTOR_JAR}" | sha256sum -c -
 
 # # Configure PATH to use the virtual environment's binaries

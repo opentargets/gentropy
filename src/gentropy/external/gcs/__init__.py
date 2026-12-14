@@ -85,7 +85,7 @@ class GCSConfig(ExternalConfig):
     """
 
     _HADOOP_CONNECTOR_JAR: ClassVar[str] = (
-        "https://github.com/GoogleCloudDataproc/hadoop-connectors/releases/download/v3.1.17/gcs-connector-3.1.17-shaded.jar"
+        "https://github.com/GoogleCloudDataproc/hadoop-connectors/releases/download/v4.0.12/gcs-connector-4.0.12-shaded.jar"
     )
     """Connector for Google Cloud Storage.
         See https://github.com/GoogleCloudDataproc/hadoop-connectors/releases and
