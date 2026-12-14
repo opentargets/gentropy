@@ -107,7 +107,7 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [tool.deptry]
-extend_exclude = ["src/conftest.py", "src/utils", "utils"]
+extend_exclude = ["src/conftest.py", "src/utils", "utils", ".agents"]
 
 [tool.deptry.per_rule_ignores]
 DEP001 = ["gentropy"]
