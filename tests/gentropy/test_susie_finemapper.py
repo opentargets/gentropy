@@ -22,7 +22,7 @@ from gentropy.dataset.study_index import (
     StudyIndex,
     StudyQualityCheck,
 )
-from gentropy.dataset.study_locus import StudyLocusQualityCheck
+from gentropy.dataset.study_locus import AnnotatedStudyLocus, StudyLocusQualityCheck
 from gentropy.susie_finemapper import SusieFineMapperStep
 
 
@@ -199,6 +199,58 @@ class TestSusieFineMapperStep:
                 )
 
                 assert step is not None
+
+    def test_susie_fine_mapper_step_reads_one_id_partition(
+        self, session: Session, tmp_path: Path
+    ) -> None:
+        """Test that the step keeps `id` when the input is one partition of the collected loci."""
+        loci = session.spark.createDataFrame(
+            [
+                Row(
+                    id=locus_id,
+                    studyId="s1",
+                    chromosome="1",
+                    locusStart=1,
+                    locusEnd=2,
+                    leadVariantId="1_1_A_T",
+                    qualityControls=[],
+                    locus=[],
+                )
+                for locus_id in ("l1", "l2")
+            ],
+            AnnotatedStudyLocus.get_schema(),
+        )
+        collected_loci_path = str(tmp_path / "collected_loci")
+        loci.write.partitionBy("id").parquet(collected_loci_path)
+        manifest_path = str(tmp_path / "manifest.csv")
+        pd.DataFrame(
+            {
+                "study_locus_input": [f"{collected_loci_path}/id=l2"],
+                "credible_set_output": [str(tmp_path / "credible_set")],
+                "credible_set_variant_output": [str(tmp_path / "credible_set_variant")],
+            }
+        ).to_csv(manifest_path, index=False)
+
+        with (
+            patch("gentropy.susie_finemapper.StudyIndex.from_parquet"),
+            patch(
+                "gentropy.susie_finemapper.SusieFineMapperStep.susie_finemapper_one_sl_row_gathered_boundaries"
+            ) as mock_finemapper,
+        ):
+            SusieFineMapperStep(
+                session=session,
+                study_index_path=str(tmp_path / "study_index"),
+                study_locus_manifest_path=manifest_path,
+                study_locus_index=0,
+                ld_matrix_paths={},
+            )
+
+        study_locus_row = mock_finemapper.call_args.kwargs["study_locus_row"]
+        assert study_locus_row["id"] == "l2"
+        # The row is turned back into a DataFrame by position, so it keeps the schema order.
+        assert (
+            study_locus_row.__fields__ == AnnotatedStudyLocus.get_schema().fieldNames()
+        )
 
     def test_susie_fine_mapper_step_invalid_index(
         self, session: Session, tmp_path: Path

@@ -169,8 +169,8 @@ class SusieFineMapperStep:
     ) -> None:
         """Run fine-mapping on one study locus listed in a manifest.
 
-        The `study_locus_manifest_path` CSV has the columns `study_locus_input` (an
-        AnnotatedStudyLocus with one locus), `credible_set_output` and
+        The `study_locus_manifest_path` CSV has the columns `study_locus_input` (one `id=`
+        partition of an AnnotatedStudyLocus partitioned by `id`), `credible_set_output` and
         `credible_set_variant_output`, and optionally `log_output`. Without `log_output`, the
         log is written next to `credible_set_output` with a `.log` suffix. Each execution
         evaluates the single manifest row at `study_locus_index`.
@@ -206,9 +206,18 @@ class SusieFineMapperStep:
         if "log_output" in study_locus_manifest.columns:
             log_output = row["log_output"] + ".log"
 
-        study_locus = AnnotatedStudyLocus.from_parquet(
-            session, study_locus_input
-        ).df.collect()[0]
+        # The input is one `id=` partition of the collected loci. Reading it from the
+        # parent as the base path keeps `id` as a column, but last: select restores the
+        # schema order, which the row is turned back into a DataFrame with.
+        study_locus = (
+            AnnotatedStudyLocus.from_parquet(
+                session,
+                study_locus_input,
+                basePath=study_locus_input.rstrip("/").rsplit("/", 1)[0],
+            )
+            .df.select(*AnnotatedStudyLocus.get_schema().fieldNames())
+            .collect()[0]
+        )
         study_index = StudyIndex.from_parquet(session, study_index_path)
         # Run fine-mapping
 
