@@ -260,6 +260,31 @@ class TestStudyIndex:
         }
         assert rows["eQTLGen_B_SMDT1_RPS17"].traitFromSource == "SMDT1_RPS17"
 
+    @pytest.mark.parametrize("dataset", list(EqtlGenDataset))
+    def test_european_ancestry(
+        self,
+        session: Session,
+        dataset: EqtlGenDataset,
+        single_cell_variants: DataFrame,
+        single_cell: tuple[CredibleSet, CredibleSetVariant],
+        coeqtl_variants: DataFrame,
+        coeqtl: tuple[CredibleSet, CredibleSetVariant],
+    ) -> None:
+        """Every sample is European, so the LD and allele frequency population is nfe alone."""
+        variants, credible_sets = (
+            (single_cell_variants, single_cell[0])
+            if dataset is EqtlGenDataset.SINGLE_CELL_EQTL
+            else (coeqtl_variants, coeqtl[0])
+        )
+        study_index = EqtlGenStudyIndex.from_source(
+            session, dataset, variants, credible_sets, TARGET
+        )
+        for row in study_index.df.collect():
+            assert [tuple(s) for s in row.discoverySamples] == [
+                (row.nSamples, "European")
+            ]
+            assert [tuple(p) for p in row.ldPopulationStructure] == [("nfe", 1.0)]
+
     def test_coeqtl_needs_target_index(
         self,
         session: Session,
