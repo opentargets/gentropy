@@ -61,7 +61,7 @@ class SUSIE_inf:
             est_ssq (bool): estimate prior effect size variances s^2 using MLE
             ssq (np.ndarray | None): length-L initialization s^2 for each effect
             ssq_range (tuple[float, float]): lower and upper bounds for each s^2, if estimated
-            pi0 (np.ndarray | None): length-p vector of prior causal probability for each SNP; must sum to 1
+            pi0 (np.ndarray | None): length-p vector of finite, non-negative prior weights with at least one positive weight; normalized internally
             est_sigmasq (bool): estimate variance sigma^2
             est_tausq (bool): estimate both variances sigma^2 and tau^2
             sigmasq (float): initial value for sigma^2
@@ -84,10 +84,11 @@ class SUSIE_inf:
                 sigmasq -- final value of sigma^2
                 tausq -- final value of tau^2
                 alpha -- length-p array of posterior means of infinitesimal effects
-                lbf -- length-p array of log-Bayes-factors for each CS
+                lbf -- length-L array of log-Bayes-factors, one per effect, weighted by pi0
 
         Raises:
             RuntimeError: if missing LD or if unsupported variance estimation method
+            ValueError: if pi0 has an invalid shape or weights
         """
         p = len(z)
         # Precompute V,D^2 in the SVD X=UDV', and V'X'y and y'y
@@ -118,9 +119,20 @@ class SUSIE_inf:
         if pi0 is None:
             logpi0 = np.ones(p) * np.log(1.0 / p)
         else:
-            logpi0 = -np.ones(p) * np.inf
-            inds = np.nonzero(pi0 > 0)[0]
-            logpi0[inds] = np.log(pi0[inds])
+            pi0 = np.asarray(pi0, dtype=float)
+            if (
+                pi0.shape != (p,)
+                or not np.all(np.isfinite(pi0))
+                or np.any(pi0 < 0)
+                or not np.any(pi0 > 0)
+            ):
+                raise ValueError(
+                    "pi0 must be a length-p vector of non-negative finite weights with positive sum"
+                )
+            positive = pi0 > 0
+            log_weights = np.log(pi0[positive])
+            logpi0 = np.full(p, -np.inf)
+            logpi0[positive] = log_weights - scipy.special.logsumexp(log_weights)
 
         ####### Main SuSiE iteration loop ######
         def f(x: float) -> float:
@@ -211,9 +223,8 @@ class SUSIE_inf:
         XtOmegar = XtOmegay - XtOmegaXb
         alpha = tausq * XtOmegar
 
-        priors = np.log(np.repeat(1 / p, p))
         lbf_cs = np.apply_along_axis(
-            lambda x: logsumexp(x + priors), axis=0, arr=lbf_variable
+            lambda x: logsumexp(x + logpi0), axis=0, arr=lbf_variable
         )
         return {
             "PIP": PIP,

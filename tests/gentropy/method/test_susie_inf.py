@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import numpy as np
 import pyspark.sql.functions as f
+import pytest
 
 from gentropy.common.session import Session
 from gentropy.dataset.credible_set import CredibleSet, CredibleSetVariant
@@ -40,6 +41,40 @@ class TestSUSIE_inf:
         assert np.allclose(lbf_calc, lbf_mle, atol=1e-1), (
             "LBFs for maximum likelihood estimation are not equal"
         )
+
+    def test_SUSIE_inf_lbf_uses_pi0_prior(self: TestSUSIE_inf) -> None:
+        """Test that a variant with zero prior weight does not inflate the logBF."""
+        eye_ld = np.eye(4)
+        z_single = np.array([6.0, 0.0, 0.0, 0.0])
+        pi0 = np.array([0.0, 1 / 3, 1 / 3, 1 / 3])
+        out_excluded = SUSIE_inf.susie_inf(
+            z=z_single, LD=eye_ld, L=1, pi0=pi0, est_tausq=False
+        )
+        assert out_excluded["PIP"][0, 0] == 0.0
+        assert out_excluded["lbf"][0] <= 0.0
+
+        out_scaled = SUSIE_inf.susie_inf(
+            z=z_single, LD=eye_ld, L=1, pi0=pi0 * 10, est_tausq=False
+        )
+        np.testing.assert_allclose(out_scaled["lbf"], out_excluded["lbf"])
+
+    @pytest.mark.parametrize(
+        "pi0",
+        [
+            np.ones((4, 1)),
+            np.ones(3),
+            np.zeros(4),
+            np.array([-1.0, 1.0, 1.0, 1.0]),
+            np.array([np.nan, 1.0, 1.0, 1.0]),
+            np.array([np.inf, 1.0, 1.0, 1.0]),
+        ],
+    )
+    def test_SUSIE_inf_rejects_invalid_pi0(
+        self: TestSUSIE_inf, pi0: np.ndarray
+    ) -> None:
+        """Test that invalid prior weights raise before iterating."""
+        with pytest.raises(ValueError, match="pi0 must be a length-p vector"):
+            SUSIE_inf.susie_inf(z=np.zeros(4), LD=np.eye(4), L=1, pi0=pi0)
 
     def test_SUSIE_inf_convert_to_credible_sets(
         self: TestSUSIE_inf,
