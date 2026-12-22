@@ -970,13 +970,14 @@ class GeneticCov(LD_Score_Regression):
         if twostep is not None:
             step1_ii = np.abs(y) < twostep
 
-        # Pass N1 to base class as the "N" argument (used only for scaling Nbar).
-        # The actual weight computation uses self._N1 and self._N2 via _update_func.
+        # Under the LDSC model E[z1 * z2] = sqrt(N1 * N2) * gcov * l / M + intercept,
+        # so the base class scales the LD scores by sqrt(N1 * N2), as in the original
+        # ldsc. The weights use self._N1 and self._N2 separately via _update_func.
         super().__init__(
             y,
             x,
             w,
-            N1,
+            np.sqrt(np.multiply(N1, N2)),
             M,
             n_blocks,
             intercept=intercept,
@@ -1000,7 +1001,7 @@ class GeneticCov(LD_Score_Regression):
         Args:
             ld (np.ndarray): LD scores, shape (n_snp, 1).
             w_ld (np.ndarray): LD weighting scores, shape (n_snp, 1).
-            N (np.ndarray): Sample sizes (N1 passed from base class), shape (n_snp, 1).
+            N (np.ndarray): sqrt(N1 * N2) passed from base class (unused), shape (n_snp, 1).
             M (float): Total number of SNPs.
             hsq (float): Aggregate gcov estimate (unused; hsq1/hsq2 used instead).
             intercept (float | None): Intercept for weights.
@@ -1030,7 +1031,7 @@ class GeneticCov(LD_Score_Regression):
             x (tuple[Any, ...]): Output of np.linalg.lstsq.
             ref_ld_tot (np.ndarray): Total LD design matrix.
             w_ld (np.ndarray): LD weighting scores, shape (n_snp, 1).
-            N (np.ndarray): Sample sizes (N1) passed by base class.
+            N (np.ndarray): sqrt(N1 * N2) passed by base class (unused).
             M (float): Total SNP count.
             Nbar (float): Mean sample size.
             intercept (float | None): Fixed intercept, if any.
